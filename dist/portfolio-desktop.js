@@ -487,6 +487,11 @@
   });
   document.addEventListener('keydown', event => {
     if (launchpad.open) return;
+    if (search.open && event.key === 'Escape') {
+      event.preventDefault();
+      search.close();
+      return;
+    }
     if ((event.metaKey || event.ctrlKey) && (event.key.toLowerCase() === 'k' || event.code === 'Space')) {
       event.preventDefault();
       openSearch();
