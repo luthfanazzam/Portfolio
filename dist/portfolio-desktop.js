@@ -14,6 +14,10 @@
   const expandButton = select('[data-window="expand"]');
   const entry = select('.entry-screen');
   const search = select('#search-panel');
+  const launchpad = select('#launchpad');
+  const launchpadQuery = select('#launchpad-query');
+  const launchpadApps = [...launchpad.querySelectorAll('a[data-route]')];
+  const launchpadEmpty = select('#launchpad-empty');
   const globalQuery = select('#global-query');
   const globalResults = select('#global-results');
   const sections = new Map([
@@ -315,7 +319,7 @@
     ...(designs ?? []).map(item => ['/playground/' + item.id + '/', item.title, 'Playground'])
   ]);
   function openSearch(trigger) {
-    if (locked || search.open) return;
+    if (locked || search.open || launchpad.open) return;
     lastSearchTrigger = trigger ?? document.activeElement;
     globalQuery.value = '';
     globalResults.textContent = '';
@@ -328,6 +332,7 @@
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     if (search.open) search.close();
+    if (launchpad.open) launchpad.close();
     navigate(link.dataset.route);
   });
   window.addEventListener('popstate', () => navigate(location.hash.startsWith('#/') ? location.hash.slice(1) : '/', false));
@@ -432,6 +437,31 @@
     resizeWindow(bounds.width + step[0], bounds.height + step[1]);
   });
 
+  function filterLaunchpad() {
+    const query = launchpadQuery.value.trim().toLowerCase();
+    for (const link of launchpadApps) link.hidden = !link.textContent.toLowerCase().includes(query);
+    launchpadEmpty.hidden = launchpadApps.some(link => !link.hidden);
+  }
+
+  select('#open-launchpad').addEventListener('click', () => {
+    if (locked || search.open || launchpad.open) return;
+    launchpadQuery.value = '';
+    filterLaunchpad();
+    launchpad.showModal();
+  });
+  launchpadQuery.addEventListener('input', filterLaunchpad);
+  launchpadQuery.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== 'ArrowDown') return;
+    const first = launchpadApps.find(link => !link.hidden);
+    if (!first) return;
+    event.preventDefault();
+    if (event.key === 'Enter') first.click();
+    else first.focus();
+  });
+  launchpad.addEventListener('click', event => {
+    if (event.target === launchpad) launchpad.close();
+  });
+
   select('[data-search]').addEventListener('click', event => openSearch(event.currentTarget));
   globalQuery.addEventListener('input', () => searchable.then(searchMatches));
   search.addEventListener('close', () => {
@@ -439,6 +469,7 @@
     lastSearchTrigger?.focus();
   });
   document.addEventListener('keydown', event => {
+    if (launchpad.open) return;
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       openSearch();

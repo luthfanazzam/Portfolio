@@ -123,12 +123,28 @@
 
 <nav class="dock" aria-label="Portfolio dock">
   <a href="/" data-route="/" aria-current="page"><span class="dock-icon" data-icon="home" aria-hidden="true"></span><span>Portfolio</span></a>
+  <button type="button" id="open-launchpad" aria-label="Launchpad" aria-haspopup="dialog"><span class="dock-icon launchpad-icon" aria-hidden="true"></span><span>Launchpad</span></button>
   <a href="/work/" data-route="/work/"><span class="dock-icon" data-icon="work" aria-hidden="true"></span><span>Work</span></a>
   <a href="/playground/" data-route="/playground/"><span class="dock-icon" data-icon="gallery" aria-hidden="true"></span><span>Playground</span></a>
   <a href="/about/" data-route="/about/"><span class="dock-icon" data-icon="about" aria-hidden="true"></span><span>About</span></a>
   <a href="/contact/" data-route="/contact/"><span class="dock-icon" data-icon="contact" aria-hidden="true"></span><span>Contact</span></a>
   <button type="button" id="lock-desktop" aria-label="Lock workspace" title="Lock workspace"><span class="dock-icon" data-icon="lock" aria-hidden="true"></span><span>Lock</span></button>
 </nav>
+
+<dialog id="launchpad" aria-label="Launchpad">
+  <div class="launchpad-header">
+    <input id="launchpad-query" type="search" placeholder="Search apps" aria-label="Search apps" autofocus>
+    <form method="dialog"><button type="submit" aria-label="Close Launchpad">×</button></form>
+  </div>
+  <nav class="launchpad-grid" aria-label="Portfolio apps">
+    <a href="/" data-route="/"><span data-icon="home" aria-hidden="true"></span><span>Portfolio</span></a>
+    <a href="/work/" data-route="/work/"><span data-icon="work" aria-hidden="true"></span><span>Work</span></a>
+    <a href="/playground/" data-route="/playground/"><span data-icon="gallery" aria-hidden="true"></span><span>Playground</span></a>
+    <a href="/about/" data-route="/about/"><span data-icon="about" aria-hidden="true"></span><span>About</span></a>
+    <a href="/contact/" data-route="/contact/"><span data-icon="contact" aria-hidden="true"></span><span>Contact</span></a>
+  </nav>
+  <p id="launchpad-empty" role="status" hidden>No apps found.</p>
+</dialog>
 
 <dialog id="search-panel" aria-labelledby="search-title">
   <div class="search-head"><h2 id="search-title">Search portfolio</h2><form method="dialog"><button type="submit" aria-label="Close search">×</button></form></div>
