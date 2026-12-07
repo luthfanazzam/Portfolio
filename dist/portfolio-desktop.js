@@ -620,45 +620,80 @@
   }
   const fullDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', dateStyle: 'full' });
   const dock = select('.dock');
-  const dockItems = [...document.querySelectorAll('.dock > a, .dock > button')];
   const dockMotion = typeof matchMedia === 'function'
-    ? matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    ? matchMedia('(min-width: 641px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
     : null;
+  const restingSize = 50;
+  const dockItems = [...document.querySelectorAll('.dock > a, .dock > button')].map(element => ({
+    element, size: restingSize, velocity: 0
+  }));
+  const dockCurve = [[0, 100], [176, 75], [231, 55], [300, restingSize]];
   let dockFrame = 0;
-  let pointerX = 0;
+  let lastFrame = null;
+  let pointerX = null;
 
-  function clearDockMotion() {
-    if (dockFrame) window.cancelAnimationFrame(dockFrame);
-    dockFrame = 0;
-    dock.classList.remove('is-tracking');
-    for (const item of dockItems) {
-      item.style.removeProperty('--dock-scale');
-      item.style.removeProperty('--dock-lift');
+  function dockTarget(distance) {
+    for (let i = 1; i < dockCurve.length; i++) {
+      const [end, endSize] = dockCurve[i];
+      if (distance > end) continue;
+      const [start, startSize] = dockCurve[i - 1];
+      return startSize + (endSize - startSize) * (distance - start) / (end - start);
     }
+    return restingSize;
   }
 
+  function animateDock(time) {
+    dockFrame = 0;
+    const dt = Math.min(.032, lastFrame === null ? 1 / 60 : (time - lastFrame) / 1000);
+    lastFrame = time;
+    const targets = dockItems.map(({ element }) => {
+      if (pointerX === null) return restingSize;
+      const bounds = element.getBoundingClientRect();
+      return dockTarget(Math.abs(pointerX - bounds.left - bounds.width / 2));
+    });
+    let moving = false;
+    dockItems.forEach((item, index) => {
+      const target = targets[index];
+      const displacement = item.size - target;
+      const damping = 30;
+      const rate = item.velocity + damping * displacement;
+      const decay = Math.exp(-damping * dt);
+      item.size = target + (displacement + rate * dt) * decay;
+      item.velocity = (item.velocity - damping * rate * dt) * decay;
+      const settled = Math.abs(item.size - target) < .03 && Math.abs(item.velocity) < .2;
+      moving ||= !settled;
+      if (settled && pointerX === null) item.element.style.removeProperty('--dock-size');
+      else item.element.style.setProperty('--dock-size', (settled ? target : item.size).toFixed(2) + 'px');
+    });
+    if (moving) dockFrame = window.requestAnimationFrame(animateDock);
+    else lastFrame = null;
+  }
+
+  function queueDockFrame() {
+    if (!dockFrame) dockFrame = window.requestAnimationFrame(animateDock);
+  }
   dock.addEventListener('pointermove', event => {
     if (!dockMotion?.matches || event.pointerType === 'touch') return;
     pointerX = event.clientX;
-    if (dockFrame) return;
-    dockFrame = window.requestAnimationFrame(() => {
-      dockFrame = 0;
-      const centers = dockItems.map(item => {
-        const bounds = item.getBoundingClientRect();
-        return bounds.left + bounds.width / 2;
-      });
-      dock.classList.add('is-tracking');
-      for (const [index, item] of dockItems.entries()) {
-        const distance = (pointerX - centers[index]) / 49;
-        const influence = Math.exp(-distance * distance);
-        item.style.setProperty('--dock-scale', (1 + .28 * influence).toFixed(3));
-        item.style.setProperty('--dock-lift', (-7 * influence).toFixed(2) + 'px');
-      }
-    });
+    queueDockFrame();
   });
-  dock.addEventListener('pointerleave', clearDockMotion);
-  dock.addEventListener('pointercancel', clearDockMotion);
-  dockMotion?.addEventListener('change', clearDockMotion);
+  const releaseDock = () => {
+    if (pointerX === null) return;
+    pointerX = null;
+    queueDockFrame();
+  };
+  dock.addEventListener('pointerleave', releaseDock);
+  dock.addEventListener('pointercancel', releaseDock);
+  dockMotion?.addEventListener('change', () => {
+    if (dockFrame) window.cancelAnimationFrame(dockFrame);
+    dockFrame = 0;
+    lastFrame = pointerX = null;
+    for (const item of dockItems) {
+      item.size = restingSize;
+      item.velocity = 0;
+      item.element.style.removeProperty('--dock-size');
+    }
+  });
 
   const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
   const updateClock = () => {

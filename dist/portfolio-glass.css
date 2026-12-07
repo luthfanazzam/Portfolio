@@ -584,13 +584,18 @@ body.desktop { --bar: 32px; --dock: 86px; }
   }
 }
 
-.desktop .dock :is(a,button) .dock-icon {
-  pointer-events: none;
-  transform: translateY(var(--dock-lift, 0px)) scale(var(--dock-scale, 1));
-  transition: transform 240ms cubic-bezier(.2,.75,.25,1);
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .desktop .dock {
+    box-sizing: border-box;
+    height: 65px;
+    align-items: flex-end;
+    overflow: visible;
+  }
+  .desktop .dock :is(a,button) .dock-icon {
+    width: var(--dock-size, 50px);
+    height: var(--dock-size, 50px);
+    transform: none;
+    transition: none;
+  }
 }
-.desktop .dock.is-tracking .dock-icon { transition-duration: 145ms; }
-.desktop .dock :is(a,button):focus-visible .dock-icon { transform: translateY(-4px) scale(1.14); }
-@media (prefers-reduced-motion: reduce) {
-  .desktop .dock :is(a,button) .dock-icon { transform: none; transition: none; }
-}
+.desktop .dock :is(a,button):focus-visible .dock-icon { filter: drop-shadow(0 2px 5px #65b2faba); }
