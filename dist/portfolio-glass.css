@@ -1018,3 +1018,109 @@ body.desktop.cc-dark, html.portfolio-dark {
 @media (max-width: 640px) {
   .desktop .system-utils .toolbar-symbol { width: 17px; height: 17px; }
 }
+
+/* A night treatment of the same highlands wallpaper, behind the UI. */
+body.desktop.cc-dark {
+  background-image: linear-gradient(180deg, #07142ce8 0%, #132d50a8 54%, #060f25d4 100%), url('/assets/desktop-highlands.jpg');
+  background-blend-mode: multiply, normal;
+}
+@media (min-width: 1024px) {
+  body.desktop.cc-dark {
+    background-image: linear-gradient(180deg, #07142ce8 0%, #132d50a8 54%, #060f25d4 100%), url('/assets/desktop-highlands-4k.jpg');
+  }
+}
+
+.desktop .system-bar #desktop-controls {
+  --cc-card: #dce8f2b5;
+  --cc-caption: #3b4c63;
+  --cc-track: #45618438;
+  width: min(330px, calc(100vw - 20px));
+  max-height: calc(100dvh - var(--bar) - 15px);
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 18px;
+  color: #152238;
+  text-shadow: none;
+}
+.desktop.cc-dark .system-bar #desktop-controls {
+  --cc-card: #293443ed;
+  --cc-caption: #b1bdcb;
+  --cc-track: #7d8da34d;
+  color: #f0f3f8;
+}
+.desktop .system-bar #desktop-controls .cc-tile {
+  background: var(--cc-card);
+  border: 1px solid #ffffff13;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px #111d301c;
+  padding: 9px;
+}
+.desktop #desktop-controls :is(.cc-network .cc-switch,.cc-mode,.cc-keyboard) { position: relative; cursor: pointer; }
+.desktop #desktop-controls :is(.cc-network .cc-switch,.cc-mode,.cc-keyboard) input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.desktop #desktop-controls :is(.cc-network .cc-switch,.cc-mode,.cc-keyboard):focus-within {
+  outline: 2px solid #63aaff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.desktop #desktop-controls .cc-network .cc-switch { min-height: 34px; }
+.desktop #desktop-controls .cc-network .cc-switch > span {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  font-weight: 650;
+}
+.desktop #desktop-controls .cc-network .menu-glyph { grid-row: span 2; }
+.desktop #desktop-controls .cc-network small {
+  grid-column: 2;
+  color: var(--cc-caption);
+  font-weight: 450;
+}
+.desktop .system-bar #desktop-controls :is(.cc-network,.cc-mode) .menu-glyph {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  box-sizing: border-box;
+  margin: 0;
+  border-radius: 50%;
+  background: #7b91ad40;
+}
+.desktop #desktop-controls :is(.cc-network .cc-switch,.cc-mode):has(input:checked) .menu-glyph {
+  background: #2868c5;
+  color: #fff;
+}
+.desktop #desktop-controls .cc-mode { justify-content: flex-start; gap: 8px; font-weight: 650; }
+.desktop #desktop-controls :is(.cc-keyboard,.cc-fullscreen) { min-height: 59px; font-size: .7rem; }
+.desktop #desktop-controls .cc-keyboard:has(input:checked) { color: var(--accent); }
+.desktop #desktop-controls .cc-slider { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
+.desktop #desktop-controls .cc-slider .menu-glyph { margin: 0; }
+.desktop #desktop-controls .cc-slider input { margin: 0; height: 21px; accent-color: #73a8e8; }
+.desktop #desktop-controls .cc-sound { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 9px; }
+.desktop #desktop-controls .cc-media-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #25466e, #674c8d);
+  color: white;
+  font-size: 1.25rem;
+}
+.desktop #desktop-controls .cc-media-copy { display: grid; gap: 2px; }
+.desktop #desktop-controls .cc-media-copy small { color: var(--cc-caption); }
+.desktop .system-bar #desktop-controls :is(.cc-fullscreen,#sound-preview):hover { background: var(--cc-track); }
+.desktop .system-bar #desktop-controls #sound-preview {
+  background: var(--cc-track);
+  text-shadow: none;
+}
+@media (max-width: 350px) {
+  .desktop #desktop-controls .cc-network .cc-switch > span { grid-template-columns: 26px minmax(0, 1fr); column-gap: 5px; }
+  .desktop .system-bar #desktop-controls .cc-network .menu-glyph { width: 26px; height: 26px; }
+}
