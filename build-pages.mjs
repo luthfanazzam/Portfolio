@@ -7,6 +7,9 @@ if (!/^\/(?:[a-z\d._-]+\/)*[a-z\d._-]+\/?$/i.test(basePath)) {
 }
 const base = basePath.replace(/\/$/, '');
 const output = resolve(directory);
+const revision = /^[a-f0-9]{40}$/i.test(process.env.GITHUB_SHA ?? '')
+  ? process.env.GITHUB_SHA.slice(0, 12)
+  : '';
 const source = new URL('./dist/', import.meta.url);
 cpSync(source, output, { recursive: true, force: false, errorOnExist: true });
 const appScripts = new Set(['portfolio-desktop.js', 'portfolio-document.js', 'site-shell.js']);
@@ -32,6 +35,9 @@ function rewrite(directoryPath) {
           attribute + list.replace(/(^|,\s*)(\/(?!\/))/g, prefix))
         .replace(/url\(\s*(["']?)(\/(?:assets|case-resources)\/)/g, (_, quote, path) =>
           'url(' + quote + base + path);
+      if (revision) {
+        content = content.replace(/(href="[^"]*\.css)"/g, '$1?v=' + revision + '"');
+      }
     } else if (!appScripts.has(basename(path))) {
       content = content.replace(assetPath, prefix);
       if (extension === '.css') {
