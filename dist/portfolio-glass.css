@@ -579,3 +579,9 @@ body.desktop { --bar: 32px; --dock: 86px; }
 .desktop.cc-dark .project-card, .desktop.cc-dark .gallery-card { background: #304866; color: #eff6ff; }
 .desktop.cc-keyboard .dock { box-shadow: 0 0 16px #cce7ffc4; }
 .desktop::after { content: ""; position: fixed; inset: 0; z-index: 4; background: black; opacity: var(--desktop-dim,0); pointer-events: none; }
+
+@media (width >= 1000px) {
+  body.desktop {
+    background-image: linear-gradient(180deg, #13243d45, #1f385130 53%, #172a4078), url('/assets/desktop-highlands-4k.jpg');
+  }
+}
