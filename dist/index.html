@@ -13,17 +13,31 @@
 <link rel="stylesheet" href="/portfolio-glass.css"></head>
 <body class="desktop">
 <a class="skip" href="#portfolio-content">Skip to content</a>
-<header class="system-bar">
-  <a class="system-brand" href="/" data-route="/" aria-label="Luthfan Azzam home"><span class="monogram" data-icon="brand" aria-hidden="true"></span><span>Luthfan Azzam</span></a>
-  <nav aria-label="Desktop menu" class="system-nav">
+<header class="system-bar" aria-label="Desktop menu bar">
+  <button type="button" class="system-brand" popovertarget="desktop-menu" aria-label="Open portfolio menu"><span class="monogram" data-icon="brand" aria-hidden="true"></span></button>
+  <button type="button" id="active-app" popovertarget="desktop-menu">Portfolio</button>
+  <nav id="desktop-menu" class="system-menu system-nav" popover aria-label="Desktop menu">
+    <a href="/" data-route="/">Overview</a>
     <a href="/work/" data-route="/work/">Work</a>
     <a href="/playground/" data-route="/playground/">Playground</a>
     <a href="/about/" data-route="/about/">About</a>
+    <a href="/contact/" data-route="/contact/">Contact</a>
   </nav>
   <div class="system-utils">
-    <button type="button" data-search class="system-search" aria-label="Search portfolio"><span class="search-icon" data-icon="search" aria-hidden="true"></span><span>Search</span><kbd aria-hidden="true">⌘ K</kbd></button>
-    <time id="jakarta-time" aria-label="Jakarta time"></time>
+    <button type="button" class="status-button battery-button" aria-label="Battery status" popovertarget="battery-panel"><span id="battery-level" aria-hidden="true"></span><span class="status-icon battery-icon" aria-hidden="true"></span></button>
+    <button type="button" class="status-button" aria-label="Connection status" popovertarget="connection-panel"><span class="status-icon wifi-icon" aria-hidden="true"></span></button>
+    <button type="button" data-search class="system-search status-button" aria-label="Search portfolio"><span class="status-icon spotlight-icon" aria-hidden="true"></span></button>
+    <button type="button" class="status-button" aria-label="Control Center" popovertarget="desktop-controls"><span class="status-icon controls-icon" aria-hidden="true"></span></button>
+    <button type="button" class="status-button clock-button" aria-label="Jakarta date and time" popovertarget="clock-panel"><time id="jakarta-time"></time></button>
   </div>
+  <section id="battery-panel" class="system-menu status-panel" popover aria-label="Battery"><strong>Battery</strong><p id="battery-status">Battery level unavailable in this browser.</p></section>
+  <section id="connection-panel" class="system-menu status-panel" popover aria-label="Connection"><strong>Connection</strong><p id="connection-status"></p></section>
+  <section id="desktop-controls" class="system-menu status-panel" popover aria-label="Control Center">
+    <strong>Control Center</strong>
+    <button type="button" id="control-expand">Toggle full window</button>
+    <button type="button" id="control-lock">Lock workspace</button>
+  </section>
+  <section id="clock-panel" class="system-menu status-panel" popover aria-label="Date and time"><strong>Jakarta · WIB</strong><p id="clock-date"></p></section>
 </header>
 
 <main class="desktop-stage" id="portfolio-content">

@@ -121,6 +121,7 @@
 
   function setWindow(name, parent, parentLabel) {
     title.textContent = name;
+    select("#active-app").textContent = name;
     document.title = route === '/' ? 'Luthfan Azzam — Product Designer' : name + ' — Luthfan Azzam';
     page.hidden = route === '/' || Boolean(window.portfolioOffline);
     page.href = hosted(standalone(route));
@@ -501,12 +502,46 @@
     showWindow(true);
     content.focus({preventScroll: true});
   });
-  const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+  const desktopMenu = select('#desktop-menu');
+  desktopMenu.addEventListener('click', event => {
+    if (event.target.closest('a')) desktopMenu.hidePopover();
+  });
+  const desktopControls = select('#desktop-controls');
+  select('#control-expand').addEventListener('click', () => {
+    desktopControls.hidePopover();
+    if (!workspaceOpen) showWindow(true);
+    setExpanded(!app.classList.contains('is-expanded'));
+  });
+  select('#control-lock').addEventListener('click', () => {
+    desktopControls.hidePopover();
+    select('#lock-desktop').click();
+  });
+  function updateConnection() {
+    select('#connection-status').textContent = navigator.onLine ? 'Online' : 'Offline';
+  }
+  window.addEventListener('online', updateConnection);
+  window.addEventListener('offline', updateConnection);
+  if (typeof navigator !== 'undefined') {
+    updateConnection();
+    navigator.getBattery?.().then(battery => {
+      const update = () => {
+        const level = Math.round(battery.level * 100) + '%';
+        select('#battery-level').textContent = level;
+        select('#battery-status').textContent = level + (battery.charging ? ' · Charging' : '');
+      };
+      update();
+      battery.addEventListener('levelchange', update);
+      battery.addEventListener('chargingchange', update);
+    }).catch(() => {});
+  }
+  const fullDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', dateStyle: 'full' });
+  const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
   const updateClock = () => {
     const now = new Date();
     const time = select('#jakarta-time');
     time.dateTime = now.toISOString();
-    time.textContent = clock.format(now) + ' WIB';
+    time.textContent = clock.format(now).replaceAll(',', '').replace(/\b(?:am|pm)\b/i, period => period.toUpperCase());
+    select('#clock-date').textContent = fullDate.format(now);
   };
   updateClock();
   setInterval(updateClock, 15000);
