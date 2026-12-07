@@ -28,19 +28,64 @@ html.portfolio-dark {
   color: var(--document-ink);
 }
 
-.portfolio-dark[data-portfolio-view="about"] [data-framer-name="Main Content"],
-.portfolio-dark[data-portfolio-view="about"] [data-border="true"] {
-  background-color: var(--document-surface) !important;
-  border-color: var(--document-line) !important;
+/* About inherits the same dark surfaces as its host window. */
+.portfolio-dark[data-portfolio-view="about"] {
+  --about-panel: linear-gradient(155deg, #293e55, var(--document-panel));
+  --about-edge: #a5bed34a;
 }
-.portfolio-dark[data-portfolio-view="about"] [data-framer-component-type="RichTextContainer"] .framer-text:not(a) {
+.portfolio-dark[data-portfolio-view="about"] [data-framer-name="Main Content"] {
+  background: var(--document-surface) !important;
+}
+.portfolio-dark[data-portfolio-view="about"] :is([data-border="true"],[data-framer-name="Tool"],[data-framer-name="Backdrop"]) {
+  background: var(--about-panel) !important;
+  border-color: var(--about-edge) !important;
+}
+.portfolio-dark[data-portfolio-view="about"] [data-border="true"]::after {
+  border-color: var(--about-edge) !important;
+}
+.portfolio-dark[data-portfolio-view="about"] .framer-text:not(a) {
+  -webkit-text-fill-color: currentColor;
   color: var(--document-ink) !important;
 }
-.portfolio-dark[data-portfolio-view="about"] a.framer-text { color: var(--document-accent) !important; }
-.portfolio-dark[data-portfolio-view="about"] [data-framer-name="Backdrop"] { background-color: var(--document-panel) !important; }
-.portfolio-dark :is(.wm-card h3,.wm-card>p,.wm-card-heading>span,.wm-card-label,.wm-controls) { color: var(--document-muted); }
+.portfolio-dark[data-portfolio-view="about"] :is(p.framer-text,[data-framer-name="Section Label"] .framer-text) {
+  color: var(--document-muted) !important;
+}
+.portfolio-dark[data-portfolio-view="about"] :is(a.framer-text,a .framer-text) { color: var(--document-accent) !important; }
 
-.portfolio-dark :is(.contact-info,.contact-form,#contact-feedback,.wm-controls button) {
+.portfolio-dark .how-work-motion {
+  --wm-ink: var(--document-ink);
+  --wm-line: var(--about-edge);
+  --wm-soft: var(--document-panel);
+  color: var(--document-ink);
+}
+.portfolio-dark .how-work-motion :is(.wm-stage,.wm-controls button) {
+  background: var(--about-panel);
+  border-color: var(--about-edge);
+  color: var(--document-ink);
+}
+.portfolio-dark .how-work-motion :is(.wm-research-sheet,.wm-prototype,.wm-test-sheet,.wm-note,.wm-flow>span,.wm-browser-bar,.wm-prototype-body>aside) {
+  background: var(--document-surface);
+  border-color: var(--about-edge);
+  color: var(--document-ink);
+  box-shadow: none;
+}
+.portfolio-dark .how-work-motion :is(.wm-insight,.wm-validation-result,.wm-note-icon,.wm-check,.wm-wire-tiles>i) {
+  background: var(--document-raised);
+  border-color: var(--about-edge);
+  color: var(--document-accent);
+}
+.portfolio-dark .how-work-motion :is(.wm-note>div>i,.wm-wire-heading,.wm-wire-line,.wm-prototype-body>aside i,.wm-prototype-body>aside b) {
+  background: #667e99;
+}
+.portfolio-dark .how-work-motion .wm-card h3 { color: var(--document-ink); }
+.portfolio-dark .how-work-motion :is(.wm-card>p,.wm-card-heading>span,.wm-card-label,.wm-controls,.wm-stage-label,.wm-sheet-top,.wm-sheet-top>b,.wm-note strong,.wm-note small,.wm-browser-bar>span,.wm-prototype-state,.wm-test-heading,.wm-test-heading>small,.wm-test-row strong,.wm-test-row small,.wm-validation-result small) { color: var(--document-muted); }
+.portfolio-dark .how-work-motion .wm-test-row { border-color: var(--about-edge); }
+.portfolio-dark .how-work-motion .wm-cursor { color: var(--document-accent); }
+.portfolio-dark .how-work-motion .wm-controls button:hover { background: var(--document-raised); }
+.portfolio-dark .how-work-motion .wm-controls button:focus-visible { outline-color: var(--document-accent); }
+.portfolio-dark .how-work-motion .wm-controls button:disabled { color: var(--document-muted); }
+
+.portfolio-dark :is(.contact-info,.contact-form,#contact-feedback) {
   background: var(--document-panel);
   border-color: var(--document-line);
   color: var(--document-ink);
