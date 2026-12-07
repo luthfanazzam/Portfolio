@@ -1021,10 +1021,10 @@ body.desktop.cc-dark, html.portfolio-dark {
 
 /* Dark Mode displays its own night photograph behind the workspace. */
 body.desktop.cc-dark {
-  background-image: url('/assets/desktop-highlands-night-4k.jpg');
+  background-image: url('/assets/desktop-highlands-moonlit-4k.jpg');
 }
 @media (max-aspect-ratio: 4/5) {
-  body.desktop.cc-dark { background-position: 79% center; }
+  body.desktop { background-position: 73% 65%; }
 }
 
 .desktop .system-bar #desktop-controls {
