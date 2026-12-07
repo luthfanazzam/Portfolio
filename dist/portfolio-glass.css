@@ -312,8 +312,8 @@ body.desktop {
 }
 .desktop .app-window:not(.is-expanded) {
   position: relative;
-  width: min(var(--window-width, 1160px), 100%);
-  height: min(var(--window-height, 715px), calc(100dvh - var(--bar) - var(--dock) - 16px));
+  width: min(var(--window-width, var(--window-default-width, 1160px)), 100%);
+  height: min(var(--window-height, var(--window-default-height, 715px)), calc(100dvh - var(--bar) - var(--dock) - 16px));
   min-height: min(220px, calc(100dvh - var(--bar) - var(--dock) - 16px));
   container-type: inline-size;
 }
@@ -558,9 +558,7 @@ body.desktop { --bar: 32px; --dock: 86px; }
 .cc-switch input:checked { background: radial-gradient(circle at 20px 50%, white 5px, transparent 6px), #2879ce; }
 .desktop .system-bar #sound-preview { color: #245b91; background: #cbddee; padding: 5px 10px; }
 .wifi-icon.is-off { opacity: .42; }
-.desktop.cc-dark .app-main { background: #1f3045; color: #eff6ff; }
 .desktop.cc-dark .app-main { --muted: #c5d4e8; --accent: #a2d2ff; --line: #45607c; }
-.desktop.cc-dark .project-card, .desktop.cc-dark .gallery-card { background: #304866; color: #eff6ff; }
 .desktop.cc-keyboard .dock { box-shadow: 0 0 16px #cce7ffc4; }
 .desktop::after { content: ""; position: fixed; inset: 0; z-index: 4; background: black; opacity: var(--desktop-dim,0); pointer-events: none; }
 
@@ -656,7 +654,7 @@ body.desktop.cc-dark, html.portfolio-dark {
 }
 .desktop.cc-dark .side-nav a[aria-current] { background: var(--glass-active); color: var(--glass-ink); box-shadow: inset 0 1px #aac4e43d; }
 .desktop.cc-dark :is(.social,.intro h1 span) { color: var(--accent); }
-.desktop.cc-dark :is(.app-toolbar button,.work-filters input,.work-filters select,.search-field,.cc-tile,.window-resize) {
+.desktop.cc-dark :is(.app-toolbar button,.search-field,.cc-tile,.window-resize) {
   background: #243a52;
   color: var(--glass-ink);
   border-color: var(--glass-edge);
@@ -666,9 +664,29 @@ body.desktop.cc-dark, html.portfolio-dark {
 .desktop.cc-dark .gallery-focus { background: #16283d; }
 .desktop.cc-dark .case-frame { background: #18283c; }
 
-/* Case-study mockups keep their authored palette inside the workspace. */
-html.portfolio-dark.portfolio-embedded {
-  color-scheme: light;
-  background: #18283c;
+/* Default window proportions follow the content of each menu. */
+.desktop .app-window[data-view="work"] { --window-default-width: 1080px; }
+.desktop .app-window[data-view="playground"] { --window-default-width: 1120px; }
+.desktop .app-window[data-view="design"] { --window-default-width: 1000px; }
+.desktop .app-window[data-view="about"] { --window-default-width: 1040px; }
+.desktop .app-window[data-view="contact"] { --window-default-width: 980px; --window-default-height: 660px; }
+.desktop .app-toolbar { justify-content: flex-end; }
+.desktop [data-view="design"] .app-toolbar { justify-content: center; }
+
+.desktop.cc-dark {
+  --glass-surface: #1b2d42;
+  --glass-raised: #263c54;
 }
-.portfolio-dark.portfolio-embedded .app-toolbar { border-color: #39516b; }
+.desktop.cc-dark .app-main { background: var(--glass-surface); color: var(--glass-ink); }
+.desktop.cc-dark :is(.project-card,.gallery-card) {
+  color: var(--glass-ink);
+  background: var(--glass-raised);
+  border-color: var(--glass-edge);
+}
+.desktop.cc-dark :is(.project-card,.gallery-card):hover { border-color: var(--accent); }
+.desktop.cc-dark :is(.gallery-card img,.project-art) { background-color: var(--glass-surface); }
+.desktop.cc-dark .side-nav a:hover { background: var(--glass-active); }
+.desktop.cc-dark .system-bar .cc-fullscreen { background: var(--glass-raised); }
+.desktop.cc-dark .search-field input { color: var(--glass-ink); }
+.desktop.cc-dark .search-field input::placeholder { color: var(--glass-muted); }
+.desktop.cc-dark #global-results a:is(:hover,:focus-visible) { background: var(--glass-active); }

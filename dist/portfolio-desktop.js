@@ -9,7 +9,6 @@
   const title = select('#window-title');
   const page = select('#open-page');
   const toolbar = select('.app-toolbar');
-  const parentButton = select('#route-parent');
   const workControls = select('#work-controls');
   const galleryControls = select('.gallery-controls');
   const expandButton = select('[data-window="expand"]');
@@ -48,8 +47,6 @@
   let route = '/';
   let renderVersion = 0;
   let workLayout = 'grid';
-  let workQuery = '';
-  let workFilter = 'all';
   let currentGallery = [];
   let drag;
   let workspaceOpen = true;
@@ -117,16 +114,14 @@
     }
   }
 
-  function setWindow(name, parent, parentLabel) {
+  function setWindow(name) {
     title.textContent = name;
     select("#active-app").textContent = name;
     document.title = route === '/' ? 'Luthfan Azzam — Product Designer' : name + ' — Luthfan Azzam';
     page.hidden = route === '/' || Boolean(window.portfolioOffline);
     page.href = hosted(standalone(route));
-    toolbar.hidden = !parent;
-    parentButton.dataset.parent = parent ?? '/';
-    parentButton.textContent = parent ? '‹  ' + parentLabel : '';
-    workControls.hidden = route !== '/work/';
+    workControls.hidden = route !== "/work/";
+    toolbar.hidden = workControls.hidden;
     galleryControls.hidden = true;
   }
 
@@ -152,29 +147,12 @@
   }
 
   async function showWork(version) {
-    setWindow('Selected Work', '/', 'Portfolio');
+    setWindow('Selected Work');
     const section = folderHeading('Selected work', 'Product design and visual identity projects.');
-    const filters = element('div', 'work-filters');
-    const queryLabel = element('label', '', 'Find a project');
-    const query = element('input');
-    query.type = 'search';
-    query.value = workQuery;
-    query.placeholder = 'Search projects';
-    queryLabel.append(query);
-    const filterLabel = element('label', '', 'Discipline');
-    const filter = element('select');
-    for (const [value, name] of [['all', 'All projects'], ['product', 'Product design'], ['brand', 'Visual identity']]) {
-      const option = element('option', '', name);
-      option.value = value;
-      filter.append(option);
-    }
-    filter.value = workFilter;
-    filterLabel.append(filter);
-    filters.append(queryLabel, filterLabel);
     const status = element('p', '', 'Loading projects…');
     status.setAttribute('role', 'status');
     const grid = element('div', 'project-grid');
-    section.append(filters, status, grid);
+    section.append(status, grid);
     content.append(section);
     const projects = await projectData;
     if (version !== renderVersion) return;
@@ -183,22 +161,9 @@
       status.lastElementChild.href = hosted('/work/');
       return;
     }
-    function update() {
-      workQuery = query.value;
-      workFilter = filter.value;
-      const term = workQuery.trim().toLowerCase();
-      const matches = projects.filter(project => {
-        const discipline = project.category === 'Visual Identity' ? 'brand' : 'product';
-        return (workFilter === 'all' || workFilter === discipline) &&
-          [project.title, project.category, project.subtitle].join(' ').toLowerCase().includes(term);
-      });
-      status.textContent = matches.length ? matches.length + (matches.length === 1 ? ' project' : ' projects') : 'No projects match your search.';
-      grid.replaceChildren(...matches.map(projectCard));
-      grid.classList.toggle('is-list', workLayout === 'list');
-    }
-    query.addEventListener('input', update);
-    filter.addEventListener('change', update);
-    update();
+    status.remove();
+    grid.append(...projects.map(projectCard));
+    grid.classList.toggle("is-list", workLayout === "list");
   }
 
   function galleryCard(item) {
@@ -214,7 +179,7 @@
   }
 
   async function showGallery(id, version) {
-    setWindow('Playground', '/', 'Portfolio');
+    setWindow('Playground');
     const loading = element('p', 'status', 'Loading gallery…');
     loading.setAttribute('role', 'status');
     content.append(loading);
@@ -240,7 +205,8 @@
       return;
     }
     const item = items[index];
-    setWindow(item.title, '/playground/', 'Playground');
+    setWindow(item.title);
+    toolbar.hidden = false;
     galleryControls.hidden = false;
     select('#gallery-position').textContent = (index + 1) + ' of ' + items.length;
     select('[data-step="-1"]').disabled = index === 0;
@@ -257,11 +223,15 @@
   }
 
   function syncDocumentTheme(frame) {
-    frame?.contentDocument?.documentElement.classList.toggle('portfolio-dark', document.body.classList.contains('cc-dark'));
+    const root = frame?.contentDocument?.documentElement;
+    if (root) {
+      root.dataset.portfolioView = app.dataset.view;
+      root.classList.toggle('portfolio-dark', document.body.classList.contains('cc-dark'));
+    }
   }
 
-  function showDocument(path, name, isCase) {
-    setWindow(name, isCase ? '/work/' : '/', isCase ? 'Selected work' : 'Portfolio');
+  function showDocument(path, name) {
+    setWindow(name);
     const frame = element('iframe', 'case-frame');
     frame.title = name;
     frame.addEventListener("load", () => syncDocumentTheme(frame));
@@ -278,6 +248,7 @@
     content.replaceChildren();
     content.scrollTop = 0;
     const [, section, id] = route.split('/');
+    app.dataset.view = id ? (section === 'work' ? 'case' : 'design') : section || 'overview';
     if (route === '/') {
       setWindow('Portfolio');
       content.append(overview.cloneNode(true));
@@ -286,19 +257,19 @@
     } else if (section === 'playground') {
       await showGallery(id, version);
     } else if (section === 'work') {
-      setWindow('Case study', '/work/', 'Selected work');
+      setWindow('Case study');
       content.append(element('p', 'status', 'Loading case study…'));
       const projects = await projectData;
       if (version !== renderVersion) return;
       const project = projects?.find(entry => entry.slug === id);
-      if (project) showDocument(route, project.title, true);
+      if (project) showDocument(route, project.title);
       else {
         const fallback = element('p', 'status', 'Case study unavailable. ');
         fallback.append(routeLink('/work/', 'Browse selected work'));
         content.replaceChildren(fallback);
       }
     } else {
-      showDocument(route, sections.get(route), false);
+      showDocument(route, sections.get(route));
     }
   }
 
@@ -306,6 +277,7 @@
     if (locked) return;
     const next = cleanPath(target);
     const changed = next !== route;
+    if (changed) setExpanded(false);
     route = next;
     if (updateURL) {
       const url = locationFor(next);
@@ -366,7 +338,6 @@
       navigate(event.data.path);
     }
   });
-  parentButton.addEventListener('click', () => navigate(parentButton.dataset.parent));
   document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => stepGallery(Number(button.dataset.step))));
   workControls.addEventListener('click', event => {
     const button = event.target.closest('[data-layout]');

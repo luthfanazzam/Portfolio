@@ -4,3 +4,80 @@ html.portfolio-embedded { color-scheme: light; }
 .portfolio-embedded :is(.contact-main,.tb-case-main,#case-main) { max-width: 100%; }
 .portfolio-embedded img { max-width: 100%; }
 .portfolio-embedded a:focus-visible, .portfolio-embedded button:focus-visible { outline-offset: 3px; }
+
+/* Section navigation is available from the workspace dock and standalone header. */
+:is(.contact-back,.case-back,.reg-back,.bksa-back,.case-return,.tb-breadcrumb) { display: none !important; }
+:is(.reg-bottom-links,.tb-case-return) > a:is([href="/"],[href="/work"],[href="/work/"],[href$="/Portfolio/"],[href$="/Portfolio/work"],[href$="/Portfolio/work/"]) { display: none !important; }
+.portfolio-embedded .contact-main { padding-top: clamp(24px, 5vw, 48px); }
+.portfolio-embedded .contact-heading { padding-top: 0; }
+
+html.portfolio-dark {
+  color-scheme: dark;
+  --document-surface: #1b2d42;
+  --document-panel: #22374e;
+  --document-raised: #293f58;
+  --document-ink: #e7edf6;
+  --document-muted: #b9c8db;
+  --document-line: #46607d;
+  --document-accent: #a8d4ff;
+  background: var(--document-surface);
+}
+
+.portfolio-dark :is(body, #main, #case-main, .tb-case-main) {
+  background-color: var(--document-surface) !important;
+  color: var(--document-ink);
+}
+
+.portfolio-dark[data-portfolio-view="about"] [data-framer-name="Main Content"],
+.portfolio-dark[data-portfolio-view="about"] [data-border="true"] {
+  background-color: var(--document-surface) !important;
+  border-color: var(--document-line) !important;
+}
+.portfolio-dark[data-portfolio-view="about"] [data-framer-component-type="RichTextContainer"] .framer-text:not(a) {
+  color: var(--document-ink) !important;
+}
+.portfolio-dark[data-portfolio-view="about"] a.framer-text { color: var(--document-accent) !important; }
+.portfolio-dark[data-portfolio-view="about"] [data-framer-name="Backdrop"] { background-color: var(--document-panel) !important; }
+.portfolio-dark :is(.wm-card h3,.wm-card>p,.wm-card-heading>span,.wm-card-label,.wm-controls) { color: var(--document-muted); }
+
+.portfolio-dark :is(.contact-info,.contact-form,#contact-feedback,.wm-controls button) {
+  background: var(--document-panel);
+  border-color: var(--document-line);
+  color: var(--document-ink);
+}
+.portfolio-dark :is(.contact-heading>p,.contact-eyebrow,.contact-info p,.contact-info>div>span,.contact-form>p) {
+  color: var(--document-muted);
+}
+.portfolio-dark .contact-info>div { border-color: var(--document-line); }
+.portfolio-dark :is(.contact-form input,.contact-form textarea) {
+  background: var(--document-surface);
+  border-color: var(--document-line);
+  color: var(--document-ink);
+}
+.portfolio-dark :is(.contact-form input,.contact-form textarea)::placeholder { color: var(--document-muted); }
+.portfolio-dark .contact-form button { background: var(--document-accent); color: #142a42; }
+.portfolio-dark .contact-form button:hover { background: #c8e4ff; }
+
+.portfolio-dark .reference-case :is(.reg-intro,.bksa-intro,.reg-toc,.reg-editorial,.reg-wide-section,.reg-testing,.reg-sources,.bksa-editorial,.bksa-symbol-story,.bksa-logo-system,.bksa-palette-section,.bksa-application-section,.bksa-source-section,.bksa-closing,.invite-brand-idea,.case-contact,dialog),
+.portfolio-dark .tb-case :is(.tb-section,.tb-project-info>div,.tb-decisions article,.tb-hmw,.tb-recovery,.tb-disclosure,.tb-deliverable,#tb-zoom) {
+  background: var(--document-panel);
+  border-color: var(--document-line);
+  color: var(--document-ink);
+}
+.portfolio-dark .reference-case :is(.reg-intro,.bksa-intro) { background: transparent; }
+.portfolio-dark .reference-case :is(.reg-intro dl>div,.bksa-meta>div,.reg-design-question,.reg-method-strip,.reg-cohort-results article,.reg-shared-flow,.reg-table-wrap,.reg-task-table thead,.reg-finding-list article,.reg-takeaway,.reg-compare-tabs button,.reg-cohort-tabs button,.bksa-variant-toolbar button),
+.portfolio-dark .tb-case :is(.tb-filters button,.tb-zoom-heading button,.tb-zoom-nav button,.tb-comparison figure) {
+  background: var(--document-raised);
+  border-color: var(--document-line);
+  color: var(--document-ink);
+}
+.portfolio-dark .reference-case :is(.reg-intro,.bksa-intro,.reg-editorial,.reg-wide-section,.reg-testing,.reg-sources,.bksa-editorial,.bksa-symbol-story,.bksa-closing,.case-contact) :is(h1,h2,h3,h4,em,dd,b),
+.portfolio-dark .tb-case :is(.tb-section h2,.tb-section h3,.tb-intro h1,.tb-job blockquote) { color: var(--document-ink); }
+.portfolio-dark .reference-case :is(.reg-label,.reg-section-label,.reg-kicker,.reg-lead,.reg-intro-note,.bksa-kicker,.bksa-subtitle,.bksa-section-label,.bksa-credit,.reg-toc a,.reg-task-table th,.reg-task-table td,.reg-figure figcaption,.bk-figure figcaption,.case-bento-cover figcaption,.reg-editorial p,.reg-wide-section p,.reg-testing p,.reg-sources p,.bksa-editorial p,.bksa-closing p),
+.portfolio-dark .tb-case :is(.tb-eyebrow,.tb-intro-row p,.tb-editorial p,.tb-flow span,.tb-section-nav,.tb-screen-description,figcaption,p,dt,th,td) { color: var(--document-muted); }
+.portfolio-dark .reference-case :is(.reg-toc a:hover,.bksa-credit a),
+.portfolio-dark .tb-case :is(.tb-case-main a:hover,.tb-text-link) { color: var(--document-accent) !important; }
+.portfolio-dark :is(.reference-case .reg-cohort-tabs button.selected,.reference-case .reg-compare-tabs button.selected,.tb-case .tb-filters button[aria-pressed="true"],.reference-case .case-contact>a) {
+  background: var(--document-accent);
+  color: #142a42;
+}
