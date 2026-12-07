@@ -629,7 +629,7 @@ body.desktop.cc-dark, html.portfolio-dark {
   --line: #39516b;
   --paper: #152438;
 }
-.desktop.cc-dark :is(.system-bar,.dock,.system-menu,#desktop-controls,#connection-panel,#search-panel) {
+.desktop.cc-dark :is(.system-menu:not(#desktop-controls),#connection-panel,#search-panel) {
   background: var(--glass-dark), #0d1b2b;
   color: var(--glass-ink);
   border-color: var(--glass-edge);
