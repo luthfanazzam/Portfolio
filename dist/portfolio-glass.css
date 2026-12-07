@@ -775,15 +775,23 @@ body.desktop.cc-dark, html.portfolio-dark {
 
 /* Compact menu-bar rhythm inspired by Playground macOS's TopBar. */
 .desktop .system-bar {
-  --menu-hover: #ffffff2b;
+  --menu-hover: #ffffff30;
   gap: 4px;
-  padding-inline: 8px;
+  padding-inline: 10px;
+  background: #24293452;
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  box-shadow: 0 1px 2px #14182435;
+  text-shadow: none;
 }
-.desktop.cc-dark .system-bar { --menu-hover: #b5c9ec35; }
+.desktop.cc-dark .system-bar {
+  --menu-hover: #ffffff28;
+  background: #11151c96;
+}
 .desktop .system-bar > .system-brand,
 .desktop .system-bar > #active-app { padding-inline: 8px; }
 .desktop .system-bar #active-app { font-weight: 650; }
-.desktop .system-utils { gap: 7px; }
+.desktop .system-utils { gap: 7px; color: #f7f7fa; }
 .desktop .system-bar :is(.system-brand,#active-app,.status-button):is(:hover,:focus-visible),
 .desktop .system-bar:has(#session-menu:popover-open) .system-brand,
 .desktop .system-bar:has(#desktop-menu:popover-open) #active-app,
@@ -797,10 +805,14 @@ body.desktop.cc-dark, html.portfolio-dark {
   .desktop .system-bar :is(.system-brand,#active-app,.system-utils .status-button) { min-height: 24px; }
   .desktop .system-bar .system-utils .status-button:not(.clock-button):not(.battery-button) { width: 25px; }
   .desktop .system-utils .battery-button { gap: 6px; }
-  .desktop .system-utils .battery-icon { width: 21px; height: 11px; }
+  .desktop .system-utils .battery-icon { width: 23px; height: 12px; }
   .desktop .system-utils .wifi-icon { width: 19px; }
 }
 @media (max-width: 640px) {
   .desktop .system-utils { gap: 1px; }
   .desktop .system-bar > #active-app { padding-inline: 4px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .desktop .system-bar { background: #303643; }
+  .desktop.cc-dark .system-bar { background: #171c24; }
 }
