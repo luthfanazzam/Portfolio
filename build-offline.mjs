@@ -89,14 +89,8 @@ const bundleAssets = Object.fromEntries([...referenced].map(path => {
 }));
 html = html.replace(/%PORTFOLIO_ASSET:([^%]+)%/g, (_, path) => {
   const [type, data] = bundleAssets[path];
-  delete bundleAssets[path];
   return 'data:' + type + ';base64,' + data;
 });
-for (const path of referenced) {
-  if (bundleAssets[path]) continue;
-  const data = readFileSync(new URL(path.slice(1), dist)).toString('base64');
-  bundleAssets[path] = [mime[extname(path)] ?? 'application/octet-stream', data];
-}
 let bootstrap = `<script>
 window.portfolioOffline = (() => {
   const files = ${json(bundleAssets)};

@@ -6,6 +6,7 @@
 <meta name="description" content="Luthfan Azzam, Product Designer at Astra International. Explore product design case studies, brand identities, and interface experiments.">
 <meta name="theme-color" content="#192d3f">
 <title>Luthfan Azzam — Product Designer</title>
+<link rel="icon" type="image/png" href="/assets/desktop-icons/brand.png">
 <link rel="preload" href="/assets/desktop-highlands.jpg" as="image">
 <link rel="stylesheet" href="/portfolio-desktop.css">
 <script defer src="/portfolio-desktop.js"></script>
@@ -13,14 +14,14 @@
 <body class="desktop">
 <a class="skip" href="#portfolio-content">Skip to content</a>
 <header class="system-bar">
-  <a class="system-brand" href="/" data-route="/" aria-label="Luthfan Azzam home"><span class="monogram">LA</span><span>Luthfan Azzam</span></a>
+  <a class="system-brand" href="/" data-route="/" aria-label="Luthfan Azzam home"><span class="monogram" data-icon="brand" aria-hidden="true"></span><span>Luthfan Azzam</span></a>
   <nav aria-label="Desktop menu" class="system-nav">
     <a href="/work/" data-route="/work/">Work</a>
     <a href="/playground/" data-route="/playground/">Playground</a>
     <a href="/about/" data-route="/about/">About</a>
   </nav>
   <div class="system-utils">
-    <button type="button" data-search class="system-search" aria-label="Search portfolio"><span class="search-icon" aria-hidden="true"></span><span>Search</span><kbd aria-hidden="true">⌘ K</kbd></button>
+    <button type="button" data-search class="system-search" aria-label="Search portfolio"><span class="search-icon" data-icon="search" aria-hidden="true"></span><span>Search</span><kbd aria-hidden="true">⌘ K</kbd></button>
     <time id="jakarta-time" aria-label="Jakarta time"></time>
   </div>
 </header>
@@ -39,7 +40,7 @@
     <div class="app-body">
       <aside class="sidebar">
         <a class="sidebar-profile" href="/" data-route="/">
-          <span class="profile-icon" aria-hidden="true">LA</span>
+          <span class="profile-icon" data-icon="brand" aria-hidden="true"></span>
           <span><strong>Luthfan Azzam</strong><small>Product Designer</small></span>
         </a>
         <nav class="side-nav" aria-label="Portfolio sections">
@@ -49,7 +50,7 @@
           <a href="/about/" data-route="/about/"><span aria-hidden="true" class="side-symbol" data-icon="about"></span>About</a>
           <a href="/contact/" data-route="/contact/"><span aria-hidden="true" class="side-symbol" data-icon="contact"></span>Contact</a>
         </nav>
-        <a class="social" href="https://www.linkedin.com/in/muhammad-luthfan-azzam/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="social" href="https://www.linkedin.com/in/muhammad-luthfan-azzam/" target="_blank" rel="noopener"><span class="side-symbol" data-icon="linkedin" aria-hidden="true"></span>LinkedIn <span aria-hidden="true">↗</span></a>
       </aside>
       <div class="app-main">
         <div class="app-toolbar" hidden>
@@ -87,7 +88,7 @@
     <a href="/playground/" data-route="/playground/"><span class="dock-icon" data-icon="gallery" aria-hidden="true"></span><span>Playground</span></a>
   </section>
   <section class="entry-screen" aria-labelledby="entry-title" hidden>
-    <span class="profile-icon" aria-hidden="true">LA</span>
+    <span class="profile-icon" data-icon="brand" aria-hidden="true"></span>
     <h2 id="entry-title">Luthfan Azzam</h2>
     <button type="button" id="enter-workspace">Open portfolio</button>
   </section>
@@ -104,7 +105,7 @@
 
 <dialog id="search-panel" aria-labelledby="search-title">
   <div class="search-head"><h2 id="search-title">Search portfolio</h2><form method="dialog"><button type="submit" aria-label="Close search">×</button></form></div>
-  <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input type="search" id="global-query" aria-label="Search pages, projects, and designs" placeholder="Search pages, projects, and designs" autofocus></label>
+  <label class="search-field"><span class="search-icon" data-icon="search" aria-hidden="true"></span><input type="search" id="global-query" aria-label="Search pages, projects, and designs" placeholder="Search pages, projects, and designs" autofocus></label>
   <div id="global-results"></div>
 </dialog>
 </body>

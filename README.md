@@ -22,6 +22,7 @@ Buka [http://localhost:8000/](http://localhost:8000/). Server lokal memastikan n
 | Studi kasus | `dist/work/<slug>/index.html` |
 | Galeri Playground | `dist/playground-items.json` |
 | About dan Contact | `dist/about/index.html`, `dist/contact/index.html` |
+| Ikon 3D desktop | `dist/assets/desktop-icons/` |
 | Aset dan komponen studi kasus | `dist/assets/`, `dist/case-resources/` |
 
 Gunakan **Pull origin** sebelum mulai mengedit dari komputer lain. Setelah perubahan diperiksa di browser, buat commit dan pilih **Push origin** agar versi terbaru tersimpan di GitHub.
