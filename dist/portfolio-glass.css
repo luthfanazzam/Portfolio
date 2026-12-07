@@ -363,3 +363,21 @@ body.desktop {
 @media (prefers-reduced-transparency: reduce) {
   .desktop .dock { background: #263f59; }
 }
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url('/assets/PlusJakartaSans.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url('/assets/PlusJakartaSans-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+html body, html body :is(*, [class], [id]):not(svg, svg *) {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+}
