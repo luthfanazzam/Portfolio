@@ -487,14 +487,21 @@
     }
   });
 
-  select('#lock-desktop').addEventListener('click', () => {
+  let sessionMode = 'lock';
+  function enterSessionScreen(mode = 'lock') {
+    sessionMode = mode;
+    const labels = { lock: ['Luthfan Azzam', 'Unlock workspace'], sleep: ['Workspace asleep', 'Wake workspace'], restart: ['Restarting workspace', 'Open workspace'], off: ['Workspace shut down', 'Power on'], logout: ['Luthfan Azzam', 'Enter workspace'] };
+    const [title, button] = labels[mode];
+    select('#entry-title').textContent = title;
+    select('#enter-workspace').textContent = button;
     locked = true;
     document.body.classList.add('is-locked');
     app.hidden = true;
     shortcuts.hidden = true;
     entry.hidden = false;
     select('#enter-workspace').focus();
-  });
+  }
+  select('#lock-desktop').addEventListener('click', () => enterSessionScreen());
   select('#enter-workspace').addEventListener('click', () => {
     locked = false;
     document.body.classList.remove('is-locked');
@@ -502,6 +509,40 @@
     showWindow(true);
     content.focus({preventScroll: true});
   });
+  const launchpad = select('#launchpad');
+  const launchpadSearch = select('#launchpad-search');
+  const launchpadLinks = [...document.querySelectorAll('.launchpad-grid a')];
+  function filterApps() {
+    const query = launchpadSearch.value.trim().toLowerCase();
+    launchpadLinks.forEach(link => { link.hidden = !link.textContent.toLowerCase().includes(query); });
+    select('#launchpad-empty').hidden = launchpadLinks.some(link => !link.hidden);
+  }
+  select('#open-launchpad').addEventListener('click', () => {
+    launchpadSearch.value = '';
+    filterApps();
+    launchpad.showModal();
+  });
+  launchpadSearch.addEventListener('input', filterApps);
+  launchpad.addEventListener('click', event => {
+    if (event.target.closest('a')) launchpad.close();
+  });
+  const sessionMenu = select('#session-menu');
+  sessionMenu.addEventListener('click', event => {
+    const action = event.target.closest('a,button[data-session]');
+    if (!action) return;
+    sessionMenu.hidePopover();
+    if (!action.dataset.session) return;
+    const mode = action.dataset.session;
+    if (['restart', 'off', 'logout'].includes(mode)) {
+      navigate('/');
+      setExpanded(false);
+    }
+    enterSessionScreen(mode);
+    if (mode === 'restart') window.setTimeout(() => {
+      if (sessionMode === 'restart' && locked) select('#enter-workspace').click();
+    }, 850);
+  });
+
   const desktopMenu = select('#desktop-menu');
   desktopMenu.addEventListener('click', event => {
     if (event.target.closest('a')) desktopMenu.hidePopover();
@@ -546,4 +587,5 @@
   updateClock();
   setInterval(updateClock, 15000);
   if (location.hash.startsWith('#/')) navigate(location.hash.slice(1), false);
+  else if (new URLSearchParams(location.search).get('session') === 'login') enterSessionScreen('logout');
 })();

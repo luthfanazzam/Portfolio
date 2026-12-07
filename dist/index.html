@@ -14,7 +14,7 @@
 <body class="desktop">
 <a class="skip" href="#portfolio-content">Skip to content</a>
 <header class="system-bar" aria-label="Desktop menu bar">
-  <button type="button" class="system-brand" popovertarget="desktop-menu" aria-label="Open portfolio menu"><span class="monogram" data-icon="brand" aria-hidden="true"></span></button>
+  <button type="button" class="system-brand" popovertarget="session-menu" aria-label="System menu"><span class="monogram" data-icon="brand" aria-hidden="true"></span></button>
   <button type="button" id="active-app" popovertarget="desktop-menu">Portfolio</button>
   <nav id="desktop-menu" class="system-menu system-nav" popover aria-label="Desktop menu">
     <a href="/" data-route="/">Overview</a>
@@ -23,6 +23,14 @@
     <a href="/about/" data-route="/about/">About</a>
     <a href="/contact/" data-route="/contact/">Contact</a>
   </nav>
+  <section id="session-menu" class="system-menu" popover aria-label="System menu">
+    <a href="/about/" data-route="/about/">About this portfolio</a>
+    <button type="button" data-session="sleep">Sleep</button>
+    <button type="button" data-session="restart">Restart</button>
+    <button type="button" data-session="off">Shut down</button>
+    <button type="button" data-session="lock">Lock screen</button>
+    <button type="button" data-session="logout">Log out</button>
+  </section>
   <div class="system-utils">
     <button type="button" class="status-button battery-button" aria-label="Battery status" popovertarget="battery-panel"><span id="battery-level" aria-hidden="true"></span><span class="status-icon battery-icon" aria-hidden="true"></span></button>
     <button type="button" class="status-button" aria-label="Connection status" popovertarget="connection-panel"><span class="status-icon wifi-icon" aria-hidden="true"></span></button>
@@ -110,6 +118,7 @@
 </main>
 
 <nav class="dock" aria-label="Portfolio dock">
+  <button type="button" id="open-launchpad" aria-label="Launchpad"><span class="dock-icon" data-icon="launchpad" aria-hidden="true"></span><span>Launchpad</span></button>
   <a href="/" data-route="/" aria-current="page"><span class="dock-icon" data-icon="home" aria-hidden="true"></span><span>Portfolio</span></a>
   <a href="/work/" data-route="/work/"><span class="dock-icon" data-icon="work" aria-hidden="true"></span><span>Work</span></a>
   <a href="/playground/" data-route="/playground/"><span class="dock-icon" data-icon="gallery" aria-hidden="true"></span><span>Playground</span></a>
@@ -117,6 +126,21 @@
   <a href="/contact/" data-route="/contact/"><span class="dock-icon" data-icon="contact" aria-hidden="true"></span><span>Contact</span></a>
   <button type="button" id="lock-desktop" aria-label="Lock workspace" title="Lock workspace"><span class="dock-icon" data-icon="lock" aria-hidden="true"></span><span>Lock</span></button>
 </nav>
+
+<dialog id="launchpad" aria-labelledby="launchpad-title">
+  <form method="dialog"><button aria-label="Close Launchpad">×</button></form>
+  <h2 id="launchpad-title">Launchpad</h2>
+  <input id="launchpad-search" type="search" aria-label="Filter apps" placeholder="Search apps" autofocus>
+  <nav class="launchpad-grid" aria-label="Portfolio apps">
+    <a href="/" data-route="/"><span data-icon="home"></span>Portfolio</a>
+    <a href="/work/" data-route="/work/"><span data-icon="work"></span>Work</a>
+    <a href="/playground/" data-route="/playground/"><span data-icon="gallery"></span>Playground</a>
+    <a href="/about/" data-route="/about/"><span data-icon="about"></span>About</a>
+    <a href="/contact/" data-route="/contact/"><span data-icon="contact"></span>Contact</a>
+    <a href="https://github.com/luthfanazzam/Portfolio" target="_blank" rel="noopener"><span data-icon="linkedin"></span>Source code</a>
+  </nav>
+  <p id="launchpad-empty" role="status" hidden>No apps found.</p>
+</dialog>
 
 <dialog id="search-panel" aria-labelledby="search-title">
   <div class="search-head"><h2 id="search-title">Search portfolio</h2><form method="dialog"><button type="submit" aria-label="Close search">×</button></form></div>
