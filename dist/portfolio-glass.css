@@ -128,15 +128,6 @@ body.desktop {
 
 .desktop .dock { border-radius: 23px; }
 .desktop .dock [aria-current]::after { background: #deefff; box-shadow: 0 0 6px #a1d9ffad; }
-.desktop .desktop-shortcuts a {
-  min-width: 74px;
-  padding: 9px 8px 7px;
-  border-radius: 13px;
-  background: #203951a1;
-  box-shadow: inset 0 0 0 1px #ffffff46, 0 5px 13px #101d3375;
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
 
 .desktop #search-panel {
   border: 1px solid #fff;
@@ -414,11 +405,6 @@ body.desktop { --bar: 32px; --dock: 86px; }
   backdrop-filter: blur(19px) saturate(128%);
 }
 .desktop .dock :is(a,button) { min-width: 52px; padding: 0 1px; gap: 0; }
-.desktop .dock > :last-child {
-  margin-left: 6px;
-  padding-left: 7px;
-  border-left: 1px solid #ffffff4d;
-}
 .desktop .dock .dock-icon {
   width: 50px;
   height: 50px;

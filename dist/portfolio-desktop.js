@@ -13,7 +13,6 @@
   const workControls = select('#work-controls');
   const galleryControls = select('.gallery-controls');
   const expandButton = select('[data-window="expand"]');
-  const shortcuts = select('.desktop-shortcuts');
   const entry = select('.entry-screen');
   const search = select('#search-panel');
   const globalQuery = select('#global-query');
@@ -95,7 +94,6 @@
   function showWindow(open) {
     workspaceOpen = open;
     app.hidden = locked || !open;
-    shortcuts.hidden = locked || open;
   }
 
   function setExpanded(expanded) {
@@ -497,7 +495,6 @@
     locked = true;
     document.body.classList.add('is-locked');
     app.hidden = true;
-    shortcuts.hidden = true;
     entry.hidden = false;
     select('#enter-workspace').focus();
   }
