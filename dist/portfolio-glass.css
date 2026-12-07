@@ -1019,12 +1019,30 @@ body.desktop.cc-dark, html.portfolio-dark {
   .desktop .system-utils .toolbar-symbol { width: 17px; height: 17px; }
 }
 
-/* Dark Mode displays its own night photograph behind the workspace. */
-body.desktop.cc-dark {
-  background-image: url('/assets/desktop-highlands-moonlit-4k.jpg');
+/* Keep the landscape fixed and fade the night lighting and sky over it. */
+body.desktop { isolation: isolate; }
+.desktop .night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #07152ded, #081a35cd 55%, #081421d9);
+  opacity: 0;
+  transition: opacity .42s ease-in-out;
 }
+.desktop .night-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/assets/desktop-highlands-moonlit-4k.jpg') center 65% / cover no-repeat;
+  mask-image: linear-gradient(#000 20%, transparent 35%);
+}
+.desktop.cc-dark .night-sky { opacity: 1; }
 @media (max-aspect-ratio: 4/5) {
-  body.desktop { background-position: 73% 65%; }
+  body.desktop, .desktop .night-sky::before { background-position: 73% 65%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop .night-sky { transition: none; }
 }
 
 .desktop .system-bar #desktop-controls {
