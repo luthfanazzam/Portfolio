@@ -1,4 +1,6 @@
 (() => {
+  const basePath = document.documentElement?.dataset.portfolioBase ?? '';
+  const hosted = path => path.startsWith(basePath + '/') && basePath ? path : basePath + path;
   const select = selector => document.querySelector(selector);
   const app = select('#portfolio-window');
   const content = select('#app-content');
@@ -34,7 +36,7 @@
   const workOrder = ['registration', 'booking', 'teman', 'bksa', 'invite'];
   const loadJSON = async path => {
     if (window.portfolioOffline) return window.portfolioOffline.data[path];
-    const response = await fetch(path);
+    const response = await fetch(hosted(path));
     if (!response.ok) throw new Error('Unable to load ' + path);
     return response.json();
   };
@@ -71,7 +73,7 @@
   }
 
   function asset(path) {
-    return window.portfolioOffline?.asset(path) ?? path;
+    return window.portfolioOffline?.asset(path) ?? hosted(path);
   }
 
   function standalone(path) {
@@ -80,13 +82,13 @@
 
   function locationFor(path) {
     const hash = path === '/' ? '' : '#' + path;
-    return window.portfolioOffline ? hash || '#/' : '/' + hash;
+    return window.portfolioOffline ? hash || '#/' : hosted('/') + hash;
   }
 
   function routeLink(path, label, className) {
     const link = element('a', className, label);
     link.dataset.route = path;
-    link.href = window.portfolioOffline ? locationFor(path) : path.startsWith('/playground/') && path !== '/playground/' ? '/#' + path : path;
+    link.href = window.portfolioOffline ? locationFor(path) : path.startsWith('/playground/') && path !== '/playground/' ? locationFor(path) : hosted(path);
     return link;
   }
 
@@ -119,7 +121,7 @@
     title.textContent = name;
     document.title = route === '/' ? 'Luthfan Azzam — Product Designer' : name + ' — Luthfan Azzam';
     page.hidden = route === '/' || Boolean(window.portfolioOffline);
-    page.href = standalone(route);
+    page.href = hosted(standalone(route));
     toolbar.hidden = !parent;
     parentButton.dataset.parent = parent ?? '/';
     parentButton.textContent = parent ? '‹  ' + parentLabel : '';
@@ -177,7 +179,7 @@
     if (version !== renderVersion) return;
     if (!projects) {
       status.replaceChildren('Projects are temporarily unavailable. ', element('a', '', 'Open Work page'));
-      status.lastElementChild.href = '/work/';
+      status.lastElementChild.href = hosted('/work/');
       return;
     }
     function update() {
@@ -219,7 +221,7 @@
     if (version !== renderVersion) return;
     if (!items) {
       loading.replaceChildren('The gallery is temporarily unavailable. ', element('a', '', 'Open Playground page'));
-      loading.lastElementChild.href = '/playground/';
+      loading.lastElementChild.href = hosted('/playground/');
       return;
     }
     currentGallery = items;
@@ -258,7 +260,7 @@
     const frame = element('iframe', 'case-frame');
     frame.title = name;
     if (window.portfolioOffline) frame.srcdoc = window.portfolioOffline.document(path);
-    else frame.src = path + '?in=desktop';
+    else frame.src = hosted(path) + '?in=desktop';
     content.classList.add('has-frame');
     content.replaceChildren(frame);
   }

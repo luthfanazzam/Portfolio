@@ -37,4 +37,4 @@ node build-offline.mjs Luthfan-Portfolio-Workspace.html
 
 ## Hosting
 
-Untuk menerbitkan website, gunakan folder `dist/` sebagai root situs statis. Halaman memakai alamat aset relatif terhadap root domain.
+Untuk menerbitkan website, gunakan folder `dist/` sebagai root situs statis. Untuk GitHub Pages, workflow `Publish portfolio preview` menyiapkan alamat aset sesuai path repository. Luaran deploy dibuat terpisah dari source di `dist/`.

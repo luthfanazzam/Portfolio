@@ -1,7 +1,8 @@
 (()=>{
  let projects,queued=false;
  function render(){queued=false;if(!projects)return;
-  const isWork=/^\/work\/?$/.test(location.pathname);
+  const base=document.documentElement.dataset.portfolioBase??'';
+  const isWork=/^\/work\/?$/.test(location.pathname.slice(base.length));
   const host=document.querySelector(isWork?'header[data-framer-name="Projects"] .framer-dsh0d9':'section[data-framer-name="Work"] .framer-1ujcj38');
   if(!host||host.querySelector(':scope > .portfolio-bento'))return;
   const section=document.createElement('section');section.className='portfolio-bento';section.setAttribute('aria-label','Selected projects');
