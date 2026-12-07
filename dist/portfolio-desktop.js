@@ -509,23 +509,6 @@
     showWindow(true);
     content.focus({preventScroll: true});
   });
-  const launchpad = select('#launchpad');
-  const launchpadSearch = select('#launchpad-search');
-  const launchpadLinks = [...document.querySelectorAll('.launchpad-grid a')];
-  function filterApps() {
-    const query = launchpadSearch.value.trim().toLowerCase();
-    launchpadLinks.forEach(link => { link.hidden = !link.textContent.toLowerCase().includes(query); });
-    select('#launchpad-empty').hidden = launchpadLinks.some(link => !link.hidden);
-  }
-  select('#open-launchpad').addEventListener('click', () => {
-    launchpadSearch.value = '';
-    filterApps();
-    launchpad.showModal();
-  });
-  launchpadSearch.addEventListener('input', filterApps);
-  launchpad.addEventListener('click', event => {
-    if (event.target.closest('a')) launchpad.close();
-  });
   const sessionMenu = select('#session-menu');
   sessionMenu.addEventListener('click', event => {
     const action = event.target.closest('a,button[data-session]');
@@ -547,21 +530,81 @@
   desktopMenu.addEventListener('click', event => {
     if (event.target.closest('a')) desktopMenu.hidePopover();
   });
-  const desktopControls = select('#desktop-controls');
-  select('#control-expand').addEventListener('click', () => {
-    desktopControls.hidePopover();
-    if (!workspaceOpen) showWindow(true);
-    setExpanded(!app.classList.contains('is-expanded'));
-  });
-  select('#control-lock').addEventListener('click', () => {
-    desktopControls.hidePopover();
-    select('#lock-desktop').click();
-  });
+  const controlSettings = [...document.querySelectorAll('[data-setting]')];
   function updateConnection() {
-    select('#connection-status').textContent = navigator.onLine ? 'Online' : 'Offline';
+    const wifi = controlSettings.find(control => control.dataset.setting === 'wifi');
+    if (!wifi) return;
+    const online = typeof navigator !== 'undefined' && navigator.onLine;
+    select('#connection-status').textContent = wifi.checked ? (online ? 'Online' : 'Offline') : 'Off in workspace';
+    select('.wifi-icon').classList.toggle('is-off', !wifi.checked);
   }
+  controlSettings.forEach(control => {
+    const setting = control.dataset.setting;
+    const update = () => {
+      controlSettings.filter(other => other.dataset.setting === setting).forEach(other => { other.checked = control.checked; });
+      const label = select('[data-label="' + setting + '"]');
+      if (label) label.textContent = control.checked ? (setting === 'airdrop' ? 'Contacts Only' : 'On') : 'Off';
+      if (setting === 'wifi') updateConnection();
+      if (setting === 'dark' || setting === 'keyboard') document.body.classList.toggle('cc-' + setting, control.checked);
+    };
+    control.addEventListener('change', update);
+    update();
+  });
   window.addEventListener('online', updateConnection);
   window.addEventListener('offline', updateConnection);
+
+  const expandControl = select('#control-expand');
+  expandControl.addEventListener('click', () => {
+    if (!workspaceOpen) showWindow(true);
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => setExpanded(!app.classList.contains('is-expanded')));
+    } else setExpanded(!app.classList.contains('is-expanded'));
+  });
+  document.addEventListener('fullscreenchange', () => {
+    expandControl.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Enter Fullscreen';
+  });
+  select('#display-brightness').addEventListener('input', event => {
+    document.body.style.setProperty('--desktop-dim', (100 - Number(event.target.value)) / 140);
+  });
+
+  const sound = select('#sound-preview');
+  const volume = select('#sound-volume');
+  let audio, oscillator, gain;
+  function stopSound() {
+    if (!oscillator) return;
+    oscillator.stop();
+    oscillator.disconnect();
+    gain.disconnect();
+    oscillator = null;
+    sound.textContent = 'Play';
+    sound.setAttribute('aria-pressed', 'false');
+  }
+  function adjustSound() {
+    if (oscillator) gain.gain.setTargetAtTime(Number(volume.value) / 5000, audio.currentTime, .04);
+  }
+  volume.addEventListener('input', adjustSound);
+  sound.addEventListener('click', async () => {
+    if (oscillator) { stopSound(); return; }
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) { sound.textContent = 'Unavailable'; sound.disabled = true; return; }
+    audio ||= new Audio();
+    await audio.resume();
+    if (oscillator) return;
+    gain = audio.createGain();
+    gain.gain.value = 0;
+    gain.connect(audio.destination);
+    oscillator = audio.createOscillator();
+    oscillator.frequency.value = 440;
+    oscillator.connect(gain);
+    oscillator.start();
+    adjustSound();
+    sound.textContent = 'Stop';
+    sound.setAttribute('aria-pressed', 'true');
+  });
+  select('#desktop-controls').addEventListener('toggle', event => {
+    if (event.newState === 'closed') stopSound();
+  });
   if (typeof navigator !== 'undefined') {
     updateConnection();
     navigator.getBattery?.().then(battery => {

@@ -39,11 +39,19 @@
     <button type="button" class="status-button clock-button" aria-label="Jakarta date and time" popovertarget="clock-panel"><time id="jakarta-time"></time></button>
   </div>
   <section id="battery-panel" class="system-menu status-panel" popover aria-label="Battery"><strong>Battery</strong><p id="battery-status">Battery level unavailable in this browser.</p></section>
-  <section id="connection-panel" class="system-menu status-panel" popover aria-label="Connection"><strong>Connection</strong><p id="connection-status"></p></section>
+  <section id="connection-panel" class="system-menu status-panel" popover aria-label="Connection"><label class="cc-switch">Wi-Fi <input type="checkbox" role="switch" data-setting="wifi" checked></label><small id="connection-status"></small></section>
   <section id="desktop-controls" class="system-menu status-panel" popover aria-label="Control Center">
-    <strong>Control Center</strong>
-    <button type="button" id="control-expand">Toggle full window</button>
-    <button type="button" id="control-lock">Lock workspace</button>
+    <div class="cc-tile cc-network">
+      <label class="cc-switch"><span>Wi-Fi <small data-label="wifi"></small></span><input type="checkbox" role="switch" data-setting="wifi" checked></label>
+      <label class="cc-switch"><span>Bluetooth <small data-label="bluetooth"></small></span><input type="checkbox" role="switch" data-setting="bluetooth" checked></label>
+      <label class="cc-switch"><span>AirDrop <small data-label="airdrop"></small></span><input type="checkbox" role="switch" data-setting="airdrop"></label>
+    </div>
+    <label class="cc-tile cc-mode cc-switch">Dark Mode <input type="checkbox" role="switch" data-setting="dark"></label>
+    <label class="cc-tile cc-keyboard cc-switch">Keyboard light <input type="checkbox" role="switch" data-setting="keyboard"></label>
+    <button class="cc-tile cc-fullscreen" type="button" id="control-expand">Enter Fullscreen</button>
+    <label class="cc-tile cc-slider">Display <input type="range" id="display-brightness" min="15" max="100" value="100"></label>
+    <label class="cc-tile cc-slider">Sound <input type="range" id="sound-volume" min="0" max="100" value="40"></label>
+    <div class="cc-tile cc-sound"><span>Sound preview</span><button type="button" id="sound-preview" aria-pressed="false">Play</button></div>
   </section>
   <section id="clock-panel" class="system-menu status-panel" popover aria-label="Date and time"><strong>Jakarta · WIB</strong><p id="clock-date"></p></section>
 </header>
@@ -118,7 +126,6 @@
 </main>
 
 <nav class="dock" aria-label="Portfolio dock">
-  <button type="button" id="open-launchpad" aria-label="Launchpad"><span class="dock-icon" data-icon="launchpad" aria-hidden="true"></span><span>Launchpad</span></button>
   <a href="/" data-route="/" aria-current="page"><span class="dock-icon" data-icon="home" aria-hidden="true"></span><span>Portfolio</span></a>
   <a href="/work/" data-route="/work/"><span class="dock-icon" data-icon="work" aria-hidden="true"></span><span>Work</span></a>
   <a href="/playground/" data-route="/playground/"><span class="dock-icon" data-icon="gallery" aria-hidden="true"></span><span>Playground</span></a>
@@ -126,21 +133,6 @@
   <a href="/contact/" data-route="/contact/"><span class="dock-icon" data-icon="contact" aria-hidden="true"></span><span>Contact</span></a>
   <button type="button" id="lock-desktop" aria-label="Lock workspace" title="Lock workspace"><span class="dock-icon" data-icon="lock" aria-hidden="true"></span><span>Lock</span></button>
 </nav>
-
-<dialog id="launchpad" aria-labelledby="launchpad-title">
-  <form method="dialog"><button aria-label="Close Launchpad">×</button></form>
-  <h2 id="launchpad-title">Launchpad</h2>
-  <input id="launchpad-search" type="search" aria-label="Filter apps" placeholder="Search apps" autofocus>
-  <nav class="launchpad-grid" aria-label="Portfolio apps">
-    <a href="/" data-route="/"><span data-icon="home"></span>Portfolio</a>
-    <a href="/work/" data-route="/work/"><span data-icon="work"></span>Work</a>
-    <a href="/playground/" data-route="/playground/"><span data-icon="gallery"></span>Playground</a>
-    <a href="/about/" data-route="/about/"><span data-icon="about"></span>About</a>
-    <a href="/contact/" data-route="/contact/"><span data-icon="contact"></span>Contact</a>
-    <a href="https://github.com/luthfanazzam/Portfolio" target="_blank" rel="noopener"><span data-icon="linkedin"></span>Source code</a>
-  </nav>
-  <p id="launchpad-empty" role="status" hidden>No apps found.</p>
-</dialog>
 
 <dialog id="search-panel" aria-labelledby="search-title">
   <div class="search-head"><h2 id="search-title">Search portfolio</h2><form method="dialog"><button type="submit" aria-label="Close search">×</button></form></div>
