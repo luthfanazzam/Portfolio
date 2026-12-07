@@ -482,14 +482,6 @@ body.desktop { --bar: 32px; --dock: 86px; }
 .desktop .system-utils { gap: 2px; flex: none; }
 .desktop .clock-button { white-space: nowrap; }
 .status-icon { display: inline-block; position: relative; flex: none; color: inherit; }
-.battery-icon { width: 19px; height: 10px; border: 1px solid; border-radius: 2px; }
-.battery-icon::after { content: ""; position: absolute; inset: 2px -4px 2px auto; width: 2px; background: currentColor; border-radius: 2px; }
-.wifi-icon { width: 18px; height: 14px; background: repeating-radial-gradient(circle at 50% 100%, currentColor 0 1.5px, transparent 2px 4px); clip-path: polygon(0 0,100% 0,50% 100%); }
-.spotlight-icon { width: 12px; height: 12px; border: 1.5px solid; border-radius: 50%; margin-right: 3px; }
-.spotlight-icon::after { content: ""; position: absolute; width: 6px; height: 1.5px; background: currentColor; right: -5px; bottom: -2px; transform: rotate(45deg); }
-.controls-icon { width: 16px; height: 13px; background: radial-gradient(circle at 4px 3.5px, currentColor 0 2px, transparent 2.5px), radial-gradient(circle at 12px 10px, currentColor 0 2px, transparent 2.5px); }
-.controls-icon::before, .controls-icon::after { content: ""; position: absolute; inset: 0 0 auto; height: 5px; border: 1px solid currentColor; border-radius: 7px; }
-.controls-icon::after { inset: auto 0 0; }
 .desktop .system-menu {
   position: fixed;
   inset: calc(var(--bar) + 5px) auto auto 10px;
@@ -606,10 +598,6 @@ body.desktop { --bar: 32px; --dock: 86px; }
 }
 .desktop .system-bar time { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .desktop .status-icon { vertical-align: middle; }
-.desktop .wifi-icon { width: 16px; height: 12px; }
-.desktop .battery-icon { margin-right: 3px; }
-.desktop .spotlight-icon { margin-right: 2px; }
-.desktop .controls-icon { width: 15px; height: 12px; }
 .desktop .system-bar .monogram { opacity: .95; }
 .desktop :is(.intro h1,.folder-content h1) { letter-spacing: -.05em; line-height: 1.09; }
 .desktop .eyebrow { letter-spacing: .075em; }
@@ -690,3 +678,97 @@ body.desktop.cc-dark, html.portfolio-dark {
 .desktop.cc-dark .search-field input { color: var(--glass-ink); }
 .desktop.cc-dark .search-field input::placeholder { color: var(--glass-muted); }
 .desktop.cc-dark #global-results a:is(:hover,:focus-visible) { background: var(--glass-active); }
+
+/* Status controls on the translucent desktop menu bar. */
+.desktop .system-utils {
+  gap: 5px;
+  color: #f0edf3;
+  font-variant-numeric: tabular-nums;
+}
+.desktop .system-utils .status-button {
+  min-height: 32px;
+  font-size: .83rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.desktop .system-utils time { font: inherit; }
+.desktop .system-utils .battery-button { gap: 8px; padding-inline: 7px 10px; }
+#battery-level:empty { display: none; }
+.battery-icon {
+  width: 23px;
+  height: 12px;
+  padding: 1px;
+  border: 1.5px solid;
+  border-radius: 3px;
+  background: linear-gradient(currentColor, currentColor) left center / var(--battery-fill, 0%) 100% no-repeat content-box;
+}
+.battery-icon::after {
+  content: "";
+  position: absolute;
+  inset: 3px -4px 3px auto;
+  width: 2px;
+  border-radius: 0 2px 2px 0;
+  background: currentColor;
+}
+.wifi-icon {
+  width: 21px;
+  height: 16px;
+  background: radial-gradient(circle at 50% 85%, currentColor 0 1.65px, transparent 2px);
+}
+.wifi-icon::before, .wifi-icon::after {
+  content: "";
+  position: absolute;
+  inset: 1px 0 auto;
+  height: 12px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+.wifi-icon::after { inset: 5px 4px auto; }
+.spotlight-icon {
+  width: 13px;
+  height: 13px;
+  margin: 0 3px 2px 0;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+.spotlight-icon::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: -3px;
+  width: 6px;
+  height: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.controls-icon {
+  width: 17px;
+  height: 16px;
+  background: radial-gradient(circle at 4px 4px, currentColor 0 1.5px, transparent 2px);
+}
+.controls-icon::before, .controls-icon::after {
+  content: "";
+  position: absolute;
+  inset: 1px 0 auto;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+}
+.controls-icon::after {
+  inset: auto 0 1px;
+  background: radial-gradient(circle at calc(100% - 3px) 50%, #667185 0 1.5px, transparent 2px), currentColor;
+}
+@media (min-width: 641px) {
+  .desktop .system-utils { gap: 8px; }
+  .desktop .system-bar .system-utils .status-button:not(.clock-button):not(.battery-button) { width: 33px; }
+}
+@media (max-width: 640px) {
+  .desktop .system-utils { gap: 1px; }
+  .desktop .system-utils .status-button { min-height: 36px; font-size: .72rem; }
+  .desktop .system-utils .battery-button { gap: 5px; padding-inline: 4px 7px; }
+  .desktop .system-utils .battery-icon { width: 18px; height: 10px; }
+}
+@media (max-width: 360px) {
+  .desktop .system-utils #battery-level { display: none; }
+}

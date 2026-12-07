@@ -601,6 +601,7 @@
       const update = () => {
         const level = Math.round(battery.level * 100) + '%';
         select('#battery-level').textContent = level;
+        select('.battery-icon').style.setProperty('--battery-fill', level);
         select('#battery-status').textContent = level + (battery.charging ? ' · Charging' : '');
       };
       update();
@@ -685,12 +686,12 @@
     }
   });
 
-  const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
+  const clock = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
   const updateClock = () => {
     const now = new Date();
     const time = select('#jakarta-time');
     time.dateTime = now.toISOString();
-    time.textContent = clock.format(now).replaceAll(',', '').replace(/\b(?:am|pm)\b/i, period => period.toUpperCase());
+    time.textContent = clock.format(now).replaceAll(',', '');
     select('#clock-date').textContent = fullDate.format(now);
   };
   updateClock();
