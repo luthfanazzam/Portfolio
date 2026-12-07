@@ -939,3 +939,31 @@ body.desktop.cc-dark, html.portfolio-dark {
 @media (max-width: 640px) {
   .desktop #search-panel { inset-block-start: calc(var(--bar) + 14px); }
 }
+
+/* Original web symbols share one optical weight and align to a common center. */
+.desktop .system-utils .toolbar-symbol {
+  display: block;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.desktop .system-utils .toolbar-symbol::before,
+.desktop .system-utils .toolbar-symbol::after { content: none; }
+.desktop .system-utils .battery-icon { width: 23px; height: 19px; }
+.desktop .system-utils .battery-fill {
+  transform: scaleX(var(--battery-fill, 0%));
+  transform-origin: left center;
+  transform-box: fill-box;
+}
+.desktop .system-menu svg.menu-glyph {
+  width: 17px;
+  height: 17px;
+  margin-inline-end: 7px;
+}
+@media (max-width: 640px) {
+  .desktop .system-utils .toolbar-symbol { width: 17px; height: 17px; }
+}
