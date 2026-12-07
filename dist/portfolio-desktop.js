@@ -256,10 +256,15 @@
     content.replaceChildren(figure);
   }
 
+  function syncDocumentTheme(frame) {
+    frame?.contentDocument?.documentElement.classList.toggle('portfolio-dark', document.body.classList.contains('cc-dark'));
+  }
+
   function showDocument(path, name, isCase) {
     setWindow(name, isCase ? '/work/' : '/', isCase ? 'Selected work' : 'Portfolio');
     const frame = element('iframe', 'case-frame');
     frame.title = name;
+    frame.addEventListener("load", () => syncDocumentTheme(frame));
     if (window.portfolioOffline) frame.srcdoc = window.portfolioOffline.document(path);
     else frame.src = hosted(path) + '?in=desktop';
     content.classList.add('has-frame');
@@ -537,14 +542,31 @@
   }
   controlSettings.forEach(control => {
     const setting = control.dataset.setting;
+    if (setting === 'dark') {
+      try {
+        const saved = window.localStorage?.getItem('portfolio-theme');
+        control.checked = saved === null
+          ? Boolean(window.matchMedia?.('(prefers-color-scheme: dark)').matches)
+          : saved === 'dark';
+      } catch {}
+    }
     const update = () => {
       controlSettings.filter(other => other.dataset.setting === setting).forEach(other => { other.checked = control.checked; });
       const label = select('[data-label="' + setting + '"]');
       if (label) label.textContent = control.checked ? (setting === 'airdrop' ? 'Contacts Only' : 'On') : 'Off';
       if (setting === 'wifi') updateConnection();
-      if (setting === 'dark' || setting === 'keyboard') document.body.classList.toggle('cc-' + setting, control.checked);
+      if (setting === 'dark') {
+        document.body.classList.toggle('cc-dark', control.checked);
+        syncDocumentTheme(content.querySelector('.case-frame'));
+      }
+      if (setting === 'keyboard') document.body.classList.toggle('cc-keyboard', control.checked);
     };
-    control.addEventListener('change', update);
+    control.addEventListener('change', () => {
+      update();
+      if (setting === 'dark') {
+        try { window.localStorage?.setItem('portfolio-theme', control.checked ? 'dark' : 'light'); } catch {}
+      }
+    });
     update();
   });
   window.addEventListener('online', updateConnection);

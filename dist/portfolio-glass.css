@@ -585,3 +585,90 @@ body.desktop { --bar: 32px; --dock: 86px; }
   }
 }
 .desktop .dock :is(a,button):focus-visible .dock-icon { filter: drop-shadow(0 2px 5px #65b2faba); }
+
+/* Shared visual rhythm for the desktop menu and content headings. */
+.desktop {
+  letter-spacing: .005em;
+}
+.desktop .system-bar {
+  height: auto;
+  min-height: var(--bar);
+  gap: 6px;
+  color: #f4f8ff;
+}
+.desktop .system-utils { display: flex; align-items: center; gap: 3px; }
+.desktop .system-bar :is(.system-brand, #active-app, .status-button) { min-height: 28px; }
+.desktop .system-bar :is(.system-brand, .status-button:not(.clock-button):not(.battery-button)) {
+  width: 28px;
+  padding: 0;
+}
+.desktop .system-bar :is(#active-app, time, .status-button) {
+  font-size: .78rem;
+  letter-spacing: .012em;
+}
+.desktop .system-bar time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.desktop .status-icon { vertical-align: middle; }
+.desktop .wifi-icon { width: 16px; height: 12px; }
+.desktop .battery-icon { margin-right: 3px; }
+.desktop .spotlight-icon { margin-right: 2px; }
+.desktop .controls-icon { width: 15px; height: 12px; }
+.desktop .system-bar .monogram { opacity: .95; }
+.desktop :is(.intro h1,.folder-content h1) { letter-spacing: -.05em; line-height: 1.09; }
+.desktop .eyebrow { letter-spacing: .075em; }
+.desktop .project-label p { letter-spacing: .04em; }
+.desktop :is(.project-label h3,.sidebar-profile,.side-nav,.gallery-card,.window-options) { letter-spacing: 0; }
+@media (max-width: 640px) {
+  .desktop .system-utils { gap: 1px; }
+  .desktop .system-bar :is(.system-brand, #active-app, .status-button) { min-height: 36px; }
+  .desktop .system-bar :is(.system-brand, .status-button:not(.clock-button):not(.battery-button)) { width: 34px; }
+  .desktop .system-bar :is(#active-app,time) { font-size: .72rem; }
+}
+@media (max-width: 360px) {
+  .desktop .system-bar { gap: 3px; padding-inline: 5px; }
+  .desktop .system-bar :is(.system-brand, .status-button:not(.clock-button):not(.battery-button)) { width: 29px; }
+}
+
+body.desktop.cc-dark, html.portfolio-dark {
+  color-scheme: dark;
+  --glass-ink: #e7edf6;
+  --glass-muted: #b0bfd0;
+  --glass-active: #2a4967;
+  --glass-edge: #8098b755;
+  --glass-light: linear-gradient(155deg, #253b53, #17283b);
+  --glass-dark: linear-gradient(150deg, #283d55de, #122337e8);
+  --glass-shadow: inset 0 1px #bfd7ff26, 0 12px 28px #0005;
+  --ink: var(--glass-ink);
+  --muted: var(--glass-muted);
+  --accent: #a8d4ff;
+  --line: #39516b;
+  --paper: #152438;
+}
+.desktop.cc-dark :is(.system-bar,.dock,.system-menu,#desktop-controls,#connection-panel,#search-panel) {
+  background: var(--glass-dark), #0d1b2b;
+  color: var(--glass-ink);
+  border-color: var(--glass-edge);
+}
+.desktop.cc-dark :is(.app-window,.app-titlebar,.app-toolbar,.sidebar) {
+  background: var(--glass-light), #1b2d42;
+  color: var(--glass-ink);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+.desktop.cc-dark .side-nav a[aria-current] { background: var(--glass-active); color: var(--glass-ink); box-shadow: inset 0 1px #aac4e43d; }
+.desktop.cc-dark :is(.social,.intro h1 span) { color: var(--accent); }
+.desktop.cc-dark :is(.app-toolbar button,.work-filters input,.work-filters select,.search-field,.cc-tile,.window-resize) {
+  background: #243a52;
+  color: var(--glass-ink);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px #a8c8f12b;
+}
+.desktop.cc-dark .app-toolbar button:is(:hover:not(:disabled),[aria-pressed=true]) { background: var(--glass-active); }
+.desktop.cc-dark .gallery-focus { background: #16283d; }
+.desktop.cc-dark .case-frame { background: #18283c; }
+
+/* Case-study mockups keep their authored palette inside the workspace. */
+html.portfolio-dark.portfolio-embedded {
+  color-scheme: light;
+  background: #18283c;
+}
+.portfolio-dark.portfolio-embedded .app-toolbar { border-color: #39516b; }
