@@ -267,3 +267,67 @@ body.desktop {
 @media (prefers-reduced-transparency: reduce) {
   :root { --glass-light: #f3f7fc; --glass-dark: #263f59; --glass-blur: none; }
 }
+
+.desktop .app-titlebar { grid-template-columns: minmax(76px, 1fr) minmax(0, 2fr) minmax(130px, 1fr); }
+.window-options { display: flex; justify-content: end; align-items: center; gap: 8px; min-width: 0; }
+#window-size {
+  font: inherit;
+  font-size: .75rem;
+  color: var(--glass-ink);
+  border: 1px solid var(--glass-edge);
+  border-radius: 7px;
+  padding: 4px;
+  background: #ffffffaf;
+}
+.desktop .dock, .desktop .system-bar {
+  background: linear-gradient(155deg, #8ba9c74a, #2b45636e 75%), #14283f8c;
+  -webkit-backdrop-filter: blur(30px) saturate(155%);
+  backdrop-filter: blur(30px) saturate(155%);
+}
+.desktop .system-nav a, .ss-header #ss-navigation > a {
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.desktop .app-window.is-compact {
+  width: min(790px, 100%);
+  height: min(520px, calc(100dvh - var(--bar) - var(--dock) - 28px));
+}
+.app-window.is-compact .app-body { grid-template-columns: minmax(0,1fr); }
+.app-window.is-compact .sidebar { display: none; }
+
+@media (641px <= width <= 1024px) {
+  .desktop { --glass-gutter: clamp(12px, 2vw, 22px); }
+  .desktop .app-body { grid-template-columns: 170px minmax(0, 1fr); }
+  .desktop .app-window.is-compact .app-body { grid-template-columns: minmax(0, 1fr); }
+  .desktop .side-nav a { min-height: 44px; }
+  .desktop .overview, .desktop .folder-content { padding-inline: clamp(18px, 4vw, 40px); }
+}
+@media (max-width: 640px) {
+  body.desktop {
+    --bar: calc(54px + env(safe-area-inset-top));
+    --dock: calc(82px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+  }
+  .desktop .system-bar { margin-top: calc(6px + env(safe-area-inset-top)); }
+  .desktop .desktop-stage { min-height: calc(100dvh - var(--bar) - var(--dock)); }
+  .desktop .app-window {
+    height: max(220px, calc(100dvh - var(--bar) - var(--dock) - 16px));
+    min-height: 0;
+  }
+  .desktop .app-window.is-expanded { height: auto; inset-block: var(--bar) var(--dock); }
+  .desktop .app-window.is-compact {
+    width: min(440px, 100%);
+    height: clamp(220px, 57dvh, calc(100dvh - var(--bar) - var(--dock) - 16px));
+  }
+  .desktop .app-titlebar { min-height: 46px; grid-template-columns: 82px minmax(0,1fr) auto; gap: 4px; }
+  .desktop .window-options { gap: 4px; }
+  #window-size { font-size: 16px; min-height: 36px; }
+  .desktop #open-page { max-width: 39px; font-size: .65rem; text-align: center; }
+  .desktop .window-controls button { min-height: 44px; }
+  .desktop .dock :is(a,button) { min-height: 48px; }
+  .desktop .system-search { min-height: 44px; }
+  .desktop :is(input,select) { font-size: 16px; }
+  .desktop .gallery-card span { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop .system-nav a, .ss-header #ss-navigation > a { transition: none; }
+}

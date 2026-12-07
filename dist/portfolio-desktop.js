@@ -98,7 +98,10 @@
     shortcuts.hidden = locked || open;
   }
 
-  function setExpanded(expanded) {
+  function setWindowSize(size) {
+    const expanded = size === "expanded";
+    app.classList.toggle("is-compact", size === "compact");
+    select("#window-size").value = size;
     app.classList.remove('is-floating');
     app.style.removeProperty('left');
     app.style.removeProperty('top');
@@ -107,6 +110,10 @@
     expandButton.setAttribute('aria-pressed', String(expanded));
     expandButton.setAttribute('aria-label', expanded ? 'Restore window size' : 'Expand window');
     expandButton.title = expanded ? 'Restore size' : 'Expand';
+  }
+
+  function setExpanded(expanded) {
+    setWindowSize(expanded ? "expanded" : "regular");
   }
 
   function refreshNavigation() {
@@ -370,6 +377,7 @@
     content.querySelector('.project-grid')?.classList.toggle('is-list', workLayout === 'list');
   });
 
+  select("#window-size").addEventListener("change", event => setWindowSize(event.target.value));
   expandButton.addEventListener('click', () => setExpanded(!app.classList.contains('is-expanded')));
   select('[data-window="minimize"]').addEventListener('click', () => {
     showWindow(false);

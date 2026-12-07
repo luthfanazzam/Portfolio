@@ -36,7 +36,7 @@ function rewrite(directoryPath) {
         .replace(/url\(\s*(["']?)(\/(?:assets|case-resources)\/)/g, (_, quote, path) =>
           'url(' + quote + base + path);
       if (revision) {
-        content = content.replace(/(href="[^"]*\.css)"/g, '$1?v=' + revision + '"');
+        content = content.replace(/((?:href|src)="\/[^"]*\.(?:css|js))"/g, '$1?v=' + revision + '"');
       }
     } else if (!appScripts.has(basename(path))) {
       content = content.replace(assetPath, prefix);
