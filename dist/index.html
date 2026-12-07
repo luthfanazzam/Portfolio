@@ -35,7 +35,7 @@
         <button type="button" data-window="expand" aria-label="Expand window" aria-pressed="false" title="Expand"><span aria-hidden="true">↗</span></button>
       </div>
       <h2 id="window-title">Portfolio</h2>
-      <div class="window-options"><select id="window-size" aria-label="Window size"><option value="regular">Default</option><option value="compact">Small</option><option value="expanded">Large</option></select><a id="open-page" href="/" title="Open standalone page" hidden>Open page <span aria-hidden="true">↗</span></a></div>
+      <div class="window-options"><a id="open-page" href="/" title="Open standalone page" hidden>Open page <span aria-hidden="true">↗</span></a></div>
     </header>
     <div class="app-body">
       <aside class="sidebar">
@@ -82,6 +82,7 @@
         </div>
       </div>
     </div>
+    <button type="button" class="window-resize" aria-label="Resize window" title="Drag to resize or use the arrow keys"></button>
   </section>
   <section class="desktop-shortcuts" aria-label="Desktop shortcuts" hidden>
     <a href="/work/" data-route="/work/"><span class="dock-icon" data-icon="work" aria-hidden="true"></span><span>Selected Work</span></a>

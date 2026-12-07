@@ -270,34 +270,18 @@ body.desktop {
 
 .desktop .app-titlebar { grid-template-columns: minmax(76px, 1fr) minmax(0, 2fr) minmax(130px, 1fr); }
 .window-options { display: flex; justify-content: end; align-items: center; gap: 8px; min-width: 0; }
-#window-size {
-  font: inherit;
-  font-size: .75rem;
-  color: var(--glass-ink);
-  border: 1px solid var(--glass-edge);
-  border-radius: 7px;
-  padding: 4px;
-  background: #ffffffaf;
-}
 .desktop .dock, .desktop .system-bar {
-  background: linear-gradient(155deg, #8ba9c74a, #2b45636e 75%), #14283f8c;
+  background: linear-gradient(155deg, #a8c4e348, #314a6120 75%), #14283f8c;
   -webkit-backdrop-filter: blur(30px) saturate(155%);
   backdrop-filter: blur(30px) saturate(155%);
 }
 .desktop .system-nav a, .ss-header #ss-navigation > a {
   transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.desktop .app-window.is-compact {
-  width: min(790px, 100%);
-  height: min(520px, calc(100dvh - var(--bar) - var(--dock) - 28px));
-}
-.app-window.is-compact .app-body { grid-template-columns: minmax(0,1fr); }
-.app-window.is-compact .sidebar { display: none; }
 
 @media (641px <= width <= 1024px) {
   .desktop { --glass-gutter: clamp(12px, 2vw, 22px); }
   .desktop .app-body { grid-template-columns: 170px minmax(0, 1fr); }
-  .desktop .app-window.is-compact .app-body { grid-template-columns: minmax(0, 1fr); }
   .desktop .side-nav a { min-height: 44px; }
   .desktop .overview, .desktop .folder-content { padding-inline: clamp(18px, 4vw, 40px); }
 }
@@ -314,14 +298,9 @@ body.desktop {
     min-height: 0;
   }
   .desktop .app-window.is-expanded { height: auto; inset-block: var(--bar) var(--dock); }
-  .desktop .app-window.is-compact {
-    width: min(440px, 100%);
-    height: clamp(220px, 57dvh, calc(100dvh - var(--bar) - var(--dock) - 16px));
-  }
-  .desktop .app-titlebar { min-height: 46px; grid-template-columns: 82px minmax(0,1fr) auto; gap: 4px; }
+    .desktop .app-titlebar { min-height: 46px; grid-template-columns: 82px minmax(0,1fr) auto; gap: 4px; }
   .desktop .window-options { gap: 4px; }
-  #window-size { font-size: 16px; min-height: 36px; }
-  .desktop #open-page { max-width: 39px; font-size: .65rem; text-align: center; }
+    .desktop #open-page { max-width: 39px; font-size: .65rem; text-align: center; }
   .desktop .window-controls button { min-height: 44px; }
   .desktop .dock :is(a,button) { min-height: 48px; }
   .desktop .system-search { min-height: 44px; }
@@ -330,4 +309,57 @@ body.desktop {
 }
 @media (prefers-reduced-motion: reduce) {
   .desktop .system-nav a, .ss-header #ss-navigation > a { transition: none; }
+}
+
+.desktop .dock {
+  background: linear-gradient(165deg, #ffffff39, #d8e9f513 60%, #c4dcf522), #1b35523b;
+  border-color: #ffffff59;
+  box-shadow: inset 0 1px #ffffff55, 0 8px 25px #10243c36;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  text-shadow: 0 1px 3px #0b1b30, 0 1px 5px #0b1b30;
+}
+.desktop .app-window:not(.is-expanded) {
+  position: relative;
+  width: min(var(--window-width, 1160px), 100%);
+  height: min(var(--window-height, 715px), calc(100dvh - var(--bar) - var(--dock) - 16px));
+  min-height: min(220px, calc(100dvh - var(--bar) - var(--dock) - 16px));
+  container-type: inline-size;
+}
+.desktop .app-window.is-floating:not(.is-expanded) { position: fixed; }
+@container (max-width: 640px) {
+  .desktop .app-body { grid-template-columns: minmax(0,1fr); }
+  .desktop .sidebar { display: none; }
+}
+.window-resize {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px 0 0;
+  background: #e7f1fad9;
+  color: #385a78;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.window-resize::before {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 14px;
+  height: 14px;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 4px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.is-expanded .window-resize { display: none; }
+@media (pointer: coarse) {
+  .window-resize { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .desktop .dock { background: #263f59; }
 }

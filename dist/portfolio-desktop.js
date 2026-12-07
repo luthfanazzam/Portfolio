@@ -98,10 +98,9 @@
     shortcuts.hidden = locked || open;
   }
 
-  function setWindowSize(size) {
-    const expanded = size === "expanded";
-    app.classList.toggle("is-compact", size === "compact");
-    select("#window-size").value = size;
+  function setExpanded(expanded) {
+    app.style.removeProperty("--window-width");
+    app.style.removeProperty("--window-height");
     app.classList.remove('is-floating');
     app.style.removeProperty('left');
     app.style.removeProperty('top');
@@ -110,10 +109,6 @@
     expandButton.setAttribute('aria-pressed', String(expanded));
     expandButton.setAttribute('aria-label', expanded ? 'Restore window size' : 'Expand window');
     expandButton.title = expanded ? 'Restore size' : 'Expand';
-  }
-
-  function setExpanded(expanded) {
-    setWindowSize(expanded ? "expanded" : "regular");
   }
 
   function refreshNavigation() {
@@ -377,7 +372,7 @@
     content.querySelector('.project-grid')?.classList.toggle('is-list', workLayout === 'list');
   });
 
-  select("#window-size").addEventListener("change", event => setWindowSize(event.target.value));
+
   expandButton.addEventListener('click', () => setExpanded(!app.classList.contains('is-expanded')));
   select('[data-window="minimize"]').addEventListener('click', () => {
     showWindow(false);
@@ -422,6 +417,44 @@
       app.style.removeProperty('width');
       setExpanded(false);
     }
+  });
+
+  const resizeHandle = select('.window-resize');
+  let resize;
+
+  function resizeWindow(width, height) {
+    const bounds = app.getBoundingClientRect();
+    const maxWidth = app.classList.contains('is-floating')
+      ? innerWidth - bounds.left : select('.desktop-stage').clientWidth - 16;
+    const maxHeight = select('.dock').getBoundingClientRect().top - bounds.top - 8;
+    const clamp = (value, min, max) => Math.max(Math.min(min, max), Math.min(value, max));
+    app.style.setProperty('--window-width', clamp(width, 280, maxWidth) + 'px');
+    app.style.setProperty('--window-height', clamp(height, 220, maxHeight) + 'px');
+    if (app.classList.contains('is-floating')) app.style.removeProperty('width');
+  }
+
+  resizeHandle.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    const bounds = app.getBoundingClientRect();
+    app.style.left = bounds.left + 'px';
+    app.style.top = bounds.top + 'px';
+    app.style.setProperty('--window-width', bounds.width + 'px');
+    app.style.setProperty('--window-height', bounds.height + 'px');
+    app.classList.add('is-floating');
+    resize = { id: event.pointerId, x: event.clientX, y: event.clientY, width: bounds.width, height: bounds.height };
+    resizeHandle.setPointerCapture(event.pointerId);
+  });
+  resizeHandle.addEventListener('pointermove', event => {
+    if (resize?.id !== event.pointerId) return;
+    resizeWindow(resize.width + event.clientX - resize.x, resize.height + event.clientY - resize.y);
+  });
+  resizeHandle.addEventListener('lostpointercapture', () => { resize = undefined; });
+  resizeHandle.addEventListener('keydown', event => {
+    const step = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const bounds = app.getBoundingClientRect();
+    resizeWindow(bounds.width + step[0], bounds.height + step[1]);
   });
 
   select('[data-search]').addEventListener('click', event => openSearch(event.currentTarget));
