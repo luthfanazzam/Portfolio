@@ -901,3 +901,41 @@ body.desktop.cc-dark, html.portfolio-dark {
   .desktop .dock { gap: 3px; padding-inline: 5px; }
   .desktop .dock :is(a,button) { min-width: 34px; }
 }
+
+/* Shared icon slots align status panels, workspace menus, and search results. */
+.desktop :is(.menu-art,.menu-glyph) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+.desktop .menu-glyph { font-size: 1rem; line-height: 1; margin-inline-end: 6px; }
+.desktop .system-menu :is(a,button):has(.menu-art) { display: flex; align-items: center; gap: 8px; }
+.desktop .system-menu .cc-fullscreen { display: flex; align-items: center; justify-content: center; }
+.desktop .system-menu .cc-fullscreen .menu-glyph { margin-inline-end: 3px; }
+
+.desktop #search-panel {
+  position: fixed;
+  inset: min(20dvh, 150px) 0 auto;
+  width: min(560px, calc(100% - 24px));
+  max-height: min(68dvh, 540px);
+  margin: 0 auto;
+  padding: 12px;
+}
+.desktop #search-panel .search-head { padding: 0 4px; }
+.desktop #search-panel .search-field { min-height: 46px; border-radius: 10px; }
+.desktop #search-panel .search-icon { width: 22px; height: 22px; }
+.desktop #global-results a {
+  display: grid;
+  grid-template-columns: 25px minmax(0,1fr) auto;
+  align-items: center;
+  min-height: 42px;
+  column-gap: 10px;
+}
+.desktop .spotlight-result-title { overflow-wrap: anywhere; }
+.desktop #global-results small { max-width: 110px; }
+@media (max-width: 640px) {
+  .desktop #search-panel { inset-block-start: calc(var(--bar) + 14px); }
+}

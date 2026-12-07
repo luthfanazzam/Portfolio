@@ -302,14 +302,24 @@
 
   function searchMatches(entries) {
     const term = globalQuery.value.trim().toLowerCase();
-    const matches = term ? entries.filter(([,name,category]) => (name + ' ' + category).toLowerCase().includes(term))
+    const words = term.split(/\s+/);
+    const matches = term ? entries.filter(([,name,category]) =>
+      words.every(word => (name + ' ' + category).toLowerCase().includes(word)))
+      .sort((a, b) => Number(b[1].toLowerCase().startsWith(term)) - Number(a[1].toLowerCase().startsWith(term)))
       : entries.slice(0, 8);
     const results = matches.map(([path,name,category]) => {
-      const link = routeLink(path, name);
-      link.append(element('small', '', category));
+      const icon = element('span', 'menu-art');
+      icon.dataset.icon = path === '/' ? 'home' : ({work: 'work', playground: 'gallery', about: 'about', contact: 'contact'})[path.split('/')[1]];
+      icon.setAttribute('aria-hidden', 'true');
+      const link = routeLink(path, '');
+      link.append(icon, element('span', 'spotlight-result-title', name), element('small', '', category));
       return link;
     });
-    if (!results.length) results.push(element('p', 'status', 'No results found.'));
+    if (!results.length) {
+      const empty = element('p', 'status', 'No results found.');
+      empty.setAttribute('role', 'status');
+      results.push(empty);
+    }
     globalResults.replaceChildren(...results);
   }
 
@@ -319,7 +329,11 @@
     ...(designs ?? []).map(item => ['/playground/' + item.id + '/', item.title, 'Playground'])
   ]);
   function openSearch(trigger) {
-    if (locked || search.open || launchpad.open) return;
+    if (locked || launchpad.open) return;
+    if (search.open) {
+      search.close();
+      return;
+    }
     lastSearchTrigger = trigger ?? document.activeElement;
     globalQuery.value = '';
     globalResults.textContent = '';
@@ -464,13 +478,16 @@
 
   select('[data-search]').addEventListener('click', event => openSearch(event.currentTarget));
   globalQuery.addEventListener('input', () => searchable.then(searchMatches));
+  search.addEventListener('click', event => {
+    if (event.target === search) search.close();
+  });
   search.addEventListener('close', () => {
     if (!search.contains(document.activeElement) && document.activeElement === content) return;
     lastSearchTrigger?.focus();
   });
   document.addEventListener('keydown', event => {
     if (launchpad.open) return;
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    if ((event.metaKey || event.ctrlKey) && (event.key.toLowerCase() === 'k' || event.code === 'Space')) {
       event.preventDefault();
       openSearch();
     } else if (search.open && event.target === globalQuery && ['ArrowDown', 'Enter'].includes(event.key)) {
@@ -481,7 +498,9 @@
       else first.focus();
     } else if (search.open && ['ArrowDown', 'ArrowUp'].includes(event.key) && globalResults.contains(event.target)) {
       event.preventDefault();
-      const next = event.key === 'ArrowDown' ? event.target.nextElementSibling : event.target.previousElementSibling ?? globalQuery;
+      const next = event.key === 'ArrowDown'
+        ? event.target.nextElementSibling ?? globalResults.firstElementChild
+        : event.target.previousElementSibling ?? globalQuery;
       next?.focus();
     } else if (!search.open && workspaceOpen && !galleryControls.hidden && !event.altKey && !event.metaKey && !event.ctrlKey) {
       if (event.key === 'Escape') navigate('/playground/');
@@ -583,7 +602,7 @@
     } else setExpanded(!app.classList.contains('is-expanded'));
   });
   document.addEventListener('fullscreenchange', () => {
-    expandControl.textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Enter Fullscreen';
+    expandControl.querySelector('[data-fullscreen-label]').textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Enter Fullscreen';
   });
   select('#display-brightness').addEventListener('input', event => {
     document.body.style.setProperty('--desktop-dim', (100 - Number(event.target.value)) / 140);

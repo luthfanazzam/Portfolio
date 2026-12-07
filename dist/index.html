@@ -18,40 +18,40 @@
   <button type="button" class="system-brand" popovertarget="session-menu" aria-label="System menu"><span class="monogram" data-icon="brand" aria-hidden="true"></span></button>
   <button type="button" id="active-app" popovertarget="desktop-menu">Portfolio</button>
   <nav id="desktop-menu" class="system-menu system-nav" popover aria-label="Desktop menu">
-    <a href="/" data-route="/">Overview</a>
-    <a href="/work/" data-route="/work/">Work</a>
-    <a href="/playground/" data-route="/playground/">Playground</a>
-    <a href="/about/" data-route="/about/">About</a>
-    <a href="/contact/" data-route="/contact/">Contact</a>
+    <a href="/" data-route="/"><span class="menu-art" data-icon="home" aria-hidden="true"></span>Overview</a>
+    <a href="/work/" data-route="/work/"><span class="menu-art" data-icon="work" aria-hidden="true"></span>Work</a>
+    <a href="/playground/" data-route="/playground/"><span class="menu-art" data-icon="gallery" aria-hidden="true"></span>Playground</a>
+    <a href="/about/" data-route="/about/"><span class="menu-art" data-icon="about" aria-hidden="true"></span>About</a>
+    <a href="/contact/" data-route="/contact/"><span class="menu-art" data-icon="contact" aria-hidden="true"></span>Contact</a>
   </nav>
   <section id="session-menu" class="system-menu" popover aria-label="System menu">
-    <a href="/about/" data-route="/about/">About this portfolio</a>
-    <button type="button" data-session="sleep">Sleep</button>
-    <button type="button" data-session="restart">Restart</button>
-    <button type="button" data-session="off">Shut down</button>
-    <button type="button" data-session="lock">Lock screen</button>
-    <button type="button" data-session="logout">Log out</button>
+    <a href="/about/" data-route="/about/"><span class="menu-glyph" aria-hidden="true">ⓘ</span>About this portfolio</a>
+    <button type="button" data-session="sleep"><span class="menu-glyph" aria-hidden="true">☾</span>Sleep</button>
+    <button type="button" data-session="restart"><span class="menu-glyph" aria-hidden="true">↻</span>Restart</button>
+    <button type="button" data-session="off"><span class="menu-glyph" aria-hidden="true">⏻</span>Shut down</button>
+    <button type="button" data-session="lock"><span class="menu-glyph" aria-hidden="true">▣</span>Lock screen</button>
+    <button type="button" data-session="logout"><span class="menu-glyph" aria-hidden="true">↪</span>Log out</button>
   </section>
   <div class="system-utils">
     <button type="button" class="status-button battery-button" aria-label="Battery status" popovertarget="battery-panel"><span id="battery-level" aria-hidden="true"></span><span class="status-icon battery-icon" aria-hidden="true"></span></button>
     <button type="button" class="status-button" aria-label="Connection status" popovertarget="connection-panel"><span class="status-icon wifi-icon" aria-hidden="true"></span></button>
-    <button type="button" data-search class="system-search status-button" aria-label="Search portfolio"><span class="status-icon spotlight-icon" aria-hidden="true"></span></button>
+    <button type="button" data-search class="system-search status-button" aria-label="Spotlight Search" aria-haspopup="dialog"><span class="status-icon spotlight-icon" aria-hidden="true"></span></button>
     <button type="button" class="status-button" aria-label="Control Center" popovertarget="desktop-controls"><span class="status-icon controls-icon" aria-hidden="true"></span></button>
     <button type="button" class="status-button clock-button" aria-label="Jakarta date and time" popovertarget="clock-panel"><time id="jakarta-time"></time></button>
   </div>
   <section id="battery-panel" class="system-menu status-panel" popover aria-label="Battery"><strong>Battery</strong><p id="battery-status">Battery level unavailable in this browser.</p></section>
-  <section id="connection-panel" class="system-menu status-panel" popover aria-label="Connection"><label class="cc-switch">Wi-Fi <input type="checkbox" role="switch" data-setting="wifi" checked></label><small id="connection-status"></small></section>
+  <section id="connection-panel" class="system-menu status-panel" popover aria-label="Connection"><label class="cc-switch"><span class="menu-glyph" aria-hidden="true">◔</span>Wi-Fi <input type="checkbox" role="switch" data-setting="wifi" checked></label><small id="connection-status"></small></section>
   <section id="desktop-controls" class="system-menu status-panel" popover aria-label="Control Center">
     <div class="cc-tile cc-network">
-      <label class="cc-switch"><span>Wi-Fi <small data-label="wifi"></small></span><input type="checkbox" role="switch" data-setting="wifi" checked></label>
-      <label class="cc-switch"><span>Bluetooth <small data-label="bluetooth"></small></span><input type="checkbox" role="switch" data-setting="bluetooth" checked></label>
-      <label class="cc-switch"><span>AirDrop <small data-label="airdrop"></small></span><input type="checkbox" role="switch" data-setting="airdrop"></label>
+      <label class="cc-switch"><span><span class="menu-glyph" aria-hidden="true">◔</span>Wi-Fi <small data-label="wifi"></small></span><input type="checkbox" role="switch" data-setting="wifi" checked></label>
+      <label class="cc-switch"><span><span class="menu-glyph" aria-hidden="true">ᛒ</span>Bluetooth <small data-label="bluetooth"></small></span><input type="checkbox" role="switch" data-setting="bluetooth" checked></label>
+      <label class="cc-switch"><span><span class="menu-glyph" aria-hidden="true">◎</span>AirDrop <small data-label="airdrop"></small></span><input type="checkbox" role="switch" data-setting="airdrop"></label>
     </div>
-    <label class="cc-tile cc-mode cc-switch">Dark Mode <input type="checkbox" role="switch" data-setting="dark"></label>
-    <label class="cc-tile cc-keyboard cc-switch">Keyboard light <input type="checkbox" role="switch" data-setting="keyboard"></label>
-    <button class="cc-tile cc-fullscreen" type="button" id="control-expand">Enter Fullscreen</button>
-    <label class="cc-tile cc-slider">Display <input type="range" id="display-brightness" min="15" max="100" value="100"></label>
-    <label class="cc-tile cc-slider">Sound <input type="range" id="sound-volume" min="0" max="100" value="40"></label>
+    <label class="cc-tile cc-mode cc-switch"><span class="menu-glyph" aria-hidden="true">◐</span>Dark Mode <input type="checkbox" role="switch" data-setting="dark"></label>
+    <label class="cc-tile cc-keyboard cc-switch"><span class="menu-glyph" aria-hidden="true">⌨</span>Keyboard light <input type="checkbox" role="switch" data-setting="keyboard"></label>
+    <button class="cc-tile cc-fullscreen" type="button" id="control-expand"><span class="menu-glyph" aria-hidden="true">⛶</span><span data-fullscreen-label>Enter Fullscreen</span></button>
+    <label class="cc-tile cc-slider"><span class="menu-glyph" aria-hidden="true">☼</span>Display <input type="range" id="display-brightness" min="15" max="100" value="100"></label>
+    <label class="cc-tile cc-slider"><span class="menu-glyph" aria-hidden="true">♫</span>Sound <input type="range" id="sound-volume" min="0" max="100" value="40"></label>
     <div class="cc-tile cc-sound"><span>Sound preview</span><button type="button" id="sound-preview" aria-pressed="false">Play</button></div>
   </section>
   <section id="clock-panel" class="system-menu status-panel" popover aria-label="Date and time"><strong>Jakarta · WIB</strong><p id="clock-date"></p></section>
@@ -147,9 +147,9 @@
 </dialog>
 
 <dialog id="search-panel" aria-labelledby="search-title">
-  <div class="search-head"><h2 id="search-title">Search portfolio</h2><form method="dialog"><button type="submit" aria-label="Close search">×</button></form></div>
-  <label class="search-field"><span class="search-icon" data-icon="search" aria-hidden="true"></span><input type="search" id="global-query" aria-label="Search pages, projects, and designs" placeholder="Search pages, projects, and designs" autofocus></label>
-  <div id="global-results"></div>
+  <div class="search-head"><h2 id="search-title">Spotlight Search</h2><form method="dialog"><button type="submit" aria-label="Close search">×</button></form></div>
+  <label class="search-field"><span class="search-icon" data-icon="search" aria-hidden="true"></span><input type="search" id="global-query" aria-label="Search pages, projects, and designs" placeholder="Spotlight Search" autofocus></label>
+  <div id="global-results" role="region" aria-label="Search results"></div>
 </dialog>
 </body>
 </html>
