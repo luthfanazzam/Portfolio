@@ -1,0 +1,53 @@
+/* Project presentations: original artwork, contextual motion. */
+.bento-art-registration{background:radial-gradient(ellipse at 75% 20%,#ffe5b9 0,transparent 55%),linear-gradient(135deg,#f9a66b,#ffd4aa 60%,#e9976c);color:#713a24}
+.bento-art-booking{background:radial-gradient(ellipse at 85% 80%,#354c94 0,transparent 50%),linear-gradient(140deg,#10192f,#1e3152 70%,#233e65);color:#dbe8ff}
+.bento-art-bksa{background:radial-gradient(ellipse at 80% 15%,#e4ffed,transparent 60%),linear-gradient(145deg,#b7e1cd,#d5eddf 65%,#a7d7c3)}
+.bento-art-invite{background:radial-gradient(ellipse at 20% 20%,#f7eeff,transparent 65%),linear-gradient(145deg,#d9cdf8,#c8b9ef 65%,#e8ddfb)}
+.bento-art::before,.bento-art::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.bento-art::before{inset:0;background-image:radial-gradient(currentColor .7px,transparent .9px);background-size:18px 18px;opacity:.13;mask-image:linear-gradient(135deg,transparent,#000)}
+.bento-art::after{width:70%;height:80%;border:1px solid #ffffff50;border-radius:50%;right:-20%;bottom:-40%;transform:rotate(-30deg)}
+.bento-art-registration::after{border:0;background:#fff4;filter:blur(28px);right:-30%;bottom:-45%}
+.bento-art-booking::before{background-size:27px 27px;opacity:.32}
+.bento-art-booking::after{border-color:#9cbcfb30;box-shadow:0 0 0 28px #bdd6ff04,0 0 0 70px #bdd6ff04}
+.bento-art-bksa::after{border:2px dashed #538e7150;right:-15%;bottom:-25%;width:65%;height:95%}
+.bento-journey-tile{background:#293c60c9;color:#edf4ff;border-color:#ffffff36;box-shadow:0 14px 30px #0003;backdrop-filter:blur(16px)}
+.bento-art-registration .bento-screen,.bento-art-registration .bento-phone{box-shadow:0 18px 38px #8c432e30}
+.bento-art-booking .bento-screen,.bento-art-booking .bento-phone{box-shadow:0 22px 40px #0005}
+.bento-art .bento-reg-desktop{animation:pm-desktop 9s ease-in-out infinite}
+.bento-art .bento-reg-mobile{animation:pm-phone 9s ease-in-out infinite}
+.bento-art .bento-path-line>span{transform-origin:left;animation:pm-path 9s ease-in-out infinite}
+.bento-art .bento-outlet{animation:pm-outlet 10s ease-in-out infinite}
+.bento-art .bento-booking-phone{animation:pm-booking-phone 10s ease-in-out infinite}
+.bento-outlet>img,.bento-booking-phone>img{animation:pm-scroll 10s cubic-bezier(.35,0,.2,1) infinite}
+.bento-art .bento-mark-tile{animation:pm-brand 8s ease-in-out infinite}
+.bento-mark-tile>svg{animation:pm-logo 8s ease-in-out infinite}
+.bento-swatch-tile>i{animation:pm-swatch 8s ease-in-out infinite}
+.bento-swatch-tile>i:nth-child(2){animation-delay:.25s}.bento-swatch-tile>i:nth-child(3){animation-delay:.5s}
+.bento-art .bento-invite-mark{animation:pm-invite 8s ease-in-out infinite}
+.bento-message{animation:pm-message 8s ease-in-out infinite}
+.bento-response{animation:pm-message 8s .5s ease-in-out infinite}
+.bento-response i{animation:pm-wave 1.6s ease-in-out infinite alternate}
+.bento-response i:nth-child(2n){animation-delay:-.8s}.bento-response i:nth-child(3n){animation-delay:-.4s}.bento-response i:nth-child(5n){animation-delay:-1.2s}
+.bento-invite-wordmark{animation:pm-wordmark 8s ease-in-out infinite}
+.bento-art *{animation-play-state:paused!important}
+.bento-art.pm-visible:not(.pm-paused):not(.pm-reset) *{animation-play-state:running!important}
+.bento-art.pm-reset *{animation-name:none!important}
+.pm-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:400 12px/1.4 Inter,Arial,sans-serif;color:#6b6b6b;margin:0 0 22px}
+.pm-controls>span{margin-right:auto;letter-spacing:.02em}
+.pm-controls button{font:inherit;color:#363636;background:#fff;border:1px solid #dedede;border-radius:24px;padding:9px 13px;cursor:pointer;min-height:36px;transition:background .2s}
+.pm-controls button:hover{background:#f2f2f2}.pm-controls button:focus-visible{outline:2px solid #5e67ad;outline-offset:3px}
+.case-bento-cover .pm-controls{padding:14px 0 0;margin:0}.pm-controls button:disabled{opacity:.5;cursor:default}
+@keyframes pm-desktop{0%,100%{transform:translateY(2%) rotate(-4deg)}50%{transform:translateY(-2%) rotate(-2deg)}}
+@keyframes pm-phone{0%,100%{transform:translateY(0) rotate(6deg)}50%{transform:translateY(-8%) rotate(3deg)}}
+@keyframes pm-path{0%,10%,100%{transform:scaleX(.2);opacity:.4}35%,80%{transform:scaleX(1);opacity:1}}
+@keyframes pm-outlet{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2%) rotate(-1deg)}}
+@keyframes pm-booking-phone{0%,100%{transform:translateY(0) rotate(6deg)}50%{transform:translateY(3%) rotate(4deg)}}
+@keyframes pm-scroll{0%,18%,100%{transform:translateY(0)}65%,82%{transform:translateY(var(--pm-scroll,0px))}}
+@keyframes pm-brand{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-2%) rotate(-1deg)}}
+@keyframes pm-logo{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes pm-swatch{0%,15%,100%{transform:translateY(0)}35%,50%{transform:translateY(-15%)}}
+@keyframes pm-invite{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3%) rotate(-2deg)}}
+@keyframes pm-message{0%,100%{transform:translateY(6%);opacity:.65}20%,80%{transform:translateY(0);opacity:1}}
+@keyframes pm-wave{from{transform:scaleY(.45)}to{transform:scaleY(1.2)}}
+@keyframes pm-wordmark{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+@media(prefers-reduced-motion:reduce){.bento-art *{animation:none!important}.pm-controls button{display:none}}

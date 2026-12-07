@@ -1,0 +1,30 @@
+#studio-gallery {
+  padding: 0;
+  width: min(960px, calc(100vw - 24px));
+  max-height: min(85dvh, 740px);
+  background: var(--studio-paper);
+  color: var(--studio-navy);
+  border: 1px solid #b7c7c6;
+  border-radius: 16px;
+  overflow: hidden;
+}
+#studio-gallery[open] { display: flex; flex-direction: column; }
+#studio-gallery [hidden] { display: none; }
+.gallery-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 16px; background: #e1ebe6; border-bottom: 1px solid #c3d2cb; }
+.gallery-tools button { min-height: 38px; border: 1px solid #6c8b83; color: #193b37; background: #f5f2e9; border-radius: 6px; padding: 5px 10px; font-weight: 650; }
+.gallery-tools button[aria-pressed=true], .gallery-tools button:hover:not(:disabled) { background: #c7ded2; }
+.gallery-tools button:disabled { opacity: .48; cursor: default; }
+.gallery-step { display: flex; gap: 4px; }
+.gallery-tools output { margin-left: auto; font-size: 13px; font-weight: 650; }
+.gallery-scroll { overflow: auto; padding: clamp(10px, 3vw, 22px); min-height: 0; }
+.gallery-grid { display: grid; list-style: none; padding: 0; margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.gallery-grid button { width: 100%; display: grid; gap: 7px; padding: 8px; border: 1px solid #bbc9c6; text-align: left; border-radius: 9px; background: #fffefa; color: inherit; }
+.gallery-grid button:hover { border-color: #285a53; background: #eaf1ed; }
+.gallery-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #e5ece8; border-radius: 4px; }
+.gallery-grid span { font-size: 13px; font-weight: 700; }
+.gallery-detail { margin: 0; text-align: center; }
+.gallery-detail img { display: block; margin: auto; width: 100%; height: clamp(150px, 48dvh, 480px); object-fit: contain; background: #e5ece8; border-radius: 8px; }
+.gallery-detail figcaption { padding: 12px 0 0; }
+.gallery-detail figcaption p { margin: 4px 0 0; }
+.gallery-status { text-align: center; }
+@media (max-width: 620px) { .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; } }

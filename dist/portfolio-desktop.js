@@ -1,0 +1,471 @@
+(() => {
+  const select = selector => document.querySelector(selector);
+  const app = select('#portfolio-window');
+  const content = select('#app-content');
+  const overview = content.firstElementChild.cloneNode(true);
+  const titlebar = select('#titlebar');
+  const title = select('#window-title');
+  const page = select('#open-page');
+  const toolbar = select('.app-toolbar');
+  const parentButton = select('#route-parent');
+  const workControls = select('#work-controls');
+  const galleryControls = select('.gallery-controls');
+  const expandButton = select('[data-window="expand"]');
+  const shortcuts = select('.desktop-shortcuts');
+  const entry = select('.entry-screen');
+  const search = select('#search-panel');
+  const globalQuery = select('#global-query');
+  const globalResults = select('#global-results');
+  const sections = new Map([
+    ['/', 'Portfolio'], ['/work/', 'Selected Work'], ['/playground/', 'Playground'],
+    ['/about/', 'About'], ['/contact/', 'Contact']
+  ]);
+  const aliases = new Map([
+    ['artefact-review', 'astra-account-registration'], ['willow-ash', 'daihatsu-booking-service'],
+    ['frame-festival', 'bksa-logo-design'], ['fern-quarterly', 'invite-logo-design']
+  ]);
+  const artwork = {
+    registration: '/assets/registration/account-choice-current.png',
+    booking: '/assets/booking/booking-desktop.png',
+    teman: '/assets/teman-bicaramu/home.png',
+    bksa: '/assets/bksa-logo-original.png',
+    invite: '/assets/invite-logo-original.png'
+  };
+  const workOrder = ['registration', 'booking', 'teman', 'bksa', 'invite'];
+  const loadJSON = async path => {
+    if (window.portfolioOffline) return window.portfolioOffline.data[path];
+    const response = await fetch(path);
+    if (!response.ok) throw new Error('Unable to load ' + path);
+    return response.json();
+  };
+  const projectData = loadJSON('/portfolio-projects.json')
+    .then(data => {
+      const projects = new Map(Object.values(data).map(project => [project.id, project]));
+      return workOrder.map(id => projects.get(id)).filter(Boolean);
+    }).catch(() => null);
+  const galleryData = loadJSON('/playground-items.json').catch(() => null);
+  let route = '/';
+  let renderVersion = 0;
+  let workLayout = 'grid';
+  let workQuery = '';
+  let workFilter = 'all';
+  let currentGallery = [];
+  let drag;
+  let workspaceOpen = true;
+  let locked = false;
+  let lastSearchTrigger;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function cleanPath(path) {
+    const parts = path.split('/').filter(Boolean);
+    if (parts[0] === 'work' && parts[1]) parts[1] = aliases.get(parts[1]) ?? parts[1];
+    if (parts.length > 2 || !sections.has(parts.length ? '/' + parts[0] + '/' : '/')) return '/';
+    if (parts.length === 2 && !['work', 'playground'].includes(parts[0])) return '/';
+    return parts.length ? '/' + parts.join('/') + '/' : '/';
+  }
+
+  function asset(path) {
+    return window.portfolioOffline?.asset(path) ?? path;
+  }
+
+  function standalone(path) {
+    return path.startsWith('/playground/') ? '/playground/' : path;
+  }
+
+  function locationFor(path) {
+    const hash = path === '/' ? '' : '#' + path;
+    return window.portfolioOffline ? hash || '#/' : '/' + hash;
+  }
+
+  function routeLink(path, label, className) {
+    const link = element('a', className, label);
+    link.dataset.route = path;
+    link.href = window.portfolioOffline ? locationFor(path) : path.startsWith('/playground/') && path !== '/playground/' ? '/#' + path : path;
+    return link;
+  }
+
+  function showWindow(open) {
+    workspaceOpen = open;
+    app.hidden = locked || !open;
+    shortcuts.hidden = locked || open;
+  }
+
+  function setExpanded(expanded) {
+    app.classList.remove('is-floating');
+    app.style.removeProperty('left');
+    app.style.removeProperty('top');
+    app.style.removeProperty('width');
+    app.classList.toggle('is-expanded', expanded);
+    expandButton.setAttribute('aria-pressed', String(expanded));
+    expandButton.setAttribute('aria-label', expanded ? 'Restore window size' : 'Expand window');
+    expandButton.title = expanded ? 'Restore size' : 'Expand';
+  }
+
+  function refreshNavigation() {
+    const section = route === '/' ? '/' : '/' + route.split('/')[1] + '/';
+    for (const link of document.querySelectorAll('.sidebar a[data-route],.dock a[data-route],.system-nav a[data-route]')) {
+      if (link.dataset.route === section) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function setWindow(name, parent, parentLabel) {
+    title.textContent = name;
+    document.title = route === '/' ? 'Luthfan Azzam — Product Designer' : name + ' — Luthfan Azzam';
+    page.hidden = route === '/' || Boolean(window.portfolioOffline);
+    page.href = standalone(route);
+    toolbar.hidden = !parent;
+    parentButton.dataset.parent = parent ?? '/';
+    parentButton.textContent = parent ? '‹  ' + parentLabel : '';
+    workControls.hidden = route !== '/work/';
+    galleryControls.hidden = true;
+  }
+
+  function folderHeading(name, description) {
+    const section = element('section', 'folder-content');
+    section.append(element('h1', '', name), element('p', '', description));
+    return section;
+  }
+
+  function projectCard(project) {
+    const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
+    const art = element('div', 'project-art project-art-' + project.id);
+    const img = element('img');
+    img.src = asset(artwork[project.id]);
+    img.alt = '';
+    img.loading = 'lazy';
+    art.append(img);
+    const label = element('div', 'project-label');
+    label.append(element('p', '', project.category), element('h3', '', project.title),
+      element('small', '', project.subtitle));
+    link.append(art, label);
+    return link;
+  }
+
+  async function showWork(version) {
+    setWindow('Selected Work', '/', 'Portfolio');
+    const section = folderHeading('Selected work', 'Product design and visual identity projects.');
+    const filters = element('div', 'work-filters');
+    const queryLabel = element('label', '', 'Find a project');
+    const query = element('input');
+    query.type = 'search';
+    query.value = workQuery;
+    query.placeholder = 'Search projects';
+    queryLabel.append(query);
+    const filterLabel = element('label', '', 'Discipline');
+    const filter = element('select');
+    for (const [value, name] of [['all', 'All projects'], ['product', 'Product design'], ['brand', 'Visual identity']]) {
+      const option = element('option', '', name);
+      option.value = value;
+      filter.append(option);
+    }
+    filter.value = workFilter;
+    filterLabel.append(filter);
+    filters.append(queryLabel, filterLabel);
+    const status = element('p', '', 'Loading projects…');
+    status.setAttribute('role', 'status');
+    const grid = element('div', 'project-grid');
+    section.append(filters, status, grid);
+    content.append(section);
+    const projects = await projectData;
+    if (version !== renderVersion) return;
+    if (!projects) {
+      status.replaceChildren('Projects are temporarily unavailable. ', element('a', '', 'Open Work page'));
+      status.lastElementChild.href = '/work/';
+      return;
+    }
+    function update() {
+      workQuery = query.value;
+      workFilter = filter.value;
+      const term = workQuery.trim().toLowerCase();
+      const matches = projects.filter(project => {
+        const discipline = project.category === 'Visual Identity' ? 'brand' : 'product';
+        return (workFilter === 'all' || workFilter === discipline) &&
+          [project.title, project.category, project.subtitle].join(' ').toLowerCase().includes(term);
+      });
+      status.textContent = matches.length ? matches.length + (matches.length === 1 ? ' project' : ' projects') : 'No projects match your search.';
+      grid.replaceChildren(...matches.map(projectCard));
+      grid.classList.toggle('is-list', workLayout === 'list');
+    }
+    query.addEventListener('input', update);
+    filter.addEventListener('change', update);
+    update();
+  }
+
+  function galleryCard(item) {
+    const link = routeLink('/playground/' + item.id + '/', '', 'gallery-card');
+    const img = element('img');
+    img.src = asset(item.src);
+    img.alt = '';
+    img.loading = 'lazy';
+    img.width = 300;
+    img.height = 200;
+    link.append(img, element('span', '', item.title));
+    return link;
+  }
+
+  async function showGallery(id, version) {
+    setWindow('Playground', '/', 'Portfolio');
+    const loading = element('p', 'status', 'Loading gallery…');
+    loading.setAttribute('role', 'status');
+    content.append(loading);
+    const items = await galleryData;
+    if (version !== renderVersion) return;
+    if (!items) {
+      loading.replaceChildren('The gallery is temporarily unavailable. ', element('a', '', 'Open Playground page'));
+      loading.lastElementChild.href = '/playground/';
+      return;
+    }
+    currentGallery = items;
+    const index = items.findIndex(item => item.id === id);
+    if (id && index === -1) {
+      loading.replaceChildren('This design could not be found. ', routeLink('/playground/', 'Browse all designs'));
+      return;
+    }
+    if (index === -1) {
+      const section = folderHeading('Playground', 'Interface explorations and small design experiments.');
+      const grid = element('div', 'gallery-grid');
+      grid.append(...items.map(galleryCard));
+      section.append(grid);
+      content.replaceChildren(section);
+      return;
+    }
+    const item = items[index];
+    setWindow(item.title, '/playground/', 'Playground');
+    galleryControls.hidden = false;
+    select('#gallery-position').textContent = (index + 1) + ' of ' + items.length;
+    select('[data-step="-1"]').disabled = index === 0;
+    select('[data-step="1"]').disabled = index === items.length - 1;
+    const figure = element('figure', 'gallery-focus');
+    const img = element('img');
+    img.alt = item.title + ' interface design';
+    img.addEventListener('error', () => img.replaceWith(element('p', 'status', 'The design image could not load.')));
+    img.src = asset(item.src);
+    const caption = element('figcaption');
+    caption.append(element('h1', '', item.title), element('p', '', item.description));
+    figure.append(img, caption);
+    content.replaceChildren(figure);
+  }
+
+  function showDocument(path, name, isCase) {
+    setWindow(name, isCase ? '/work/' : '/', isCase ? 'Selected work' : 'Portfolio');
+    const frame = element('iframe', 'case-frame');
+    frame.title = name;
+    if (window.portfolioOffline) frame.srcdoc = window.portfolioOffline.document(path);
+    else frame.src = path + '?in=desktop';
+    content.classList.add('has-frame');
+    content.replaceChildren(frame);
+  }
+
+  async function render() {
+    const version = ++renderVersion;
+    refreshNavigation();
+    content.classList.remove('has-frame');
+    content.replaceChildren();
+    content.scrollTop = 0;
+    const [, section, id] = route.split('/');
+    if (route === '/') {
+      setWindow('Portfolio');
+      content.append(overview.cloneNode(true));
+    } else if (route === '/work/') {
+      await showWork(version);
+    } else if (section === 'playground') {
+      await showGallery(id, version);
+    } else if (section === 'work') {
+      setWindow('Case study', '/work/', 'Selected work');
+      content.append(element('p', 'status', 'Loading case study…'));
+      const projects = await projectData;
+      if (version !== renderVersion) return;
+      const project = projects?.find(entry => entry.slug === id);
+      if (project) showDocument(route, project.title, true);
+      else {
+        const fallback = element('p', 'status', 'Case study unavailable. ');
+        fallback.append(routeLink('/work/', 'Browse selected work'));
+        content.replaceChildren(fallback);
+      }
+    } else {
+      showDocument(route, sections.get(route), false);
+    }
+  }
+
+  function navigate(target, updateURL = true) {
+    if (locked) return;
+    const next = cleanPath(target);
+    const changed = next !== route;
+    route = next;
+    if (updateURL) {
+      const url = locationFor(next);
+      const currentUrl = window.portfolioOffline ? location.hash : location.pathname + location.hash;
+      if (currentUrl !== url) history.pushState(null, '', url);
+    }
+    showWindow(true);
+    if (changed || !content.childElementCount) render();
+    content.focus({preventScroll: true});
+  }
+
+  function stepGallery(step) {
+    if (!route.startsWith('/playground/') || galleryControls.hidden) return;
+    const index = currentGallery.findIndex(item => '/playground/' + item.id + '/' === route);
+    const next = currentGallery[index + step];
+    if (next) navigate('/playground/' + next.id + '/');
+  }
+
+  function searchMatches(entries) {
+    const term = globalQuery.value.trim().toLowerCase();
+    const matches = term ? entries.filter(([,name,category]) => (name + ' ' + category).toLowerCase().includes(term))
+      : entries.slice(0, 8);
+    const results = matches.map(([path,name,category]) => {
+      const link = routeLink(path, name);
+      link.append(element('small', '', category));
+      return link;
+    });
+    if (!results.length) results.push(element('p', 'status', 'No results found.'));
+    globalResults.replaceChildren(...results);
+  }
+
+  const searchable = Promise.all([projectData, galleryData]).then(([projects, designs]) => [
+    ...[...sections.entries()].map(([path,name]) => [path,name,'Page']),
+    ...(projects ?? []).map(item => ['/work/' + item.slug + '/', item.title, item.category]),
+    ...(designs ?? []).map(item => ['/playground/' + item.id + '/', item.title, 'Playground'])
+  ]);
+  function openSearch(trigger) {
+    if (locked || search.open) return;
+    lastSearchTrigger = trigger ?? document.activeElement;
+    globalQuery.value = '';
+    globalResults.textContent = '';
+    search.showModal();
+    searchable.then(searchMatches);
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-route]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (search.open) search.close();
+    navigate(link.dataset.route);
+  });
+  window.addEventListener('popstate', () => navigate(location.hash.startsWith('#/') ? location.hash.slice(1) : '/', false));
+  window.addEventListener('message', event => {
+    const frame = content.querySelector('iframe');
+    if ((event.origin === location.origin || (window.portfolioOffline && event.origin === 'null')) &&
+        event.source === frame?.contentWindow && event.data?.type === 'portfolio-navigation' && typeof event.data.path === 'string') {
+      navigate(event.data.path);
+    }
+  });
+  parentButton.addEventListener('click', () => navigate(parentButton.dataset.parent));
+  document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => stepGallery(Number(button.dataset.step))));
+  workControls.addEventListener('click', event => {
+    const button = event.target.closest('[data-layout]');
+    if (!button) return;
+    workLayout = button.dataset.layout;
+    workControls.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    content.querySelector('.project-grid')?.classList.toggle('is-list', workLayout === 'list');
+  });
+
+  expandButton.addEventListener('click', () => setExpanded(!app.classList.contains('is-expanded')));
+  select('[data-window="minimize"]').addEventListener('click', () => {
+    showWindow(false);
+    select('.dock [aria-current]').focus();
+  });
+  select('[data-window="close"]').addEventListener('click', () => {
+    navigate('/');
+    setExpanded(false);
+    showWindow(false);
+    select('.dock [aria-current]').focus();
+  });
+  document.querySelectorAll('.dock a[data-route]').forEach(link => link.addEventListener('click', event => {
+    if (workspaceOpen || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+        !link.hasAttribute('aria-current')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    showWindow(true);
+    content.focus({preventScroll: true});
+  }));
+  titlebar.addEventListener('dblclick', event => {
+    if (!event.target.closest('a,button')) setExpanded(!app.classList.contains('is-expanded'));
+  });
+  titlebar.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a,button') || app.classList.contains('is-expanded')) return;
+    const rect = app.getBoundingClientRect();
+    drag = {id: event.pointerId, x: event.clientX - rect.left, y: event.clientY - rect.top};
+    titlebar.setPointerCapture(event.pointerId);
+  });
+  titlebar.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const rect = app.getBoundingClientRect();
+    const top = select('.system-bar').getBoundingClientRect().bottom;
+    const bottom = select('.dock').getBoundingClientRect().top;
+    app.style.left = Math.max(0, Math.min(innerWidth - rect.width, event.clientX - drag.x)) + 'px';
+    app.style.top = Math.max(top, Math.min(bottom - rect.height, event.clientY - drag.y)) + 'px';
+    app.style.width = rect.width + 'px';
+    app.classList.add('is-floating');
+  });
+  titlebar.addEventListener('lostpointercapture', () => { drag = undefined; });
+  window.addEventListener('resize', () => {
+    if (app.classList.contains('is-floating')) {
+      app.style.removeProperty('width');
+      setExpanded(false);
+    }
+  });
+
+  select('[data-search]').addEventListener('click', event => openSearch(event.currentTarget));
+  globalQuery.addEventListener('input', () => searchable.then(searchMatches));
+  search.addEventListener('close', () => {
+    if (!search.contains(document.activeElement) && document.activeElement === content) return;
+    lastSearchTrigger?.focus();
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      openSearch();
+    } else if (search.open && event.target === globalQuery && ['ArrowDown', 'Enter'].includes(event.key)) {
+      const first = globalResults.querySelector('a');
+      if (!first) return;
+      event.preventDefault();
+      if (event.key === 'Enter') first.click();
+      else first.focus();
+    } else if (search.open && ['ArrowDown', 'ArrowUp'].includes(event.key) && globalResults.contains(event.target)) {
+      event.preventDefault();
+      const next = event.key === 'ArrowDown' ? event.target.nextElementSibling : event.target.previousElementSibling ?? globalQuery;
+      next?.focus();
+    } else if (!search.open && workspaceOpen && !galleryControls.hidden && !event.altKey && !event.metaKey && !event.ctrlKey) {
+      if (event.key === 'Escape') navigate('/playground/');
+      if (['ArrowLeft','ArrowRight'].includes(event.key) && !event.target.closest('input,select')) {
+        event.preventDefault();
+        stepGallery(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    }
+  });
+
+  select('#lock-desktop').addEventListener('click', () => {
+    locked = true;
+    document.body.classList.add('is-locked');
+    app.hidden = true;
+    shortcuts.hidden = true;
+    entry.hidden = false;
+    select('#enter-workspace').focus();
+  });
+  select('#enter-workspace').addEventListener('click', () => {
+    locked = false;
+    document.body.classList.remove('is-locked');
+    entry.hidden = true;
+    showWindow(true);
+    content.focus({preventScroll: true});
+  });
+  const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+  const updateClock = () => {
+    const now = new Date();
+    const time = select('#jakarta-time');
+    time.dateTime = now.toISOString();
+    time.textContent = clock.format(now) + ' WIB';
+  };
+  updateClock();
+  setInterval(updateClock, 15000);
+  if (location.hash.startsWith('#/')) navigate(location.hash.slice(1), false);
+})();

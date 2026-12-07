@@ -1,0 +1,3 @@
+document.getElementById('case-menu').addEventListener('click',event=>{const button=event.currentTarget,nav=document.getElementById('case-navigation'),open=button.getAttribute('aria-expanded')!=='true';button.setAttribute('aria-expanded',String(open));button.textContent=open?'Close':'Menu';nav.classList.toggle('open',open);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){const button=document.getElementById('case-menu');button.setAttribute('aria-expanded','false');button.textContent='Menu';document.getElementById('case-navigation').classList.remove('open');}});
+document.addEventListener('close',()=>document.body.classList.remove('modal-open'),true);

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Luthfan Azzam, Product Designer at Astra International. Explore product design case studies, brand identities, and interface experiments.">
+<meta name="theme-color" content="#192d3f">
+<title>Luthfan Azzam — Product Designer</title>
+<link rel="preload" href="/assets/desktop-highlands.jpg" as="image">
+<link rel="stylesheet" href="/portfolio-desktop.css">
+<script defer src="/portfolio-desktop.js"></script>
+</head>
+<body class="desktop">
+<a class="skip" href="#portfolio-content">Skip to content</a>
+<header class="system-bar">
+  <a class="system-brand" href="/" data-route="/" aria-label="Luthfan Azzam home"><span class="monogram">LA</span><span>Luthfan Azzam</span></a>
+  <nav aria-label="Desktop menu" class="system-nav">
+    <a href="/work/" data-route="/work/">Work</a>
+    <a href="/playground/" data-route="/playground/">Playground</a>
+    <a href="/about/" data-route="/about/">About</a>
+  </nav>
+  <div class="system-utils">
+    <button type="button" data-search class="system-search" aria-label="Search portfolio"><span class="search-icon" aria-hidden="true"></span><span>Search</span><kbd aria-hidden="true">⌘ K</kbd></button>
+    <time id="jakarta-time" aria-label="Jakarta time"></time>
+  </div>
+</header>
+
+<main class="desktop-stage" id="portfolio-content">
+  <section class="app-window" id="portfolio-window" aria-labelledby="window-title">
+    <header class="app-titlebar" id="titlebar">
+      <div class="window-controls">
+        <button type="button" data-window="close" aria-label="Close window" title="Close"><span aria-hidden="true">×</span></button>
+        <button type="button" data-window="minimize" aria-label="Minimize window" title="Minimize"><span aria-hidden="true">−</span></button>
+        <button type="button" data-window="expand" aria-label="Expand window" aria-pressed="false" title="Expand"><span aria-hidden="true">↗</span></button>
+      </div>
+      <h2 id="window-title">Portfolio</h2>
+      <a id="open-page" href="/" title="Open standalone page" hidden>Open page <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="app-body">
+      <aside class="sidebar">
+        <a class="sidebar-profile" href="/" data-route="/">
+          <span class="profile-icon" aria-hidden="true">LA</span>
+          <span><strong>Luthfan Azzam</strong><small>Product Designer</small></span>
+        </a>
+        <nav class="side-nav" aria-label="Portfolio sections">
+          <a href="/" data-route="/" aria-current="page"><span aria-hidden="true" class="side-symbol" data-icon="home"></span>Overview</a>
+          <a href="/work/" data-route="/work/"><span aria-hidden="true" class="side-symbol" data-icon="work"></span>Selected Work</a>
+          <a href="/playground/" data-route="/playground/"><span aria-hidden="true" class="side-symbol" data-icon="gallery"></span>Playground</a>
+          <a href="/about/" data-route="/about/"><span aria-hidden="true" class="side-symbol" data-icon="about"></span>About</a>
+          <a href="/contact/" data-route="/contact/"><span aria-hidden="true" class="side-symbol" data-icon="contact"></span>Contact</a>
+        </nav>
+        <a class="social" href="https://www.linkedin.com/in/muhammad-luthfan-azzam/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      </aside>
+      <div class="app-main">
+        <div class="app-toolbar" hidden>
+          <button type="button" id="route-parent"></button>
+          <div class="gallery-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Previous design">‹</button>
+            <span id="gallery-position" aria-live="polite"></span>
+            <button type="button" data-step="1" aria-label="Next design">›</button>
+          </div>
+          <div id="work-controls" hidden>
+            <button type="button" data-layout="grid" aria-pressed="true">Grid</button>
+            <button type="button" data-layout="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+        <div id="app-content" class="app-content" tabindex="-1">
+          <section class="overview">
+            <div class="intro">
+              <p class="eyebrow">Product &amp; UI/UX Designer</p>
+              <h1>Luthfan Azzam<span>.</span></h1>
+              <p class="intro-copy">I design digital products that make complex tasks easier, from applying for a job to booking a vehicle service.</p>
+              <p class="intro-meta">Astra International <span aria-hidden="true">·</span> Indonesia</p>
+            </div>
+            <div class="section-heading"><h2>Selected work</h2><a href="/work/" data-route="/work/">View all work <span aria-hidden="true">→</span></a></div>
+            <div class="project-grid featured">
+              <a class="project-card" href="/work/astra-account-registration/" data-route="/work/astra-account-registration/"><div class="project-art project-art-registration"><img src="/assets/registration/account-choice-current.png" alt="" width="450" height="240"></div><div class="project-label"><p>Product design</p><h3>Astra Account Registration</h3></div></a>
+              <a class="project-card" href="/work/daihatsu-booking-service/" data-route="/work/daihatsu-booking-service/"><div class="project-art project-art-booking"><img src="/assets/booking/booking-desktop.png" alt="" width="450" height="240"></div><div class="project-label"><p>Product design</p><h3>Daihatsu Booking Service</h3></div></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="desktop-shortcuts" aria-label="Desktop shortcuts" hidden>
+    <a href="/work/" data-route="/work/"><span class="dock-icon" data-icon="work" aria-hidden="true"></span><span>Selected Work</span></a>
+    <a href="/playground/" data-route="/playground/"><span class="dock-icon" data-icon="gallery" aria-hidden="true"></span><span>Playground</span></a>
+  </section>
+  <section class="entry-screen" aria-labelledby="entry-title" hidden>
+    <span class="profile-icon" aria-hidden="true">LA</span>
+    <h2 id="entry-title">Luthfan Azzam</h2>
+    <button type="button" id="enter-workspace">Open portfolio</button>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Portfolio dock">
+  <a href="/" data-route="/" aria-current="page"><span class="dock-icon" data-icon="home" aria-hidden="true"></span><span>Portfolio</span></a>
+  <a href="/work/" data-route="/work/"><span class="dock-icon" data-icon="work" aria-hidden="true"></span><span>Work</span></a>
+  <a href="/playground/" data-route="/playground/"><span class="dock-icon" data-icon="gallery" aria-hidden="true"></span><span>Playground</span></a>
+  <a href="/about/" data-route="/about/"><span class="dock-icon" data-icon="about" aria-hidden="true"></span><span>About</span></a>
+  <a href="/contact/" data-route="/contact/"><span class="dock-icon" data-icon="contact" aria-hidden="true"></span><span>Contact</span></a>
+  <button type="button" id="lock-desktop" aria-label="Lock workspace" title="Lock workspace"><span class="dock-icon" data-icon="lock" aria-hidden="true"></span><span>Lock</span></button>
+</nav>
+
+<dialog id="search-panel" aria-labelledby="search-title">
+  <div class="search-head"><h2 id="search-title">Search portfolio</h2><form method="dialog"><button type="submit" aria-label="Close search">×</button></form></div>
+  <label class="search-field"><span class="search-icon" aria-hidden="true"></span><input type="search" id="global-query" aria-label="Search pages, projects, and designs" placeholder="Search pages, projects, and designs" autofocus></label>
+  <div id="global-results"></div>
+</dialog>
+</body>
+</html>

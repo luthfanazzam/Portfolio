@@ -1,0 +1,13 @@
+(()=>{
+ let projects,queued=false;
+ function render(){queued=false;if(!projects)return;
+  const isWork=/^\/work\/?$/.test(location.pathname);
+  const host=document.querySelector(isWork?'header[data-framer-name="Projects"] .framer-dsh0d9':'section[data-framer-name="Work"] .framer-1ujcj38');
+  if(!host||host.querySelector(':scope > .portfolio-bento'))return;
+  const section=document.createElement('section');section.className='portfolio-bento';section.setAttribute('aria-label','Selected projects');
+  section.innerHTML=`${isWork?'<a class="bento-back-home" href="/">← Back to home</a>':''}<div class="bento-section-heading"><h2>${isWork?'Projects':'Featured Projects'}</h2>${isWork?'<span>'+String(Object.keys(projects).length).padStart(2,'0')+' PROJECTS</span>':'<a class="bento-see-all" href="/work">See all ↗</a>'}</div><div class="bento-grid">${Object.values(projects).map(p=>`<article class="bento-project bento-project-${p.id}"><a href="/work/${p.slug}" data-bento-project aria-label="Read ${p.title} case study"><div class="bento-cover">${p.cover}</div><div class="bento-project-meta"><div><h3>${p.title}</h3><p>${p.subtitle}</p></div><span class="bento-project-arrow" aria-hidden="true">↗</span></div></a></article>`).join('')}</div>${isWork?'':'<a class="bento-all-work" href="/work">Explore all projects <span>↗</span></a>'}`;
+  host.append(section);
+ }
+ window.addEventListener('click',event=>{const link=event.target.closest?.('a[data-bento-project]');if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();event.stopImmediatePropagation();location.assign(link.href);},true);
+ fetch('/portfolio-projects.json').then(r=>{if(!r.ok)throw Error('Project data unavailable');return r.json();}).then(data=>{projects=data;render();new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(render);}}).observe(document.body,{childList:true,subtree:true});}).catch(console.error);
+})();

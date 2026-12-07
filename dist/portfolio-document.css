@@ -1,0 +1,6 @@
+html.portfolio-embedded { color-scheme: light; }
+.portfolio-embedded :is(.ss-header,.ss-footer,.ss-skip,.reference-header,.reference-footer,[data-framer-name="Footer"]) { display: none !important; }
+.portfolio-embedded :is(.contact-back,.case-back) { display: none !important; }
+.portfolio-embedded :is(.contact-main,.tb-case-main,#case-main) { max-width: 100%; }
+.portfolio-embedded img { max-width: 100%; }
+.portfolio-embedded a:focus-visible, .portfolio-embedded button:focus-visible { outline-offset: 3px; }

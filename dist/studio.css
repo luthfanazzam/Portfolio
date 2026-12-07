@@ -1,0 +1,45 @@
+:root { --studio-navy: #132c40; --studio-paper: #f5f2e9; --studio-accent: #285a53; }
+body { background-image: linear-gradient(#17304920,#1730494a),url('/assets/desktop-highlands.jpg'); }
+#studio-desktop { min-height: 100svh; display:flex; flex-direction:column; }
+#studio-desktop[hidden], #studio-start[hidden], #studio-launcher [hidden] { display:none; }
+#studio-start { min-height:100svh; display:grid; place-items:center; padding:24px; }
+.studio-entry { width:min(100%,450px); padding:clamp(24px,6vw,48px); border-radius:18px; background:var(--studio-paper); color:var(--studio-navy); }
+.studio-entry h1 { font: 600 clamp(46px,8vw,72px)/.95 Georgia,serif; letter-spacing:-.055em; margin:14px 0 18px; }
+.studio-entry p { margin:0 0 18px; }
+.studio-entry .brand { width:44px; height:44px; }
+.studio-primary { padding:10px 14px; min-height:44px; border:0; border-radius:7px; color:white; background:var(--studio-accent); font-weight:700; }
+.studio-primary:hover { background:#19463e; }
+.workspace { width:min(1090px,100%); }
+.intro { background:var(--studio-paper); backdrop-filter:none; border:0; box-shadow:none; border-radius:14px; }
+.intro h1 { font-family:Georgia,serif; font-weight:600; letter-spacing:-.065em; }
+.clock,.calendar { background:#f5f2e9; backdrop-filter:none; box-shadow:none; border:0; border-radius:14px; }
+.shortcuts a { background:#f5f2e9; }
+.app-icon { border-radius:10px; box-shadow:none; background:#244960; }
+.dock { background:#f5f2e9; backdrop-filter:none; border-radius:15px; }
+.dock button { font:inherit; color:inherit; border:0; background:none; display:grid; justify-items:center; gap:4px; padding:4px 0; border-radius:8px; font-size:11px; font-weight:700; }
+.dock button:hover { background:#245b7320; }
+#studio-launcher,#studio-reader { padding:0; color:var(--studio-navy); background:var(--studio-paper); border-radius:16px; }
+#studio-reader { width:min(910px,calc(100vw - 24px)); }
+#studio-launcher { width:min(530px,calc(100vw - 24px)); }
+.studio-dialog-head { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:14px 18px; background:var(--studio-navy); color:white; }
+.studio-dialog-head h2 { margin:0; padding:0; font-size:17px; }
+.studio-dialog-head button { border:1px solid #b3cad7; border-radius:6px; min-width:34px; min-height:34px; background:transparent; color:white; font-size:20px; }
+.studio-dialog-head button:hover { background:#ffffff25; }
+.launch-body,.profile-sheet { padding:20px; }
+.launch-body label { display:grid; gap:6px; font-weight:700; }
+.launch-body input { border:1px solid #657d89; border-radius:6px; padding:10px; width:100%; }
+.launch-body nav { margin-top:14px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.launch-body nav a { border:1px solid #c0c9c7; border-radius:7px; padding:12px 10px; }
+.launch-body nav a:hover { background:#dfebe5; }
+.reader-body iframe { width:100%; height:min(68dvh,620px); display:block; border:0; background:white; }
+.profile-sheet h3 { font:600 clamp(36px,7vw,62px)/1 Georgia,serif; margin:6px 0 15px; }
+.profile-sheet p { max-width:55ch; line-height:1.6; }
+.reader-footer { display:flex; justify-content:flex-end; padding:10px 18px; border-top:1px solid #ccd4d2; }
+.reader-footer a,.profile-sheet a { text-decoration:underline; text-underline-offset:3px; }
+.session-menu button { text-align:left; padding:10px 12px; border:0; border-radius:7px; background:none; color:inherit; }
+.session-menu button:hover { background:#dcebf0; }
+.studio-dialog-head button:focus-visible { outline-color:#b0e4ff; }
+@media (max-width:430px) {
+  .toolbar .brand { margin-right:3px; }
+  .dock button { font-size:9px; }
+}
