@@ -445,9 +445,7 @@ body.desktop { --bar: 32px; --dock: 86px; }
 @media (hover: hover) and (pointer: fine) {
   .desktop .dock :is(a,button):hover { z-index: 2; }
   .desktop .dock :is(a,button):hover > span:last-child { opacity: 1; }
-  .desktop .dock :is(a,button):hover .dock-icon { transform: translateY(-6px) scale(1.28); }
-  .desktop .dock > :is(a,button):has(+ :hover) .dock-icon,
-  .desktop .dock > :hover + :is(a,button) .dock-icon { transform: translateY(-3px) scale(1.10); }
+
 }
 @media (max-width: 640px) {
   body.desktop {
@@ -584,4 +582,15 @@ body.desktop { --bar: 32px; --dock: 86px; }
   body.desktop {
     background-image: linear-gradient(180deg, #13243d45, #1f385130 53%, #172a4078), url('/assets/desktop-highlands-4k.jpg');
   }
+}
+
+.desktop .dock :is(a,button) .dock-icon {
+  pointer-events: none;
+  transform: translateY(var(--dock-lift, 0px)) scale(var(--dock-scale, 1));
+  transition: transform 240ms cubic-bezier(.2,.75,.25,1);
+}
+.desktop .dock.is-tracking .dock-icon { transition-duration: 145ms; }
+.desktop .dock :is(a,button):focus-visible .dock-icon { transform: translateY(-4px) scale(1.14); }
+@media (prefers-reduced-motion: reduce) {
+  .desktop .dock :is(a,button) .dock-icon { transform: none; transition: none; }
 }

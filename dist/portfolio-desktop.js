@@ -619,6 +619,47 @@
     }).catch(() => {});
   }
   const fullDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', dateStyle: 'full' });
+  const dock = select('.dock');
+  const dockItems = [...document.querySelectorAll('.dock > a, .dock > button')];
+  const dockMotion = typeof matchMedia === 'function'
+    ? matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+    : null;
+  let dockFrame = 0;
+  let pointerX = 0;
+
+  function clearDockMotion() {
+    if (dockFrame) window.cancelAnimationFrame(dockFrame);
+    dockFrame = 0;
+    dock.classList.remove('is-tracking');
+    for (const item of dockItems) {
+      item.style.removeProperty('--dock-scale');
+      item.style.removeProperty('--dock-lift');
+    }
+  }
+
+  dock.addEventListener('pointermove', event => {
+    if (!dockMotion?.matches || event.pointerType === 'touch') return;
+    pointerX = event.clientX;
+    if (dockFrame) return;
+    dockFrame = window.requestAnimationFrame(() => {
+      dockFrame = 0;
+      const centers = dockItems.map(item => {
+        const bounds = item.getBoundingClientRect();
+        return bounds.left + bounds.width / 2;
+      });
+      dock.classList.add('is-tracking');
+      for (const [index, item] of dockItems.entries()) {
+        const distance = (pointerX - centers[index]) / 49;
+        const influence = Math.exp(-distance * distance);
+        item.style.setProperty('--dock-scale', (1 + .28 * influence).toFixed(3));
+        item.style.setProperty('--dock-lift', (-7 * influence).toFixed(2) + 'px');
+      }
+    });
+  });
+  dock.addEventListener('pointerleave', clearDockMotion);
+  dock.addEventListener('pointercancel', clearDockMotion);
+  dockMotion?.addEventListener('change', clearDockMotion);
+
   const clock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
   const updateClock = () => {
     const now = new Date();
