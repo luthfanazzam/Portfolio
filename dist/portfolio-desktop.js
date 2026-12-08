@@ -766,7 +766,9 @@
   });
   window.addEventListener('pointerup', finishDockDrag);
   window.addEventListener('pointercancel', finishDockDrag);
-  dock.addEventListener('lostpointercapture', finishDockDrag);
+  dock.addEventListener('lostpointercapture', event => {
+    if (event.target === dock) finishDockDrag(event);
+  });
   dock.addEventListener('dragstart', event => event.preventDefault());
   dock.addEventListener('contextmenu', event => {
     if (dockDrag?.touch || event.pointerType === 'touch') event.preventDefault();
