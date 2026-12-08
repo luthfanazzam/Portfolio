@@ -296,7 +296,7 @@
     const changed = next !== route;
     if (changed) setExpanded(false);
     route = next;
-    backButton.hidden = route === '/';
+    backButton.hidden = route.split('/').filter(Boolean).length !== 2;
     backButton.disabled = false;
     if (updateURL) {
       const url = locationFor(next);
@@ -542,7 +542,7 @@
   let sessionMode = 'lock';
   function enterSessionScreen(mode = 'lock') {
     sessionMode = mode;
-    const labels = { welcome: ['Luthfan Azzam', 'Open portfolio'], lock: ['Luthfan Azzam', 'Unlock workspace'], sleep: ['Workspace asleep', 'Wake workspace'], restart: ['Restarting workspace', 'Open workspace'], off: ['Workspace shut down', 'Power on'], logout: ['Luthfan Azzam', 'Enter workspace'] };
+    const labels = { lock: ['Luthfan Azzam', 'Unlock workspace'], sleep: ['Workspace asleep', 'Wake workspace'], restart: ['Restarting workspace', 'Open workspace'], off: ['Workspace shut down', 'Power on'], logout: ['Luthfan Azzam', 'Enter workspace'] };
     const [title, button] = labels[mode];
     select('#entry-title').textContent = title;
     select('#enter-workspace').textContent = button;
@@ -557,10 +557,6 @@
     locked = false;
     document.body.classList.remove('is-locked');
     entry.hidden = true;
-    if (sessionMode === 'welcome') {
-      navigate('/');
-      return;
-    }
     showWindow(workspaceOpen);
     if (workspaceOpen) content.focus({preventScroll: true});
     else select('.dock [aria-current]')?.focus({preventScroll: true});
@@ -943,7 +939,7 @@
   updateClock();
   setInterval(updateClock, 15000);
   if (location.hash.startsWith('#/')) navigate(location.hash.slice(1), false);
-  else enterSessionScreen(new URLSearchParams(location.search).get('session') === 'login' ? 'logout' : 'welcome');
+  else if (new URLSearchParams(location.search).get('session') === 'login') enterSessionScreen('logout');
 })();
 
 (() => {
