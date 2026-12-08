@@ -29,11 +29,11 @@
     ['frame-festival', 'bksa-logo-design'], ['fern-quarterly', 'invite-logo-design']
   ]);
   const artwork = {
-    registration: '/assets/registration/account-choice-current.png',
-    booking: '/assets/booking/booking-desktop.png',
-    teman: '/assets/teman-bicaramu/home.png',
-    bksa: '/assets/bksa-logo-original.png',
-    invite: '/assets/invite-logo-original.png'
+    registration: ['/assets/registration/account-choice-current.png', '/assets/registration/account-choice-mobile.png'],
+    booking: ['/assets/booking/outlet-list.png', '/assets/booking/booking-mobile.png'],
+    teman: ['/assets/teman-bicaramu/home.png', '/assets/teman-bicaramu/review.png'],
+    bksa: ['/assets/bksa-logo-original.png'],
+    invite: ['/assets/invite-logo-original.png']
   };
   const workOrder = ['registration', 'booking', 'teman', 'bksa', 'invite'];
   const loadJSON = async path => {
@@ -130,11 +130,14 @@
   function projectCard(project) {
     const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
     const art = element('div', 'project-art project-art-' + project.id);
-    const img = element('img');
-    img.src = asset(artwork[project.id]);
-    img.alt = '';
-    img.loading = 'lazy';
-    art.append(img);
+    for (const path of artwork[project.id]) {
+      const img = element('img');
+      img.src = asset(path);
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      art.append(img);
+    }
     const label = element('div', 'project-label');
     label.append(element('p', '', project.category), element('h3', '', project.title),
       element('small', '', project.subtitle));

@@ -1382,19 +1382,55 @@ body.desktop::before {
   min-width: 0;
 }
 .desktop [data-view="work"] .project-art {
+  display: block;
+  position: relative;
+  isolation: isolate;
   height: auto;
-  aspect-ratio: 16 / 9;
-  padding: clamp(10px,2cqw,20px);
-  border-bottom: 1px solid var(--glass-edge);
-}
-.desktop [data-view="work"] .project-art img {
-  position: static;
-  width: 100%;
-  height: 100%;
-  transform: none;
-  object-fit: contain;
-  object-position: center;
+  aspect-ratio: 3 / 2;
   padding: 0;
+  border-bottom: 1px solid var(--glass-edge);
+  background: radial-gradient(ellipse at 20% 10%,var(--cover-glow),transparent 72%), var(--cover-base);
+  transition: filter .2s ease;
+}
+.desktop [data-view="work"] .project-art-registration { --cover-glow: #c5dcff; --cover-base: #7e9ec8; }
+.desktop [data-view="work"] .project-art-booking { --cover-glow: #ffddd3; --cover-base: #c78f84; }
+.desktop [data-view="work"] .project-art-teman { --cover-glow: #edf7d9; --cover-base: #93ad95; }
+.desktop [data-view="work"] .project-art-bksa { --cover-glow: #daeafa; --cover-base: #8caac4; }
+.desktop [data-view="work"] .project-art-invite { --cover-glow: #dfd4f9; --cover-base: #9f91c0; }
+.desktop [data-view="work"] .project-art img {
+  position: absolute;
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-width: none;
+  transform: none;
+  padding: 0;
+}
+.desktop [data-view="work"] .project-art:has(img + img) img {
+  inset-block-start: var(--screen-top, 14%);
+  inset-inline-start: var(--screen-left, 8%);
+  width: var(--screen-width, 72%);
+  border-radius: clamp(4px,1cqw,12px);
+  box-shadow: 0 8px 22px #151e4060;
+}
+.desktop [data-view="work"] .project-art:has(img + img) img + img {
+  inset-block-start: var(--detail-top, 30%);
+  inset-inline-start: var(--detail-left, 69%);
+  width: var(--detail-width, 24%);
+  box-shadow: 0 6px 20px #151e4070, 0 0 0 1px #ffffff80;
+}
+.desktop [data-view="work"] .project-art-booking { --screen-width: 61%; --screen-top: 11%; --detail-left: 65%; --detail-top: 23%; }
+.desktop [data-view="work"] .project-art-teman { --screen-width: 36%; --screen-left: 17%; --screen-top: 10%; --detail-width: 35%; --detail-left: 52%; --detail-top: 22%; }
+.desktop [data-view="work"] :is(.project-art-bksa,.project-art-invite) img {
+  inset: 14% 10%;
+  width: 80%;
+  height: 72%;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px #151e4040;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .desktop [data-view="work"] .project-card:hover .project-art { filter: saturate(1.12) brightness(1.04); }
 }
 .desktop [data-view="work"] .project-label { padding: 13px 15px 15px; }
 .desktop [data-view="work"] .project-label h3 { font-size: 1rem; line-height: 1.35; }
