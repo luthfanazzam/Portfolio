@@ -1287,3 +1287,18 @@ body.desktop { isolation: isolate; }
   .weather-current { gap: 3px; }
   .weather-current span { font-size: .65rem; }
 }
+
+.desktop-widgets .spotify-widget {
+  align-self: start;
+  height: auto;
+  padding: 8px;
+  gap: 6px;
+  border-radius: 18px;
+}
+.spotify-widget .widget-handle { padding: 0 4px; min-height: 22px; }
+.spotify-widget-label { display: inline-flex; align-items: center; gap: 7px; }
+.spotify-widget-dot { width: 7px; height: 7px; border-radius: 50%; background: #53dd86; }
+#spotify-player { flex: none; height: 152px; border-radius: 12px; }
+@media (min-width: 660px) and (max-width: 759px) {
+  .desktop-widgets .spotify-widget { grid-column: 1 / 4; grid-row: 3; }
+}
