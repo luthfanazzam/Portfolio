@@ -227,11 +227,18 @@
     setWindow(name);
     const frame = element('iframe', 'case-frame');
     frame.title = name;
-    frame.addEventListener("load", () => syncDocumentTheme(frame));
+    const loading = element('p', 'status document-loading', 'Loading ' + name + '…');
+    loading.setAttribute('role', 'status');
+    frame.classList.add('is-loading');
+    frame.addEventListener('load', () => {
+      syncDocumentTheme(frame);
+      frame.classList.remove('is-loading');
+      loading.remove();
+    });
     if (window.portfolioOffline) frame.srcdoc = window.portfolioOffline.document(path);
     else frame.src = hosted(path) + '?in=desktop';
     content.classList.add('has-frame');
-    content.replaceChildren(frame);
+    content.replaceChildren(loading, frame);
   }
 
   async function render() {

@@ -1568,3 +1568,56 @@ body.desktop::before {
 .portfolio-embedded.portfolio-dark[data-portfolio-view="contact"] .contact-info > div {
   border-color: var(--info-edge);
 }
+
+/* Keep document transitions and dark controls readable over the desktop. */
+.desktop .app-content.has-frame { position: relative; }
+.desktop .case-frame.is-loading { visibility: hidden; }
+.desktop .document-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+}
+.desktop .status a { text-decoration: underline; text-underline-offset: .18em; }
+.desktop.cc-dark :is(.status,#launchpad-empty,.gallery-focus figcaption p) { color: var(--glass-muted); }
+.desktop.cc-dark :is(.app-toolbar button:disabled,.window-controls button:disabled) { opacity: .46; }
+.desktop.cc-dark .app-content { scrollbar-color: #6d89a6 #1b2d42; }
+.desktop.cc-dark .weather-widget {
+  background: linear-gradient(155deg,#38536fef,#233850ed);
+}
+.desktop.cc-dark .system-bar #desktop-controls { background-color: #121e30ce; }
+.desktop #desktop-controls .cc-mode::after {
+  content: "";
+  width: 15px;
+  height: 8px;
+  margin-inline-start: auto;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: radial-gradient(circle at 4px center,currentColor 2px,transparent 2.5px);
+}
+.desktop #desktop-controls .cc-mode:has(input:checked)::after {
+  color: #fff;
+  border-color: #367bd3;
+  background: radial-gradient(circle at 11px center,currentColor 2px,transparent 2.5px), #367bd3;
+}
+.desktop #desktop-controls .cc-keyboard:has(input:checked) {
+  box-shadow: inset 0 0 0 1px #74b0ff;
+}
+.portfolio-embedded[data-portfolio-view="about"] [data-framer-name="Spacer-Nav"] { display: none !important; }
+.portfolio-embedded.portfolio-dark[data-portfolio-view="about"] #main {
+  --token-a09af2b1-ea0f-4fe7-8256-415013366198: var(--info-surface);
+  color: var(--info-ink);
+}
+.portfolio-embedded.portfolio-dark[data-portfolio-view="about"] #main [data-framer-name="Variant 1"]:has([data-framer-name="About me"]) {
+  background-color: transparent !important;
+}
+.portfolio-embedded.portfolio-dark[data-portfolio-view="contact"] :is(input,textarea) {
+  border-color: #6d87a3;
+}
+@media (min-width: 650px) {
+  .portfolio-embedded[data-portfolio-view="contact"] .contact-grid {
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  }
+}

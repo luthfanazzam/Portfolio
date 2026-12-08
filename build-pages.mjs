@@ -44,6 +44,8 @@ function rewrite(directoryPath) {
         content = content.replace(/(url\(\s*)(\/(?:assets|case-resources)\/)/g, prefix);
       } else if (extension === '.js' || extension === '.mjs') {
         content = content
+          .replace(/(srcSet:\s*["'`][^"'`]+)(?=["'`])/g, (_, list) =>
+            list.replace(/(,\s*)(\/assets\/)/g, prefix))
           .replace(routeLink, prefix)
           .replace(/(fetch\(["'])(\/(?:portfolio-projects|playground-items)\.json)/g, prefix);
       }
