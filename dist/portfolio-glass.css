@@ -1984,3 +1984,42 @@ body.desktop::before {
 #startup-progress::-webkit-progress-bar { background: transparent; }
 #startup-progress::-webkit-progress-value { border-radius: 999px; background: #f4f5f7; }
 #startup-progress::-moz-progress-bar { border-radius: 999px; background: #f4f5f7; }
+
+/* Keep compact layouts readable while preserving the desktop window controls. */
+.desktop #jakarta-time { display: flex; gap: 5px; }
+@media (max-width: 420px) {
+  .desktop .menu-clock-date { display: none; }
+}
+@media (max-width: 659px), (max-height: 500px) {
+  .desktop:not(.is-locked) .desktop-widgets {
+    grid-auto-rows: max-content;
+    grid-template-rows: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    pointer-events: auto;
+  }
+}
+@media (max-width: 659px) {
+  .desktop .desktop-widgets {
+    --widget-gap: 10px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .desktop .desktop-widgets .notes-widget {
+    width: 100%;
+    padding: 10px 12px;
+  }
+  .desktop .notes-widget p { font-size: .75rem; line-height: 1.45; }
+  .desktop .calendar-layout { gap: 5px; }
+}
+@container (max-width: 640px) {
+  .desktop .portfolio-directory {
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,104px),1fr));
+    gap: 8px;
+    margin-block-end: 16px;
+  }
+  .desktop .portfolio-directory a { padding: 9px; }
+  .desktop .portfolio-directory strong { font-size: .8rem; }
+  .desktop .intro h1 { font-size: clamp(2rem,10cqw,3rem); }
+  .desktop .intro-copy { font-size: .93rem; margin-top: 10px; }
+}

@@ -915,7 +915,8 @@
   dock.addEventListener('pointercancel', releaseDock);
   dockMotion?.addEventListener('change', resetDockMotion);
 
-  const clock = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
+  const clockDate = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric'});
+  const clockTime = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Jakarta', hour: 'numeric', minute: '2-digit', hour12: true});
   const widgetClock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
   const widgetDate = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'short'});
   const calendarDate = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', year: 'numeric', month: 'numeric', day: 'numeric'});
@@ -953,7 +954,8 @@
     updateCalendar(now);
     const time = select('#jakarta-time');
     time.dateTime = now.toISOString();
-    time.textContent = clock.format(now).replaceAll(',', '');
+    time.querySelector('.menu-clock-date').textContent = clockDate.format(now).replaceAll(',', '');
+    time.querySelector('.menu-clock-time').textContent = clockTime.format(now);
     select('#clock-date').textContent = fullDate.format(now);
   };
   updateClock();
@@ -974,15 +976,19 @@
     if (stored && typeof stored === 'object' && !Array.isArray(stored)) positions = stored;
   } catch {}
 
+  function boardHeight() {
+    return Math.max(board.clientHeight, ...widgets().map(card => card.offsetTop + card.offsetHeight));
+  }
+
   function moveCard(card, x, y) {
     const maxX = Math.max(0, board.clientWidth - card.offsetWidth);
-    const maxY = Math.max(0, board.clientHeight - card.offsetHeight);
+    const maxY = Math.max(0, boardHeight() - card.offsetHeight);
     const left = Math.min(maxX, Math.max(0, x));
     const top = Math.min(maxY, Math.max(0, y));
     const bounds = board.getBoundingClientRect();
     const current = card.getBoundingClientRect();
     const xOnScreen = bounds.left + left;
-    const yOnScreen = bounds.top + top;
+    const yOnScreen = bounds.top + top - board.scrollTop;
     const gap = 8;
     const collision = widgets().some(other => {
       if (other === card) return false;
@@ -992,7 +998,7 @@
     });
     if (collision) {
       return {x: maxX ? (current.left - bounds.left) / maxX : 0,
-        y: maxY ? (current.top - bounds.top) / maxY : 0};
+        y: maxY ? (current.top - bounds.top + board.scrollTop) / maxY : 0};
     }
     card.style.translate = (left - card.offsetLeft) + 'px ' + (top - card.offsetTop) + 'px';
     return { x: maxX ? left / maxX : 0, y: maxY ? top / maxY : 0 };
@@ -1004,7 +1010,7 @@
     widgets().forEach(card => {
       const position = positions[card.dataset.widget];
       if (!Number.isFinite(position?.x) || !Number.isFinite(position?.y)) return;
-      moveCard(card, position.x * (board.clientWidth - card.offsetWidth), position.y * (board.clientHeight - card.offsetHeight));
+      moveCard(card, position.x * (board.clientWidth - card.offsetWidth), position.y * (boardHeight() - card.offsetHeight));
     });
   }
 
@@ -1031,7 +1037,7 @@
       card.classList.add('widget-dragging');
     }
     const bounds = board.getBoundingClientRect();
-    drag.position = moveCard(card, event.clientX - bounds.left - grabX, event.clientY - bounds.top - grabY);
+    drag.position = moveCard(card, event.clientX - bounds.left - grabX, event.clientY - bounds.top + board.scrollTop - grabY);
   });
   function finish(event) {
     if (drag?.id !== event.pointerId) return;
@@ -1057,7 +1063,7 @@
     const bounds = board.getBoundingClientRect();
     const rect = card.getBoundingClientRect();
     card.style.zIndex = ++topLayer;
-    savePosition(card, moveCard(card, rect.left - bounds.left + direction[0], rect.top - bounds.top + direction[1]));
+    savePosition(card, moveCard(card, rect.left - bounds.left + direction[0], rect.top - bounds.top + board.scrollTop + direction[1]));
   });
 
   restorePositions();
