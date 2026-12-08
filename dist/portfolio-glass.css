@@ -50,6 +50,7 @@ body.desktop {
 
 .desktop .desktop-stage { padding-inline: var(--glass-gutter); }
 .desktop .app-window {
+  container-type: inline-size;
   width: min(1160px, 100%);
   border-color: #ffffffd9;
   border-radius: 19px;
@@ -303,12 +304,22 @@ body.desktop {
   width: min(var(--window-width, var(--window-default-width, 1160px)), 100%);
   height: min(var(--window-height, var(--window-default-height, 715px)), calc(100dvh - var(--bar) - var(--dock) - 16px));
   min-height: min(220px, calc(100dvh - var(--bar) - var(--dock) - 16px));
-  container-type: inline-size;
 }
 .desktop .app-window.is-floating:not(.is-expanded) { position: fixed; }
 @container (max-width: 640px) {
-  .desktop .app-body { grid-template-columns: minmax(0,1fr); }
-  .desktop .sidebar { display: none; }
+  .desktop .app-body { grid-template-columns: 48px minmax(0,1fr); }
+  .desktop .sidebar { display: flex; padding: 8px 3px; }
+  .desktop .sidebar :is(.sidebar-profile,.social) { display: none; }
+  .desktop .side-nav a { position: relative; justify-content: center; min-height: 42px; padding: 4px; }
+  .desktop .side-nav .side-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .desktop .side-nav a:focus-visible { outline-offset: -3px; }
 }
 .window-resize {
   position: absolute;
@@ -1606,13 +1617,54 @@ body.desktop::before {
   background: #ffffff24;
   color: #fff;
 }
-.desktop [data-view="playground"] .gallery-grid {
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr));
-  gap: clamp(12px,2cqw,20px);
+.desktop [data-view="playground"] .folder-content {
+  padding: clamp(14px,3.5cqw,34px);
 }
-.desktop .gallery-card { min-width: 0; border-radius: 17px; }
-.desktop .gallery-card span { padding: 12px 14px; overflow-wrap: anywhere; }
-.desktop .gallery-focus figcaption { max-width: 62ch; padding-inline: 12px; }
+.desktop [data-view="playground"] .folder-content h1 {
+  font-size: clamp(1.65rem,4.5cqw,3rem);
+}
+.desktop [data-view="playground"] .gallery-grid {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr));
+  gap: clamp(8px,1.9cqw,18px);
+}
+.desktop [data-view="playground"] .gallery-card {
+  min-width: 0;
+  padding: 6px;
+  border-radius: 13px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+.desktop [data-view="playground"] .gallery-card img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border: 1px solid var(--glass-edge);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px #10243c22;
+}
+.desktop [data-view="playground"] .gallery-card span {
+  padding: 7px 2px 2px;
+  overflow-wrap: anywhere;
+  font-size: .8rem;
+}
+.desktop [data-view="playground"] .gallery-card:is(:hover,:focus-visible) {
+  border-color: var(--glass-edge);
+  background: var(--glass-active);
+}
+.desktop [data-view="playground"] .gallery-card:focus-visible { outline-offset: -2px; }
+.desktop .gallery-focus {
+  padding: clamp(10px,3cqw,26px);
+  gap: 14px;
+}
+.desktop .gallery-focus img {
+  box-sizing: border-box;
+  max-height: min(55dvh,600px);
+  border: 1px solid var(--glass-edge);
+  border-radius: 11px;
+  box-shadow: 0 9px 24px #101c3440;
+}
+.desktop .gallery-focus figcaption { max-width: 62ch; padding-inline: 8px; }
 .desktop .launchpad-grid a { min-width: 0; overflow-wrap: anywhere; }
 @media (pointer: coarse) {
   .desktop :is(#desktop-menu,#session-menu) :is(a,button) { min-height: 44px; }
@@ -1802,11 +1854,6 @@ body.desktop::before {
 }
 .desktop .entry-screen button:hover { filter: brightness(1.13); }
 
-/* Portfolio is the directory. Each other dock item opens its own workspace view. */
-.desktop .app-window:not([data-view="overview"]) .app-body {
-  grid-template-columns: minmax(0,1fr);
-}
-.desktop .app-window:not([data-view="overview"]) .sidebar { display: none; }
 .desktop .portfolio-directory {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr));
