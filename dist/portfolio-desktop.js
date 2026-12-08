@@ -15,7 +15,6 @@
   const expandButton = select('[data-window="expand"]');
   const entry = select('.entry-screen');
   const unlockButton = select('#enter-workspace');
-  const startup = select('.startup-screen');
   const startupProgress = select('#startup-progress');
   const search = select('#search-panel');
   const launchpad = select('#launchpad');
@@ -557,12 +556,12 @@
   }
   select('#lock-desktop').addEventListener('click', () => enterSessionScreen());
   unlockButton.addEventListener('click', () => {
-    if (!locked || !startup.hidden) return;
-    entry.hidden = true;
+    if (!locked || !startupProgress.hidden) return;
+    unlockButton.disabled = true;
     startupProgress.value = 0;
-    startup.hidden = false;
-    startup.focus({preventScroll: true});
-    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 280 : 1550;
+    startupProgress.hidden = false;
+    startupProgress.focus({preventScroll: true});
+    const duration = 3000;
     const startedAt = performance.now();
     function advance(now) {
       const elapsed = Math.max(0, Math.min(1, (now - startedAt) / duration));
@@ -572,7 +571,9 @@
         return;
       }
       locked = false;
-      startup.hidden = true;
+      entry.hidden = true;
+      startupProgress.hidden = true;
+      unlockButton.disabled = false;
       document.body.classList.remove('is-locked');
       showWindow(workspaceOpen);
       if (workspaceOpen) content.focus({preventScroll: true});
