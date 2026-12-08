@@ -542,6 +542,10 @@
     locked = false;
     document.body.classList.remove('is-locked');
     entry.hidden = true;
+    if (sessionMode === 'welcome') {
+      navigate('/');
+      return;
+    }
     showWindow(workspaceOpen);
     if (workspaceOpen) content.focus({preventScroll: true});
     else select('.dock [aria-current]')?.focus({preventScroll: true});

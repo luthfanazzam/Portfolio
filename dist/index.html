@@ -19,7 +19,7 @@
   <button type="button" class="system-brand" popovertarget="session-menu" aria-label="System menu"><span class="monogram" data-icon="brand" aria-hidden="true"></span></button>
   <button type="button" id="active-app" popovertarget="desktop-menu">Portfolio</button>
   <nav id="desktop-menu" class="system-menu system-nav" popover aria-label="Desktop menu">
-    <a href="/" data-route="/"><span class="menu-art" data-icon="home" aria-hidden="true"></span>Overview</a>
+    <a href="/" data-route="/"><span class="menu-art" data-icon="home" aria-hidden="true"></span>Portfolio</a>
     <a href="/work/" data-route="/work/"><span class="menu-art" data-icon="work" aria-hidden="true"></span>Work</a>
     <a href="/playground/" data-route="/playground/"><span class="menu-art" data-icon="gallery" aria-hidden="true"></span>Playground</a>
     <a href="/about/" data-route="/about/"><span class="menu-art" data-icon="about" aria-hidden="true"></span>About</a>
@@ -87,7 +87,7 @@
       <p>I’m Luthfan Azzam, a Product Designer at Astra International. My case studies show how I identify friction, weigh trade-offs, and test design decisions in career registration, vehicle servicing, and online consultations.</p>
     </section>
   </aside>
-  <section class="app-window" id="portfolio-window" hidden aria-labelledby="window-title">
+  <section class="app-window" id="portfolio-window" data-view="overview" hidden aria-labelledby="window-title">
     <header class="app-titlebar" id="titlebar">
       <div class="window-controls">
         <button type="button" data-window="close" aria-label="Close window" title="Close"><span aria-hidden="true">×</span></button>
@@ -127,6 +127,12 @@
               <p class="intro-copy">I design digital products that make complex tasks easier, from applying for a job to booking a vehicle service.</p>
               <p class="intro-meta">Astra International <span aria-hidden="true">·</span> Indonesia</p>
             </div>
+            <nav class="portfolio-directory" aria-label="Open a portfolio section">
+              <a href="/work/" data-route="/work/"><span class="directory-icon" data-icon="work" aria-hidden="true"></span><strong>Selected Work</strong><small>Case studies and visual identity</small></a>
+              <a href="/playground/" data-route="/playground/"><span class="directory-icon" data-icon="gallery" aria-hidden="true"></span><strong>Playground</strong><small>Interface experiments</small></a>
+              <a href="/about/" data-route="/about/"><span class="directory-icon" data-icon="about" aria-hidden="true"></span><strong>About</strong><small>My background and approach</small></a>
+              <a href="/contact/" data-route="/contact/"><span class="directory-icon" data-icon="contact" aria-hidden="true"></span><strong>Contact</strong><small>Get in touch</small></a>
+            </nav>
             <div class="section-heading"><h2>Selected work</h2><a href="/work/" data-route="/work/">View all work <span aria-hidden="true">→</span></a></div>
             <div class="project-grid featured">
               <a class="project-card" href="/work/astra-account-registration/" data-route="/work/astra-account-registration/"><div class="project-art project-art-registration"><img src="/assets/registration/account-choice-current.png" alt="" width="450" height="240"></div><div class="project-label"><p>Product design</p><h3>Astra Account Registration</h3></div></a>

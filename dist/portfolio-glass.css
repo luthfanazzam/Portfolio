@@ -1801,3 +1801,33 @@ body.desktop::before {
   color: #f0f6ff;
 }
 .desktop .entry-screen button:hover { filter: brightness(1.13); }
+
+/* Portfolio is the directory. Each other dock item opens its own workspace view. */
+.desktop .app-window:not([data-view="overview"]) .app-body {
+  grid-template-columns: minmax(0,1fr);
+}
+.desktop .app-window:not([data-view="overview"]) .sidebar { display: none; }
+.desktop .portfolio-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr));
+  gap: 10px;
+  margin: 0 0 24px;
+}
+.desktop .portfolio-directory a {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 5px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background: linear-gradient(155deg,#ffffffed,#f1f7fc);
+  color: var(--ink);
+}
+.desktop .portfolio-directory a:hover { background: #eaf4ff; }
+.desktop .directory-icon { width: 32px; height: 32px; margin-bottom: 2px; }
+.desktop .portfolio-directory strong { font-size: .86rem; line-height: 1.25; }
+.desktop .portfolio-directory small { color: var(--muted); font-size: .73rem; line-height: 1.4; }
+.desktop.cc-dark .portfolio-directory a { background: var(--glass-raised); }
+.desktop.cc-dark .portfolio-directory a:hover { background: var(--glass-active); }
