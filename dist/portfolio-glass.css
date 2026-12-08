@@ -1135,19 +1135,23 @@ body.desktop { isolation: isolate; }
 
 
 
-.desktop .desktop-stage { grid-template-columns: minmax(0,1fr); gap: 14px; padding-bottom: var(--dock); }
+
 .desktop-widgets {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  position: fixed;
+  inset: calc(var(--bar) + 6px) 8px calc(var(--dock) + 3px);
+  grid-template-columns: repeat(3,minmax(0,min(120px,calc((100% - 20px) / 3))));
   gap: 10px;
-  width: min(100%, 420px);
-  justify-self: start;
-  align-self: start;
+  align-content: start;
+  pointer-events: none;
   box-sizing: border-box;
 }
 .desktop.is-locked .desktop-widgets { visibility: hidden; }
 .desktop-widget {
   min-width: 0;
+  pointer-events: auto;
+  max-height: calc(100dvh - var(--bar) - var(--dock) - 15px);
+  overflow: auto;
   padding: 10px;
   border: 1px solid var(--chrome-edge);
   border-radius: 18px;
@@ -1203,8 +1207,21 @@ body.desktop { isolation: isolate; }
 .calendar-layout td[aria-current="date"] { background: #d93e52; color: #fff; border-radius: 12px; font-weight: 700; }
 #spotify-player { display: block; width: 100%; border: 0; border-radius: 12px; background: #1b2635; }
 .spotify-widget a { display: inline-block; margin-top: 7px; font-size: .75rem; color: inherit; }
-@media (min-width: 1050px) {
-  .desktop .desktop-stage { grid-template-columns: minmax(315px,380px) minmax(0,1fr); padding-bottom: 13px; }
-  .desktop-widgets { max-height: calc(100dvh - var(--bar) - var(--dock) - 16px); overflow-y: auto; padding: 1px 4px 4px 1px; }
-  .desktop .app-window.is-expanded { z-index: 2; }
+@media (min-width: 780px) {
+  .desktop-widgets { grid-template-columns: repeat(6, minmax(0, 114px)); }
+  .desktop-widgets .spotify-widget { grid-column: 4 / 7; grid-row: 1 / 3; }
+  .desktop-widgets .calendar-widget { grid-column: 1 / 4; grid-row: 2; }
 }
+
+.desktop .app-window:not(.is-expanded) {
+  position: fixed;
+  inset: calc(var(--bar) + 6px) 0 calc(var(--dock) + 3px);
+  margin: auto;
+  z-index: 1;
+  width: min(var(--window-width, var(--window-default-width, 1160px)), calc(100% - 16px));
+}
+.desktop .app-window.is-floating:not(.is-expanded) { right: auto; bottom: auto; margin: 0; }
+@media (max-width: 779px) and (max-height: 920px) {
+  #spotify-player { height: 152px; }
+}
+.widget-handle { -webkit-touch-callout: none; }

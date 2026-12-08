@@ -50,7 +50,7 @@
   let renderVersion = 0;
   let currentGallery = [];
   let drag;
-  let workspaceOpen = true;
+  let workspaceOpen = false;
   let locked = false;
   let lastSearchTrigger;
 
@@ -515,8 +515,9 @@
     locked = false;
     document.body.classList.remove('is-locked');
     entry.hidden = true;
-    showWindow(true);
-    content.focus({preventScroll: true});
+    showWindow(workspaceOpen);
+    if (workspaceOpen) content.focus({preventScroll: true});
+    else select('.dock [aria-current]')?.focus({preventScroll: true});
   });
   const sessionMenu = select('#session-menu');
   sessionMenu.addEventListener('click', event => {
@@ -581,11 +582,13 @@
 
   const expandControl = select('#control-expand');
   expandControl.addEventListener('click', () => {
-    if (!workspaceOpen) showWindow(true);
     if (document.fullscreenElement) document.exitFullscreen?.();
     else if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen().catch(() => setExpanded(!app.classList.contains('is-expanded')));
-    } else setExpanded(!app.classList.contains('is-expanded'));
+    } else {
+      showWindow(true);
+      setExpanded(!app.classList.contains('is-expanded'));
+    }
   });
   document.addEventListener('fullscreenchange', () => {
     expandControl.querySelector('[data-fullscreen-label]').textContent = document.fullscreenElement ? 'Exit Fullscreen' : 'Enter Fullscreen';
@@ -900,67 +903,90 @@
 (() => {
   const board = document.querySelector('.desktop-widgets');
   const widgets = () => [...board.children];
-  const key = 'portfolio-widget-order';
+  const key = 'portfolio-widget-positions';
+  let positions = {};
   let drag;
-
+  let topLayer = 0;
   try {
-    const saved = JSON.parse(localStorage.getItem(key) || '[]');
-    const remaining = new Map(widgets().map(card => [card.dataset.widget, card]));
-    for (const id of saved) {
-      const card = remaining.get(id);
-      if (!card) continue;
-      board.append(card);
-      remaining.delete(id);
-    }
-    board.append(...remaining.values());
+    const stored = JSON.parse(localStorage.getItem(key) || '{}');
+    if (stored && typeof stored === 'object' && !Array.isArray(stored)) positions = stored;
   } catch {}
 
-  function save() {
-    try { localStorage.setItem(key, JSON.stringify(widgets().map(card => card.dataset.widget))); } catch {}
+  function moveCard(card, x, y) {
+    const maxX = Math.max(0, board.clientWidth - card.offsetWidth);
+    const maxY = Math.max(0, board.clientHeight - card.offsetHeight);
+    const left = Math.min(maxX, Math.max(0, x));
+    const top = Math.min(maxY, Math.max(0, y));
+    card.style.translate = (left - card.offsetLeft) + 'px ' + (top - card.offsetTop) + 'px';
+    return { x: maxX ? left / maxX : 0, y: maxY ? top / maxY : 0 };
+  }
+
+  function restorePositions() {
+    widgets().forEach(card => {
+      const position = positions[card.dataset.widget];
+      if (!Number.isFinite(position?.x) || !Number.isFinite(position?.y)) return;
+      moveCard(card, position.x * (board.clientWidth - card.offsetWidth), position.y * (board.clientHeight - card.offsetHeight));
+    });
+  }
+
+  function savePosition(card, position) {
+    positions[card.dataset.widget] = position;
+    try { localStorage.setItem(key, JSON.stringify(positions)); } catch {}
   }
 
   board.addEventListener('pointerdown', event => {
     const handle = event.target.closest('.widget-handle');
-    if (!handle || !event.isPrimary || event.button !== 0) return;
-    drag = {id: event.pointerId, handle, card: handle.parentElement, x: event.clientX, y: event.clientY, order: widgets()};
-    board.setPointerCapture(event.pointerId);
+    if (!handle || !event.isPrimary || event.button !== 0 || drag) return;
+    const card = handle.parentElement;
+    const rect = card.getBoundingClientRect();
+    drag = {id: event.pointerId, card, x: event.clientX, y: event.clientY,
+      grabX: event.clientX - rect.left, grabY: event.clientY - rect.top};
+    handle.setPointerCapture(event.pointerId);
   });
   board.addEventListener('pointermove', event => {
     if (drag?.id !== event.pointerId) return;
-    if (!drag.active && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
-    drag.active = true;
-    drag.card.classList.add('widget-dragging');
-    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-widget]');
-    if (!target || target === drag.card || target === drag.lastTarget || target.parentElement !== board) return;
-    const list = widgets();
-    board.insertBefore(drag.card, list.indexOf(drag.card) < list.indexOf(target) ? target.nextElementSibling : target);
-    drag.lastTarget = target;
+    if (!drag.position && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5) return;
+    const {card, grabX, grabY} = drag;
+    if (!drag.position) {
+      card.style.zIndex = ++topLayer;
+      card.classList.add('widget-dragging');
+    }
+    const bounds = board.getBoundingClientRect();
+    drag.position = moveCard(card, event.clientX - bounds.left - grabX, event.clientY - bounds.top - grabY);
   });
   function finish(event) {
     if (drag?.id !== event.pointerId) return;
-    if (drag.active) {
-      drag.card.classList.remove('widget-dragging');
-      if (event.type === 'pointerup') save();
-      else board.append(...drag.order);
-    }
+    const {card, position} = drag;
     drag = undefined;
+    card.classList.remove('widget-dragging');
+    if (!position) return;
+    if (event.type === 'pointerup') savePosition(card, position);
+    else {
+      card.style.removeProperty('translate');
+      restorePositions();
+    }
   }
   board.addEventListener('pointerup', finish);
   board.addEventListener('pointercancel', finish);
-  board.addEventListener('lostpointercapture', event => { if (event.target === board) finish(event); });
+  board.addEventListener('lostpointercapture', finish);
   board.addEventListener('keydown', event => {
     const handle = event.target.closest('.widget-handle');
-    if (!handle || !event.altKey || !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)) return;
+    const direction = {ArrowUp:[0,-20], ArrowDown:[0,20], ArrowLeft:[-20,0], ArrowRight:[20,0]}[event.key];
+    if (!handle || !event.altKey || !direction) return;
     event.preventDefault();
     const card = handle.parentElement;
-    const back = ['ArrowUp','ArrowLeft'].includes(event.key);
-    const sibling = back ? card.previousElementSibling : card.nextElementSibling;
-    if (!sibling) return;
-    if (back) board.insertBefore(card, sibling);
-    else board.insertBefore(sibling, card);
-    handle.focus();
-    save();
+    const bounds = board.getBoundingClientRect();
+    const rect = card.getBoundingClientRect();
+    card.style.zIndex = ++topLayer;
+    savePosition(card, moveCard(card, rect.left - bounds.left + direction[0], rect.top - bounds.top + direction[1]));
   });
+
+  restorePositions();
+  window.addEventListener('resize', restorePositions);
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(restorePositions);
+    widgets().forEach(card => observer.observe(card));
+  }
 
   const field = document.querySelector('#weather-summary');
   const weather = code => {
