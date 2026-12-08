@@ -14,6 +14,9 @@
   const galleryControls = select('.gallery-controls');
   const expandButton = select('[data-window="expand"]');
   const entry = select('.entry-screen');
+  const unlockButton = select('#enter-workspace');
+  const startup = select('.startup-screen');
+  const startupProgress = select('#startup-progress');
   const search = select('#search-panel');
   const launchpad = select('#launchpad');
   const launchpadQuery = select('#launchpad-query');
@@ -545,21 +548,37 @@
     const labels = { lock: ['Luthfan Azzam', 'Unlock workspace'], sleep: ['Workspace asleep', 'Wake workspace'], restart: ['Restarting workspace', 'Open workspace'], off: ['Workspace shut down', 'Power on'], logout: ['Luthfan Azzam', 'Enter workspace'] };
     const [title, button] = labels[mode];
     select('#entry-title').textContent = title;
-    select('#enter-workspace').textContent = button;
+    unlockButton.textContent = button;
     locked = true;
     document.body.classList.add('is-locked');
     app.hidden = true;
     entry.hidden = false;
-    select('#enter-workspace').focus();
+    unlockButton.focus({preventScroll: true});
   }
   select('#lock-desktop').addEventListener('click', () => enterSessionScreen());
-  select('#enter-workspace').addEventListener('click', () => {
-    locked = false;
-    document.body.classList.remove('is-locked');
+  unlockButton.addEventListener('click', () => {
+    if (!locked || !startup.hidden) return;
     entry.hidden = true;
-    showWindow(workspaceOpen);
-    if (workspaceOpen) content.focus({preventScroll: true});
-    else select('.dock [aria-current]')?.focus({preventScroll: true});
+    startupProgress.value = 0;
+    startup.hidden = false;
+    startup.focus({preventScroll: true});
+    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 280 : 1550;
+    const startedAt = performance.now();
+    function advance(now) {
+      const elapsed = Math.max(0, Math.min(1, (now - startedAt) / duration));
+      startupProgress.value = Math.round(100 * elapsed ** .72);
+      if (elapsed < 1) {
+        requestAnimationFrame(advance);
+        return;
+      }
+      locked = false;
+      startup.hidden = true;
+      document.body.classList.remove('is-locked');
+      showWindow(workspaceOpen);
+      if (workspaceOpen) content.focus({preventScroll: true});
+      else select('.dock [aria-current]')?.focus({preventScroll: true});
+    }
+    requestAnimationFrame(advance);
   });
   const sessionMenu = select('#session-menu');
   sessionMenu.addEventListener('click', event => {
@@ -574,7 +593,7 @@
     }
     enterSessionScreen(mode);
     if (mode === 'restart') window.setTimeout(() => {
-      if (sessionMode === 'restart' && locked) select('#enter-workspace').click();
+      if (sessionMode === 'restart' && locked) unlockButton.click();
     }, 850);
   });
 
@@ -939,7 +958,7 @@
   updateClock();
   setInterval(updateClock, 15000);
   if (location.hash.startsWith('#/')) navigate(location.hash.slice(1), false);
-  else if (new URLSearchParams(location.search).get('session') === 'login') enterSessionScreen('logout');
+  enterSessionScreen(new URLSearchParams(location.search).get('session') === 'login' ? 'logout' : 'lock');
 })();
 
 (() => {
