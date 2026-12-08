@@ -1364,13 +1364,13 @@ body.desktop::before {
 }
 
 /* A consistent thumbnail browser inside the Selected Work window. */
-.desktop [data-view="work"] .folder-content {
+.desktop :is([data-view="work"],[data-view="playground"]) .folder-content {
   width: min(100%, 1080px);
   margin-inline: auto;
   padding: clamp(18px,4.5cqw,44px);
 }
-.desktop [data-view="work"] .folder-content > h1 { margin-bottom: 8px; }
-.desktop [data-view="work"] .folder-content > p { margin-bottom: 22px; }
+.desktop :is([data-view="work"],[data-view="playground"]) .folder-content > h1 { margin-bottom: 8px; }
+.desktop :is([data-view="work"],[data-view="playground"]) .folder-content > p { margin-bottom: 22px; }
 .desktop [data-view="work"] .project-grid {
   grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
   gap: clamp(12px,2cqw,20px);
@@ -1496,4 +1496,75 @@ body.desktop::before {
 .portfolio-embedded[data-portfolio-view="contact"] .contact-form button:hover { filter: brightness(1.12); }
 @media (max-width: 720px) {
   .portfolio-embedded[data-portfolio-view="contact"] .contact-grid { grid-template-columns: minmax(0,1fr); }
+}
+
+/* Navigation and gallery spacing follow the same rhythm across windows. */
+.desktop .system-menu:popover-open {
+  box-sizing: border-box;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100dvh - var(--bar) - 15px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.desktop :is(#desktop-menu,#session-menu) {
+  padding: 6px;
+  border-radius: 12px;
+}
+.desktop :is(#desktop-menu,#session-menu) :is(a,button) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.desktop #desktop-menu a[aria-current="page"] {
+  background: #ffffff24;
+  color: #fff;
+}
+.desktop [data-view="playground"] .gallery-grid {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr));
+  gap: clamp(12px,2cqw,20px);
+}
+.desktop .gallery-card { min-width: 0; border-radius: 17px; }
+.desktop .gallery-card span { padding: 12px 14px; overflow-wrap: anywhere; }
+.desktop .gallery-focus figcaption { max-width: 62ch; padding-inline: 12px; }
+.desktop .launchpad-grid a { min-width: 0; overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .desktop :is(#desktop-menu,#session-menu) :is(a,button) { min-height: 44px; }
+}
+
+.desktop.cc-dark :is(#desktop-menu,#session-menu,.status-panel):not(#desktop-controls) {
+  background: linear-gradient(155deg,#25374df5,#162538f5);
+  border-color: var(--glass-edge);
+  color: var(--glass-ink);
+  text-shadow: none;
+}
+.desktop.cc-dark :is(#desktop-menu,#session-menu) :is(a,button):is([aria-current="page"],:hover,:focus-visible) {
+  background: var(--glass-active);
+  color: var(--glass-ink);
+}
+.desktop.cc-dark :is(.project-card,.gallery-card,.app-toolbar button,.window-resize) {
+  color: var(--glass-ink);
+  box-shadow: inset 0 1px #bfd7ff1a, 0 4px 10px #07132330;
+}
+.desktop.cc-dark :is(.project-card,.gallery-card):hover { background: var(--glass-active); }
+.desktop.cc-dark :is(.section-heading a,.social) { text-decoration-color: currentColor; }
+.desktop.cc-dark #enter-workspace {
+  background: var(--glass-raised);
+  border: 1px solid var(--glass-edge);
+  color: var(--glass-ink);
+}
+.desktop.cc-dark #enter-workspace:hover { background: var(--glass-active); }
+.desktop.cc-dark :is(a,button,input):focus-visible,
+.portfolio-embedded.portfolio-dark :is(a,button,input,textarea):focus-visible {
+  outline-color: var(--accent);
+}
+.desktop.cc-dark #global-query:focus-visible { outline: none; }
+.portfolio-embedded.portfolio-dark[data-portfolio-view="about"] #main :is(header[data-framer-name="About"],section[data-framer-name="Expertise"],section[data-framer-name="CTA (Contact)"]) {
+  --about-panel: var(--info-card);
+  --about-edge: var(--info-edge);
+}
+.portfolio-embedded.portfolio-dark[data-portfolio-view="contact"] .contact-info > div {
+  border-color: var(--info-edge);
 }
