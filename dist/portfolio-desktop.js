@@ -1,4 +1,6 @@
 (() => {
+  const scriptURL = document.currentScript?.src;
+  const revision = scriptURL ? new URL(scriptURL).searchParams.get('v') : null;
   const basePath = document.documentElement?.dataset.portfolioBase ?? '';
   const hosted = path => path.startsWith(basePath + '/') && basePath ? path : basePath + path;
   const select = selector => document.querySelector(selector);
@@ -236,7 +238,11 @@
       loading.remove();
     });
     if (window.portfolioOffline) frame.srcdoc = window.portfolioOffline.document(path);
-    else frame.src = hosted(path) + '?in=desktop';
+    else {
+      const query = new URLSearchParams({ in: 'desktop' });
+      if (revision) query.set('v', revision);
+      frame.src = hosted(path) + '?' + query;
+    }
     content.classList.add('has-frame');
     content.replaceChildren(loading, frame);
   }

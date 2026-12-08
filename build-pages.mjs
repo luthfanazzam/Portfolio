@@ -36,7 +36,7 @@ function rewrite(directoryPath) {
         .replace(/url\(\s*(["']?)(\/(?:assets|case-resources)\/)/g, (_, quote, path) =>
           'url(' + quote + base + path);
       if (revision) {
-        content = content.replace(/((?:href|src)="\/[^"]*\.(?:css|js))"/g, '$1?v=' + revision + '"');
+        content = content.replace(/((?:href|src)="\/[^"]*\.(?:css|m?js))"/g, '$1?v=' + revision + '"');
       }
     } else if (!appScripts.has(basename(path))) {
       content = content.replace(assetPath, prefix);
@@ -46,6 +46,8 @@ function rewrite(directoryPath) {
         content = content
           .replace(/(srcSet:\s*["'`][^"'`]+)(?=["'`])/g, (_, list) =>
             list.replace(/(,\s*)(\/assets\/)/g, prefix))
+          .replace(/([`"'])([^`"']*\/assets\/[^`"'/]+\.mjs)\1/g, (match, quote, path) =>
+            revision ? quote + path + '?v=' + revision + quote : match)
           .replace(routeLink, prefix)
           .replace(/(fetch\(["'])(\/(?:portfolio-projects|playground-items)\.json)/g, prefix);
       }
