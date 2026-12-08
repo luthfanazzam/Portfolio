@@ -1745,6 +1745,7 @@ body.desktop::before {
 .desktop.cc-dark .notes-widget .widget-handle { border-color: #ffc96d50; }
 
 @media (min-width: 660px) and (max-width: 1039px) {
+  .desktop-widgets { grid-template-rows: minmax(156px,auto) 156px; }
   .desktop-widgets .notes-widget { grid-column: 4 / 6; }
   .desktop-widgets .spotify-widget { grid-column: 4 / 6; grid-row: 2; }
 }
