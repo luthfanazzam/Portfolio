@@ -252,6 +252,43 @@ body.desktop {
 }
 
 .desktop .app-titlebar { grid-template-columns: minmax(90px, 1fr) minmax(0, 3fr) minmax(90px, 1fr); }
+.desktop .window-controls { gap: 1px; }
+.desktop .window-controls button {
+  width: 26px;
+  height: 30px;
+  flex: none;
+  border-radius: 7px;
+  color: #291e19;
+}
+.desktop .window-controls button::before {
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  background: radial-gradient(circle at 35% 24%,var(--control-highlight),var(--control-fill) 58%,var(--control-shade));
+  border: 1px solid var(--control-edge);
+  box-shadow: inset 0 1px #ffffff7f, 0 1px 2px #09142640;
+}
+.desktop .window-controls [data-window="close"] {
+  --control-highlight: #ffd2c9;
+  --control-fill: #f59a8e;
+  --control-shade: #db776e;
+  --control-edge: #a1504c8c;
+}
+.desktop .window-controls [data-window="minimize"] {
+  --control-highlight: #fff1bc;
+  --control-fill: #efd077;
+  --control-shade: #d6aa4c;
+  --control-edge: #946d258c;
+}
+.desktop .window-controls [data-window="expand"] {
+  --control-highlight: #d6f5db;
+  --control-fill: #9bd6b1;
+  --control-shade: #70ac8a;
+  --control-edge: #467b5f8c;
+}
+.desktop .window-controls button:focus-visible { outline-offset: -2px; }
+.desktop .window-controls button span { line-height: 1; }
+
 .desktop .dock, .desktop .system-bar {
   background: linear-gradient(155deg, #a8c4e348, #314a6120 75%), #14283f8c;
   -webkit-backdrop-filter: blur(30px) saturate(155%);
@@ -1624,8 +1661,11 @@ body.desktop::before {
   font-size: clamp(1.65rem,4.5cqw,3rem);
 }
 .desktop [data-view="playground"] .gallery-grid {
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr));
-  gap: clamp(8px,1.9cqw,18px);
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(10px,2cqw,22px);
+}
+@container (max-width: 580px) {
+  .desktop [data-view="playground"] .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 .desktop [data-view="playground"] .gallery-card {
   min-width: 0;
