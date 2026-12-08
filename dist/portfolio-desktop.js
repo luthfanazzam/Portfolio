@@ -161,11 +161,10 @@
 
   async function showWork(version) {
     setWindow('Selected Work');
-    const section = folderHeading('Selected work', 'Product design and visual identity projects.');
+    const section = folderHeading('Selected Work', 'Case studies on registration, service booking, online consultation, and brand identity.');
     const status = element('p', '', 'Loading projects…');
     status.setAttribute('role', 'status');
-    const grid = element('div', 'project-grid');
-    section.append(status, grid);
+    section.append(status);
     content.append(section);
     const projects = await projectData;
     if (version !== renderVersion) return;
@@ -175,7 +174,19 @@
       return;
     }
     status.remove();
-    grid.append(...projects.map(projectCard));
+    const isVisualIdentity = project => project.category === 'Visual Identity';
+    const groups = [
+      ['Product Design', projects.filter(project => !isVisualIdentity(project))],
+      ['Visual Identity', projects.filter(isVisualIdentity)]
+    ];
+    for (const [heading, entries] of groups) {
+      if (!entries.length) continue;
+      const group = element('section', 'work-group');
+      const grid = element('div', 'project-grid');
+      grid.append(...entries.map(projectCard));
+      group.append(element('h2', '', heading), grid);
+      section.append(group);
+    }
   }
 
   function galleryCard(item) {

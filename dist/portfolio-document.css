@@ -204,3 +204,16 @@ body.tb-case .tb-case-main {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
 }
+
+/* Keep case study prose at a readable measure inside the portfolio window. */
+.portfolio-embedded :is(.reg-lead,.bksa-subtitle,.tb-intro-row > div > p),
+.portfolio-embedded :is(.reg-editorial,.reg-wide-section,.reg-testing,.bksa-editorial,.bksa-closing,.tb-editorial) > p:not([class]),
+.portfolio-embedded :is(.reg-editorial,.bksa-editorial,.tb-editorial) > div > p:not([class]) {
+  max-inline-size: 68ch;
+  font-size: clamp(.88rem,1.45vw,1.02rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.portfolio-embedded :is(.reg-intro dl,.bksa-meta,.tb-project-info) :is(dt,dd) {
+  overflow-wrap: anywhere;
+}
