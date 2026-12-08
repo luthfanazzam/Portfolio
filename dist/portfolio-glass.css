@@ -1708,3 +1708,55 @@ body.desktop::before {
 .portfolio-embedded.portfolio-dark[data-portfolio-view="about"] #main [data-layout-template] {
   background-color: var(--info-surface);
 }
+
+.desktop-widgets .notes-widget {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 14px 14px;
+  border-color: #ffffff6e;
+  background: linear-gradient(145deg,#fff5c3ed,#ffe7a6e0);
+  color: #382b13;
+}
+.notes-widget .widget-handle {
+  border-bottom: 1px solid #70551d38;
+  padding-bottom: 6px;
+  text-shadow: none;
+}
+.notes-widget h2 {
+  margin: 8px 0 4px;
+  font-size: .91rem;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+.notes-widget p {
+  margin: 0;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.desktop.cc-dark .desktop-widgets .notes-widget {
+  border-color: #ffc96d50;
+  background: linear-gradient(145deg,#423623f5,#2b251df5);
+  color: #fff0ce;
+}
+.desktop.cc-dark .notes-widget .widget-handle { border-color: #ffc96d50; }
+
+@media (min-width: 660px) and (max-width: 1039px) {
+  .desktop-widgets .notes-widget { grid-column: 4 / 6; }
+  .desktop-widgets .spotify-widget { grid-column: 4 / 6; grid-row: 2; }
+}
+@media (min-width: 1040px) {
+  .desktop-widgets { grid-template-columns: repeat(5,145px) minmax(0,1fr); }
+  .desktop-widgets .notes-widget { grid-column: 6; width: min(100%,280px); }
+}
+@media (max-width: 659px) {
+  .desktop-widgets .notes-widget { grid-column: 1 / 4; width: min(100%,450px); }
+  .desktop-widgets .weather-widget { grid-row: 2; grid-column: 1 / 3; }
+  .desktop-widgets .battery-widget { grid-row: 2; grid-column: 3; }
+  .desktop-widgets .calendar-widget { grid-row: 3; }
+  .desktop-widgets .spotify-widget { grid-row: 4; }
+  .desktop-widgets :is(.weather-widget,.battery-widget,.calendar-widget) { min-height: 112px; }
+}
