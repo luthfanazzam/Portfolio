@@ -7,9 +7,7 @@
   const overview = content.firstElementChild.cloneNode(true);
   const titlebar = select('#titlebar');
   const title = select('#window-title');
-  const page = select('#open-page');
   const toolbar = select('.app-toolbar');
-  const workControls = select('#work-controls');
   const galleryControls = select('.gallery-controls');
   const expandButton = select('[data-window="expand"]');
   const entry = select('.entry-screen');
@@ -50,7 +48,6 @@
   const galleryData = loadJSON('/playground-items.json').catch(() => null);
   let route = '/';
   let renderVersion = 0;
-  let workLayout = 'grid';
   let currentGallery = [];
   let drag;
   let workspaceOpen = true;
@@ -74,10 +71,6 @@
 
   function asset(path) {
     return window.portfolioOffline?.asset(path) ?? hosted(path);
-  }
-
-  function standalone(path) {
-    return path.startsWith('/playground/') ? '/playground/' : path;
   }
 
   function locationFor(path) {
@@ -122,10 +115,7 @@
     title.textContent = name;
     select("#active-app").textContent = name;
     document.title = route === '/' ? 'Luthfan Azzam — Product Designer' : name + ' — Luthfan Azzam';
-    page.hidden = route === '/' || Boolean(window.portfolioOffline);
-    page.href = hosted(standalone(route));
-    workControls.hidden = route !== "/work/";
-    toolbar.hidden = workControls.hidden;
+    toolbar.hidden = true;
     galleryControls.hidden = true;
   }
 
@@ -167,7 +157,6 @@
     }
     status.remove();
     grid.append(...projects.map(projectCard));
-    grid.classList.toggle("is-list", workLayout === "list");
   }
 
   function galleryCard(item) {
@@ -358,14 +347,6 @@
     }
   });
   document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => stepGallery(Number(button.dataset.step))));
-  workControls.addEventListener('click', event => {
-    const button = event.target.closest('[data-layout]');
-    if (!button) return;
-    workLayout = button.dataset.layout;
-    workControls.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    content.querySelector('.project-grid')?.classList.toggle('is-list', workLayout === 'list');
-  });
-
 
   expandButton.addEventListener('click', () => setExpanded(!app.classList.contains('is-expanded')));
   select('[data-window="minimize"]').addEventListener('click', () => {

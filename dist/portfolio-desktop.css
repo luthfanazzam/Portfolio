@@ -44,8 +44,7 @@ a { color: inherit; text-decoration: none; }
 .window-controls button:nth-child(3)::before { background: radial-gradient(circle at 35% 22%, #c2f2d1, #8bcba2 55%, #6faa85); border-color: #406c4938; }
 .window-controls button span { position: absolute; opacity: 0; font: 700 .72rem system-ui; }
 .window-controls:hover button span, .window-controls button:focus-visible span { opacity: 1; }
-#open-page { justify-self: end; font-size: .75rem; font-weight: 650; }
-#open-page:hover, .social:hover { text-decoration: underline; }
+.social:hover { text-decoration: underline; }
 .app-body { display: grid; grid-template-columns: 208px minmax(0,1fr); flex: 1; min-height: 0; }
 .sidebar { display: flex; flex-direction: column; padding: 24px 13px 16px; background: linear-gradient(145deg, #fbfdfcce, #e7edefab); border-right: 1px solid var(--line); min-height: 0; overflow: auto; }
 .sidebar-profile { display: flex; align-items: center; gap: 10px; padding: 0 5px 22px; }
@@ -92,14 +91,10 @@ a { color: inherit; text-decoration: none; }
 .folder-content h1 { font-size: clamp(2.45rem,5vw,4.8rem); margin-bottom: 12px; }
 .folder-content > p { line-height: 1.5; margin: 0 0 20px; color: var(--muted); }
 .folder-content label { display: block; font-size: .85rem; font-weight: 650; }
-.project-grid.is-list { grid-template-columns: 1fr; gap: 8px; }
-.is-list .project-card { display: grid; grid-template-columns: 110px 1fr; }
-.is-list .project-art { height: 72px; padding: 4px; }
-.is-list .project-art img { object-position: center; }
 .app-toolbar { flex: none; min-height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; background: linear-gradient(180deg, #f7faf8, #edf2ee); border-bottom: 1px solid var(--line); }
 .app-toolbar button { background: #fff; border: 1px solid #ced9cf; border-radius: 7px; padding: 5px 10px; font-size: .81rem; font-weight: 650; }
 .app-toolbar button:hover:not(:disabled), .app-toolbar button[aria-pressed=true] { background: #dbece0; }
-#work-controls, .gallery-controls { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.gallery-controls { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
 .gallery-controls span { font-size: .79rem; padding: 0 5px; }
 .gallery-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .gallery-card img { width: 100%; height: auto; aspect-ratio: 3/2; display: block; object-fit: cover; background: #e0e8e1; }
@@ -192,7 +187,6 @@ body.is-locked :is(.dock,.system-nav,.system-search) { visibility: hidden; }
   .app-body { grid-template-columns: minmax(0,1fr); }
   .sidebar { display: none; }
   .app-titlebar { padding: 0 7px; grid-template-columns: 81px minmax(0,1fr) 76px; min-height: 38px; }
-  #open-page { font-size: .7rem; }
   .overview,.folder-content { padding: 24px 16px; }
   .intro { padding-bottom: 19px; }
   .intro h1 { font-size: clamp(2.85rem,12vw,4.7rem); }

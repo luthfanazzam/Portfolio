@@ -112,8 +112,8 @@ body.desktop {
   background: #eaf4ff;
 }
 .desktop .featured .project-art { height: clamp(105px, 17vh, 155px); }
-.desktop .project-grid:not(.is-list) .project-art-booking { position: relative; }
-.desktop .project-grid:not(.is-list) .project-art-booking img {
+.desktop .project-grid .project-art-booking { position: relative; }
+.desktop .project-grid .project-art-booking img {
   position: absolute;
   top: 12px;
   left: 50%;
@@ -259,8 +259,7 @@ body.desktop {
   :root { --glass-light: #f3f7fc; --glass-dark: #263f59; --glass-blur: none; }
 }
 
-.desktop .app-titlebar { grid-template-columns: minmax(76px, 1fr) minmax(0, 2fr) minmax(130px, 1fr); }
-.window-options { display: flex; justify-content: end; align-items: center; gap: 8px; min-width: 0; }
+.desktop .app-titlebar { grid-template-columns: minmax(90px, 1fr) minmax(0, 3fr) minmax(90px, 1fr); }
 .desktop .dock, .desktop .system-bar {
   background: linear-gradient(155deg, #a8c4e348, #314a6120 75%), #14283f8c;
   -webkit-backdrop-filter: blur(30px) saturate(155%);
@@ -289,9 +288,7 @@ body.desktop {
     min-height: 0;
   }
   .desktop .app-window.is-expanded { height: auto; inset-block: var(--bar) var(--dock); }
-    .desktop .app-titlebar { min-height: 46px; grid-template-columns: 82px minmax(0,1fr) auto; gap: 4px; }
-  .desktop .window-options { gap: 4px; }
-    .desktop #open-page { max-width: 39px; font-size: .65rem; text-align: center; }
+    .desktop .app-titlebar { min-height: 46px; grid-template-columns: 82px minmax(0,1fr) 82px; gap: 4px; }
   .desktop .window-controls button { min-height: 44px; }
   .desktop .dock :is(a,button) { min-height: 48px; }
   .desktop .system-search { min-height: 44px; }
@@ -602,7 +599,7 @@ body.desktop { --bar: 32px; --dock: 86px; }
 .desktop :is(.intro h1,.folder-content h1) { letter-spacing: -.05em; line-height: 1.09; }
 .desktop .eyebrow { letter-spacing: .075em; }
 .desktop .project-label p { letter-spacing: .04em; }
-.desktop :is(.project-label h3,.sidebar-profile,.side-nav,.gallery-card,.window-options) { letter-spacing: 0; }
+.desktop :is(.project-label h3,.sidebar-profile,.side-nav,.gallery-card) { letter-spacing: 0; }
 @media (max-width: 640px) {
   .desktop .system-utils { gap: 1px; }
   .desktop .system-bar :is(.system-brand, #active-app, .status-button) { min-height: 36px; }
