@@ -130,13 +130,20 @@
   function projectCard(project) {
     const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
     const art = element('div', 'project-art project-art-' + project.id);
-    for (const path of artwork[project.id]) {
+    const images = artwork[project.id];
+    const logoTile = images.length === 1 ? element('span', 'project-logo-mark') : null;
+    const imageGroup = logoTile ? element('span', 'project-logo-crop') : art;
+    for (const path of images) {
       const img = element('img');
       img.src = asset(path);
       img.alt = '';
       img.loading = 'lazy';
       img.decoding = 'async';
-      art.append(img);
+      imageGroup.append(img);
+    }
+    if (logoTile) {
+      logoTile.append(imageGroup);
+      art.append(logoTile);
     }
     const label = element('div', 'project-label');
     label.append(element('p', '', project.category), element('h3', '', project.title),
