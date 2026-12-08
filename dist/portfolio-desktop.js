@@ -17,7 +17,7 @@
   const search = select('#search-panel');
   const launchpad = select('#launchpad');
   const launchpadQuery = select('#launchpad-query');
-  const launchpadApps = [...launchpad.querySelectorAll('a[data-route]')];
+  const launchpadApps = [...launchpad.querySelectorAll('.launchpad-grid a')];
   const launchpadEmpty = select('#launchpad-empty');
   const globalQuery = select('#global-query');
   const globalResults = select('#global-results');
@@ -496,7 +496,7 @@
     else first.focus();
   });
   launchpad.addEventListener('click', event => {
-    if (event.target === launchpad) launchpad.close();
+    if (event.target === launchpad || event.target.closest('.launchpad-grid a[target="_blank"]')) launchpad.close();
   });
 
   select('[data-search]').addEventListener('click', event => openSearch(event.currentTarget));
