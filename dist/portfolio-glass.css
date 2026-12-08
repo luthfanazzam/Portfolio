@@ -1225,3 +1225,52 @@ body.desktop { isolation: isolate; }
   #spotify-player { height: 152px; }
 }
 .widget-handle { -webkit-touch-callout: none; }
+
+.desktop-widgets {
+  --widget-gap: 12px;
+  --widget-cell: min(142px, calc((100% - 2 * var(--widget-gap)) / 3));
+  grid-template-columns: repeat(3,minmax(0,var(--widget-cell)));
+  gap: var(--widget-gap);
+}
+.desktop-widget { border-radius: 20px; }
+.weather-widget,.battery-widget,.calendar-widget { min-height: 145px; }
+.weather-widget { background: linear-gradient(155deg,#6987a7ed,#2d4865ed); }
+.weather-current { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.weather-current > div { display: grid; text-align: right; gap: 2px; }
+.weather-current strong { font-size: clamp(1.65rem,5vw,3rem); }
+.weather-current small { font-size: .68rem; }
+.weather-hours { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.weather-hours > span { display: grid; gap: 1px; }
+.weather-hours > span > span { white-space: nowrap; line-height: 1.25; }
+#weather-location {
+  margin-top: 6px;
+  padding: 2px 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-size: .68rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.battery-widget { display: flex; flex-direction: column; }
+.battery-ring { width: 45px; height: 45px; margin: 2px 0 auto; }
+.battery-ring span { width: 37px; height: 37px; }
+#widget-battery { margin-top: 7px; }
+.calendar-widget { grid-column: 1 / 4; grid-row: 2; }
+@media (min-width: 660px) {
+  .desktop-widgets { grid-template-columns: repeat(5,minmax(0,min(134px,calc((100% - 48px) / 5)))); }
+  .desktop-widgets .weather-widget { grid-column: 1 / 3; grid-row: 1; }
+  .desktop-widgets .battery-widget { grid-column: 3; grid-row: 1; }
+  .desktop-widgets .calendar-widget { grid-column: 1 / 3; grid-row: 2; }
+  .desktop-widgets .spotify-widget { grid-column: 4 / 6; grid-row: 1 / 3; }
+}
+@media (min-width: 960px) {
+  .desktop-widgets { grid-template-columns: repeat(5,145px); }
+  .weather-widget,.battery-widget,.calendar-widget { min-height: 156px; }
+}
+@media (max-width: 659px) {
+  .weather-hours > span:nth-child(n+5) { display: none; }
+  .weather-hours { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .desktop-widgets .spotify-widget { grid-column: 1 / 4; grid-row: 3; }
+}

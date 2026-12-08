@@ -59,14 +59,16 @@
 
 <main class="desktop-stage" id="portfolio-content">
   <aside class="desktop-widgets" aria-label="Desktop widgets">
-    <section class="desktop-widget weather-widget" data-widget="weather" aria-label="Jakarta weather">
-      <button type="button" class="widget-handle" aria-label="Move Jakarta weather">Jakarta <span aria-hidden="true">⠿</span></button>
-      <div class="weather-current"><strong id="weather-temperature">—</strong><span id="weather-summary" role="status">Loading weather…</span></div>
+    <section class="desktop-widget weather-widget" data-widget="weather" aria-label="Weather">
+      <button type="button" class="widget-handle" aria-label="Move weather"><span id="weather-city">Jakarta</span> <span aria-hidden="true">⠿</span></button>
+      <div class="weather-current"><strong id="weather-temperature">—</strong><div><span id="weather-summary" role="status">Loading weather…</span><small id="weather-range"></small></div></div>
       <div id="weather-hours" class="weather-hours"></div>
+      <button type="button" id="weather-location">Use my location</button>
+      <span class="dock-assist" id="weather-location-status" role="status"></span>
     </section>
     <section class="desktop-widget battery-widget" data-widget="battery" aria-label="Battery">
       <button type="button" class="widget-handle" aria-label="Move Battery">Battery <span aria-hidden="true">⠿</span></button>
-      <div class="battery-ring" aria-hidden="true"><span>▱</span></div>
+      <div class="battery-ring" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="5" width="14" height="11" rx="1.5"/><path d="M2.5 17h19"/></svg></span></div>
       <strong id="widget-battery">—</strong>
       <small id="widget-battery-status">Unavailable</small>
     </section>

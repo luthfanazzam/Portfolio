@@ -997,11 +997,56 @@
     if (code >= 95) return ['⛈️', 'Thunderstorms'];
     return ['🌧️', 'Rain'];
   };
+  const defaultWeather = { latitude: -6.21, longitude: 106.85, name: 'Jakarta', timezone: 'Asia/Jakarta' };
+  let weatherLocation = defaultWeather;
+  let weatherRequest = 0;
+  const locationButton = document.querySelector('#weather-location');
+  const locationStatus = document.querySelector('#weather-location-status');
+  locationButton.addEventListener('click', () => {
+    if (weatherLocation !== defaultWeather) {
+      weatherLocation = defaultWeather;
+      locationButton.textContent = 'Use my location';
+      locationStatus.textContent = 'Showing Jakarta weather.';
+      loadWeather();
+      return;
+    }
+    if (!navigator.geolocation) {
+      locationStatus.textContent = 'Location unavailable. Showing Jakarta weather.';
+      locationButton.textContent = 'Location unavailable';
+      return;
+    }
+    locationButton.disabled = true;
+    navigator.geolocation.getCurrentPosition(({coords}) => {
+      weatherLocation = {
+        latitude: coords.latitude.toFixed(2), longitude: coords.longitude.toFixed(2),
+        name: 'Near you', timezone: 'auto'
+      };
+      locationButton.disabled = false;
+      locationButton.textContent = 'Use Jakarta';
+      locationStatus.textContent = 'Showing weather near you.';
+      loadWeather();
+    }, () => {
+      locationButton.disabled = false;
+      locationButton.textContent = 'Retry location';
+      locationStatus.textContent = 'Location unavailable. Showing Jakarta weather.';
+    }, {timeout: 10000, maximumAge: 300000});
+  });
+
   async function loadWeather() {
+    const request = ++weatherRequest;
+    const { latitude, longitude, name, timezone } = weatherLocation;
+    const query = new URLSearchParams({
+      latitude, longitude, timezone, current: 'temperature_2m,weather_code',
+      hourly: 'temperature_2m,weather_code', daily: 'temperature_2m_max,temperature_2m_min', forecast_days: '2'
+    });
     try {
-      const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.21&longitude=106.85&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&forecast_days=2&timezone=Asia%2FJakarta', {signal: AbortSignal.timeout(8000)});
+      const response = await fetch('https://api.open-meteo.com/v1/forecast?' + query, {signal: AbortSignal.timeout(8000)});
       if (!response.ok) throw new Error('Weather unavailable');
-      const {current, hourly} = await response.json();
+      const {current, hourly, daily} = await response.json();
+      if (request !== weatherRequest) return;
+      document.querySelector('#weather-city').textContent = name;
+      document.querySelector('#weather-range').textContent =
+        'H:' + Math.round(daily.temperature_2m_max[0]) + '° L:' + Math.round(daily.temperature_2m_min[0]) + '°';
       const [icon, label] = weather(current.weather_code);
       document.querySelector('#weather-temperature').textContent = Math.round(current.temperature_2m) + '°';
       field.textContent = icon + ' ' + label;
@@ -1009,16 +1054,20 @@
       forecast.replaceChildren();
       const start = hourly.time.findIndex(time => time >= current.time);
       if (start < 0) return;
-      hourly.time.slice(start, start + 4).forEach((time, index) => {
+      hourly.time.slice(start, start + 6).forEach((time, index) => {
         const item = document.createElement('span');
         const [symbol, condition] = weather(hourly.weather_code[start + index]);
         const temperature = Math.round(hourly.temperature_2m[start + index]) + '°';
-        item.textContent = time.slice(11,16) + ' ' + symbol + ' ' + temperature;
+        item.append(...[time.slice(11,16), symbol, temperature].map(value => {
+          const part = document.createElement('span');
+          part.textContent = value;
+          return part;
+        }));
         item.setAttribute('aria-label', time.slice(11,16) + ', ' + condition + ', ' + temperature);
         forecast.append(item);
       });
     } catch {
-      field.textContent = 'Weather unavailable';
+      if (request === weatherRequest) field.textContent = 'Weather unavailable';
     }
   }
   loadWeather();
