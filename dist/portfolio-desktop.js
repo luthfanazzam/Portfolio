@@ -680,6 +680,8 @@
   const dockOrderKey = 'portfolio-dock-order';
   const dockId = item => item.dataset.route ?? item.id;
   const dockOrder = () => [...dock.children];
+  const reducedDockMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const dockReorderAnimations = new WeakMap();
   let dockDrag;
   let suppressDockClick = false;
 
@@ -717,6 +719,27 @@
     }
   }
 
+  function dockPositions() {
+    return new Map(dockOrder().map(item => [item, item.getBoundingClientRect().left]));
+  }
+
+  function animateDockReorder(previous, dragged) {
+    for (const [item, left] of previous) {
+      dockReorderAnimations.get(item)?.cancel();
+      if (item === dragged || reducedDockMotion.matches) continue;
+      const distance = left - item.getBoundingClientRect().left;
+      if (Math.abs(distance) < 1) continue;
+      dockReorderAnimations.set(item, item.animate(
+        [{ transform: 'translateX(' + distance + 'px)' }, { transform: 'translateX(0)' }],
+        { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }
+      ));
+    }
+  }
+
+  function dockSlotLeft(item) {
+    return dock.getBoundingClientRect().left + dock.clientLeft + item.offsetLeft;
+  }
+
   function startDockDrag() {
     dockDrag.active = true;
     dockDrag.order = dockOrder();
@@ -725,6 +748,7 @@
     dock.classList.add('is-reordering');
     suppressDockClick = true;
     resetDockMotion();
+    dockReorderAnimations.get(dockDrag.item)?.cancel();
   }
 
   function finishDockDrag(event) {
@@ -733,22 +757,27 @@
     dockDrag = undefined;
     clearTimeout(timer);
     if (!active) return;
+    const previous = dockPositions();
+    item.style.removeProperty('translate');
     item.classList.remove('is-reordering');
     dock.classList.remove('is-reordering');
     if (event.type === 'pointerup') saveDockOrder(item);
     else dock.append(...order);
+    animateDockReorder(previous);
   }
 
   dock.addEventListener('pointerdown', event => {
     const item = event.target.closest('.dock > a, .dock > button');
     if (!item || event.button !== 0 || !event.isPrimary || dockDrag) return;
     suppressDockClick = false;
-    dockDrag = { id: event.pointerId, item, x: event.clientX, y: event.clientY, touch: event.pointerType === 'touch' };
+    const bounds = item.getBoundingClientRect();
+    const grabRatio = (event.clientX - bounds.left) / bounds.width;
+    dockDrag = { id: event.pointerId, item, x: event.clientX, y: event.clientY, grabRatio, touch: event.pointerType === 'touch' };
     if (dockDrag.touch) dockDrag.timer = window.setTimeout(startDockDrag, 325);
   });
   window.addEventListener('pointermove', event => {
     if (dockDrag?.id !== event.pointerId) return;
-    const {item, x, y, touch} = dockDrag;
+    const {item, x, y, grabRatio, touch} = dockDrag;
     if (!dockDrag.active) {
       if (Math.hypot(event.clientX - x, event.clientY - y) < 7) return;
       if (touch) {
@@ -757,12 +786,16 @@
       }
       startDockDrag();
     }
-    const siblings = dockOrder().filter(other => other !== item);
-    const next = siblings.find(other => {
-      const bounds = other.getBoundingClientRect();
-      return event.clientX < bounds.left + bounds.width / 2;
-    });
-    if (item.nextElementSibling !== (next ?? null)) dock.insertBefore(item, next ?? null);
+    const next = dockOrder().find(other =>
+      other !== item && event.clientX < dockSlotLeft(other) + other.offsetWidth / 2
+    ) ?? null;
+    if (item.nextElementSibling !== next) {
+      const previous = dockPositions();
+      dock.insertBefore(item, next);
+      animateDockReorder(previous, item);
+    }
+    const left = event.clientX - grabRatio * item.offsetWidth;
+    item.style.translate = (left - dockSlotLeft(item)) + 'px 0';
   });
   window.addEventListener('pointerup', finishDockDrag);
   window.addEventListener('pointercancel', finishDockDrag);
@@ -785,9 +818,11 @@
     event.preventDefault();
     const sibling = event.key === 'ArrowLeft' ? item.previousElementSibling : item.nextElementSibling;
     if (!sibling) return;
+    const previous = dockPositions();
     if (event.key === 'ArrowLeft') dock.insertBefore(item, sibling);
     else dock.insertBefore(sibling, item);
     item.focus({ preventScroll: true });
+    animateDockReorder(previous);
     saveDockOrder(item);
   });
 

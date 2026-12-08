@@ -1148,7 +1148,8 @@ body.desktop { isolation: isolate; }
 .desktop .dock.is-reordering { cursor: grabbing; }
 .desktop .dock.is-reordering > :is(a,button) { cursor: grabbing; }
 .desktop .dock.is-reordering .dock-icon { transform: none; }
-.desktop .dock .is-reordering .dock-icon { opacity: .65; }
+.desktop .dock > .is-reordering { z-index: 1; }
+.desktop .dock .is-reordering .dock-icon { opacity: .9; }
 .dock-assist {
   position: absolute;
   width: 1px;
