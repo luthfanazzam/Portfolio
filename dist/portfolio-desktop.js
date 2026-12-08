@@ -594,20 +594,30 @@
     document.body.style.setProperty('--desktop-dim', (100 - Number(event.target.value)) / 140);
   });
 
-  const musicControls = select('#desktop-controls');
-  musicControls.addEventListener('beforetoggle', event => {
-    if (event.newState !== 'open') return;
-    const player = select('#spotify-player');
-    if (!player.hasAttribute('src')) player.src = player.dataset.src;
+  const volume = select('#sound-volume');
+  try {
+    const savedVolume = window.localStorage.getItem('portfolio-volume');
+    if (savedVolume !== null) volume.value = savedVolume;
+  } catch {}
+
+  function applyVolume(target) {
+    for (const media of target.querySelectorAll('audio,video')) {
+      media.volume = Number(volume.value) / 100;
+    }
+  }
+  volume.addEventListener('input', () => {
+    applyVolume(document);
+    const currentDocument = content.querySelector('iframe')?.contentDocument;
+    if (currentDocument) applyVolume(currentDocument);
+    try { window.localStorage.setItem('portfolio-volume', volume.value); } catch {}
   });
-  select('#spotify-widget').addEventListener('click', () => {
-    window.requestAnimationFrame(() => {
-      if (!musicControls.matches(':popover-open')) return;
-      const album = musicControls.querySelector('.cc-spotify');
-      album.focus({ preventScroll: true });
-      musicControls.scrollTop = album.offsetTop - musicControls.clientTop;
-    });
-  });
+  content.addEventListener('load', event => {
+    const loadedDocument = event.target.contentDocument;
+    if (loadedDocument) applyVolume(loadedDocument);
+  }, true);
+  applyVolume(document);
+
+  select('#spotify-widget').open = window.matchMedia('(min-width: 1050px)').matches;
   if (typeof navigator !== 'undefined') {
     updateConnection();
     navigator.getBattery?.().then(battery => {
