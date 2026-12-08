@@ -1139,3 +1139,21 @@ body.desktop { isolation: isolate; }
   .desktop #desktop-controls .cc-network .cc-switch > span { grid-template-columns: 26px minmax(0, 1fr); column-gap: 5px; }
   .desktop .system-bar #desktop-controls .cc-network .menu-glyph { width: 26px; height: 26px; }
 }
+
+.desktop .dock > :is(a,button) {
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.desktop .dock.is-reordering { cursor: grabbing; }
+.desktop .dock.is-reordering > :is(a,button) { cursor: grabbing; }
+.desktop .dock.is-reordering .dock-icon { transform: none; }
+.desktop .dock .is-reordering .dock-icon { opacity: .65; }
+.dock-assist {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

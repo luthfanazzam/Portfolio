@@ -122,7 +122,7 @@
   </section>
 </main>
 
-<nav class="dock" aria-label="Portfolio dock">
+<nav class="dock" aria-label="Portfolio dock" aria-describedby="dock-instructions">
   <a href="/" data-route="/" aria-current="page"><span class="dock-icon" data-icon="home" aria-hidden="true"></span><span>Portfolio</span></a>
   <button type="button" id="open-launchpad" aria-label="Launchpad" aria-haspopup="dialog"><span class="dock-icon launchpad-icon" aria-hidden="true"></span><span>Launchpad</span></button>
   <a href="/work/" data-route="/work/"><span class="dock-icon" data-icon="work" aria-hidden="true"></span><span>Work</span></a>
@@ -132,6 +132,8 @@
   <button type="button" id="lock-desktop" aria-label="Lock workspace" title="Lock workspace"><span class="dock-icon" data-icon="lock" aria-hidden="true"></span><span>Lock</span></button>
 </nav>
 
+<span id="dock-instructions" class="dock-assist">Use Alt + Shift and the left or right arrow key to move a Dock item.</span>
+<span id="dock-announcement" class="dock-assist" role="status"></span>
 <dialog id="launchpad" aria-label="Launchpad">
   <div class="launchpad-header">
     <input id="launchpad-query" type="search" placeholder="Search apps" aria-label="Search apps" autofocus>

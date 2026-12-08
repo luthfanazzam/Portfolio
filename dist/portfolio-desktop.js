@@ -677,6 +677,117 @@
   let dockFrame = 0;
   let lastFrame = null;
   let pointerX = null;
+  const dockOrderKey = 'portfolio-dock-order';
+  const dockId = item => item.dataset.route ?? item.id;
+  const dockOrder = () => [...dock.children];
+  let dockDrag;
+  let suppressDockClick = false;
+
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(dockOrderKey) ?? '[]');
+    if (Array.isArray(saved)) {
+      const remaining = new Map(dockOrder().map(item => [dockId(item), item]));
+      const ordered = [];
+      for (const id of saved) {
+        if (!remaining.has(id)) continue;
+        ordered.push(remaining.get(id));
+        remaining.delete(id);
+      }
+      dock.append(...ordered, ...remaining.values());
+    }
+  } catch {}
+
+  function saveDockOrder(item) {
+    const order = dockOrder();
+    try {
+      window.localStorage.setItem(dockOrderKey, JSON.stringify(order.map(dockId)));
+    } catch {}
+    select('#dock-announcement').textContent =
+      item.lastElementChild.textContent + ': position ' + (order.indexOf(item) + 1) + ' of ' + order.length;
+  }
+
+  function resetDockMotion() {
+    if (dockFrame) window.cancelAnimationFrame(dockFrame);
+    dockFrame = 0;
+    lastFrame = pointerX = null;
+    for (const item of dockItems) {
+      item.size = restingSize;
+      item.velocity = 0;
+      item.element.style.removeProperty('--dock-size');
+    }
+  }
+
+  function startDockDrag() {
+    dockDrag.active = true;
+    dockDrag.order = dockOrder();
+    dock.setPointerCapture(dockDrag.id);
+    dockDrag.item.classList.add('is-reordering');
+    dock.classList.add('is-reordering');
+    suppressDockClick = true;
+    resetDockMotion();
+  }
+
+  function finishDockDrag(event) {
+    if (dockDrag?.id !== event.pointerId) return;
+    const {item, timer, active, order} = dockDrag;
+    dockDrag = undefined;
+    clearTimeout(timer);
+    if (!active) return;
+    item.classList.remove('is-reordering');
+    dock.classList.remove('is-reordering');
+    if (event.type === 'pointerup') saveDockOrder(item);
+    else dock.append(...order);
+  }
+
+  dock.addEventListener('pointerdown', event => {
+    const item = event.target.closest('.dock > a, .dock > button');
+    if (!item || event.button !== 0 || !event.isPrimary || dockDrag) return;
+    suppressDockClick = false;
+    dockDrag = { id: event.pointerId, item, x: event.clientX, y: event.clientY, touch: event.pointerType === 'touch' };
+    if (dockDrag.touch) dockDrag.timer = window.setTimeout(startDockDrag, 325);
+  });
+  window.addEventListener('pointermove', event => {
+    if (dockDrag?.id !== event.pointerId) return;
+    const {item, x, y, touch} = dockDrag;
+    if (!dockDrag.active) {
+      if (Math.hypot(event.clientX - x, event.clientY - y) < 7) return;
+      if (touch) {
+        finishDockDrag(event);
+        return;
+      }
+      startDockDrag();
+    }
+    const siblings = dockOrder().filter(other => other !== item);
+    const next = siblings.find(other => {
+      const bounds = other.getBoundingClientRect();
+      return event.clientX < bounds.left + bounds.width / 2;
+    });
+    if (item.nextElementSibling !== (next ?? null)) dock.insertBefore(item, next ?? null);
+  });
+  window.addEventListener('pointerup', finishDockDrag);
+  window.addEventListener('pointercancel', finishDockDrag);
+  dock.addEventListener('lostpointercapture', finishDockDrag);
+  dock.addEventListener('dragstart', event => event.preventDefault());
+  dock.addEventListener('contextmenu', event => {
+    if (dockDrag?.touch || event.pointerType === 'touch') event.preventDefault();
+  });
+  dock.addEventListener('click', event => {
+    if (!suppressDockClick || event.detail === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressDockClick = false;
+  }, true);
+  dock.addEventListener('keydown', event => {
+    const item = event.target.closest('.dock > a, .dock > button');
+    if (!item || !event.altKey || !event.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const sibling = event.key === 'ArrowLeft' ? item.previousElementSibling : item.nextElementSibling;
+    if (!sibling) return;
+    if (event.key === 'ArrowLeft') dock.insertBefore(item, sibling);
+    else dock.insertBefore(sibling, item);
+    item.focus({ preventScroll: true });
+    saveDockOrder(item);
+  });
 
   function dockTarget(distance) {
     for (let i = 1; i < dockCurve.length; i++) {
@@ -719,7 +830,7 @@
     if (!dockFrame) dockFrame = window.requestAnimationFrame(animateDock);
   }
   dock.addEventListener('pointermove', event => {
-    if (!dockMotion?.matches || event.pointerType === 'touch') return;
+    if (!dockMotion?.matches || event.pointerType === 'touch' || dockDrag?.active) return;
     pointerX = event.clientX;
     queueDockFrame();
   });
@@ -730,16 +841,7 @@
   };
   dock.addEventListener('pointerleave', releaseDock);
   dock.addEventListener('pointercancel', releaseDock);
-  dockMotion?.addEventListener('change', () => {
-    if (dockFrame) window.cancelAnimationFrame(dockFrame);
-    dockFrame = 0;
-    lastFrame = pointerX = null;
-    for (const item of dockItems) {
-      item.size = restingSize;
-      item.velocity = 0;
-      item.element.style.removeProperty('--dock-size');
-    }
-  });
+  dockMotion?.addEventListener('change', resetDockMotion);
 
   const clock = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
   const updateClock = () => {
