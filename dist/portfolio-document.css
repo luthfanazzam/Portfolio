@@ -126,3 +126,81 @@ html.portfolio-dark {
   background: var(--document-accent);
   color: #142a42;
 }
+
+/* Shared window surfaces for product-design and visual-identity studies. */
+body:is(.reference-case,.tb-case) {
+  --case-surface: #edf3fa;
+  --case-panel: #f8fbff;
+  --case-ink: #182940;
+  --case-line: #ccd9e8;
+  --case-accent: #255e93;
+  --case-radius: 18px;
+  --case-space: clamp(16px,3.4vw,34px);
+  background: var(--case-surface);
+  color: var(--case-ink);
+}
+.portfolio-dark body:is(.reference-case,.tb-case) {
+  --case-surface: var(--document-surface);
+  --case-panel: var(--document-panel);
+  --case-ink: var(--document-ink);
+  --case-line: var(--document-line);
+  --case-accent: var(--document-accent);
+}
+body.reference-case #case-main,
+body.tb-case .tb-case-main {
+  box-sizing: border-box;
+  width: min(100%,1120px);
+  margin-inline: auto;
+  padding-inline: var(--case-space);
+}
+.reference-case :is(.reg-intro,.bksa-intro),
+.tb-case .tb-intro { padding-block: var(--case-space); }
+.reference-case :is(.reg-intro h1,.bksa-intro h1),
+.tb-case .tb-intro h1 {
+  font-size: clamp(1.8rem,5.3vw,3.9rem);
+  line-height: 1.09;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  color: var(--case-ink);
+}
+.reference-case :is(.reg-toc,.reg-editorial,.reg-wide-section,.reg-testing,.reg-sources,.bksa-editorial,.bksa-symbol-story,.bksa-logo-system,.bksa-palette-section,.bksa-application-section,.bksa-source-section,.bksa-closing,.invite-brand-idea),
+.tb-case .tb-section {
+  border: 1px solid var(--case-line);
+  border-radius: var(--case-radius);
+  background: var(--case-panel);
+  padding: var(--case-space);
+  margin-block: 0 16px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.reference-case :is(.reg-intro dl>div,.bksa-meta>div),
+.tb-case .tb-project-info>div {
+  background: var(--case-panel);
+  border-color: var(--case-line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.reference-case :is(.reg-editorial,.reg-wide-section,.bksa-editorial) :is(p,li),
+.tb-case :is(.tb-intro,.tb-section) :is(p,li) { overflow-wrap: anywhere; }
+.reference-case :is(.reg-toc,.reg-compare-tabs,.reg-cohort-tabs),
+.tb-case :is(.tb-filters,.tb-section-nav) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reference-case :is(.reg-toc,.reg-compare-tabs,.reg-cohort-tabs) :is(a,button),
+.tb-case :is(.tb-filters,.tb-section-nav) :is(a,button) {
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.reference-case :is(.reg-toc,.reg-compare-tabs,.reg-cohort-tabs) :is(a,button):focus-visible,
+.tb-case :is(.tb-filters,.tb-section-nav) :is(a,button):focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .reference-case .reg-editorial { grid-template-columns: minmax(0,1fr); }
+  .reference-case :is(.reg-intro dl,.bksa-meta), .tb-case .tb-project-info {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
