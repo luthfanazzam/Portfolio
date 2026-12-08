@@ -1941,3 +1941,6 @@ body.desktop::before {
 }
 .desktop .window-back span { font-size: 1.2rem; line-height: 1; }
 .desktop .window-back:is(:hover,:focus-visible) { background: var(--glass-active); }
+
+/* About can recreate its social links when the embedded page initializes. */
+#main a[data-framer-name="LinkedIn"] { display: none !important; }
