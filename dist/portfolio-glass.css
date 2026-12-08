@@ -1643,7 +1643,7 @@ body.desktop::before {
   border-radius: 8px;
   box-shadow: 0 3px 10px #10243c22;
 }
-.desktop [data-view="playground"] .gallery-card span {
+.desktop [data-view="playground"] .gallery-card-title {
   padding: 7px 2px 2px;
   overflow-wrap: anywhere;
   font-size: .8rem;
@@ -1878,3 +1878,35 @@ body.desktop::before {
 .desktop .portfolio-directory small { color: var(--muted); font-size: .73rem; line-height: 1.4; }
 .desktop.cc-dark .portfolio-directory a { background: var(--glass-raised); }
 .desktop.cc-dark .portfolio-directory a:hover { background: var(--glass-active); }
+
+/* Keep the directory sidebar in Portfolio and give projects a visible entry action. */
+.desktop .app-window:not([data-view="overview"]) .app-body {
+  grid-template-columns: minmax(0,1fr);
+}
+.desktop .app-window:not([data-view="overview"]) .sidebar { display: none; }
+.desktop [data-view="work"] .project-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+.desktop [data-view="work"] .project-label small { margin: 0 0 6px; }
+.desktop :is([data-view="work"],[data-view="playground"]) .card-enter {
+  display: inline-grid;
+  place-items: center;
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: .73rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.desktop [data-view="work"] .project-label .card-enter { margin-top: auto; }
+.desktop [data-view="playground"] .gallery-card .card-enter { margin: 3px auto 2px; }
+.desktop :is(.project-card,.gallery-card):is(:hover,:focus-visible) .card-enter {
+  background: var(--glass-active);
+  border-color: var(--accent);
+}

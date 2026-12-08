@@ -148,6 +148,9 @@
     const label = element('div', 'project-label');
     label.append(element('p', '', project.category), element('h3', '', project.title),
       element('small', '', project.subtitle));
+    const enter = element('span', 'card-enter', 'Enter');
+    enter.setAttribute('aria-hidden', 'true');
+    label.append(enter);
     link.append(art, label);
     return link;
   }
@@ -179,7 +182,9 @@
     img.loading = 'lazy';
     img.width = 300;
     img.height = 200;
-    link.append(img, element('span', '', item.title));
+    const enter = element('span', 'card-enter', 'Enter');
+    enter.setAttribute('aria-hidden', 'true');
+    link.append(img, element('span', 'gallery-card-title', item.title), enter);
     return link;
   }
 
