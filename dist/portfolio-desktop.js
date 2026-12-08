@@ -9,6 +9,7 @@
   const overview = content.firstElementChild.cloneNode(true);
   const titlebar = select('#titlebar');
   const title = select('#window-title');
+  const backButton = select('.window-back');
   const toolbar = select('.app-toolbar');
   const galleryControls = select('.gallery-controls');
   const expandButton = select('[data-window="expand"]');
@@ -148,9 +149,6 @@
     const label = element('div', 'project-label');
     label.append(element('p', '', project.category), element('h3', '', project.title),
       element('small', '', project.subtitle));
-    const enter = element('span', 'card-enter', 'Enter');
-    enter.setAttribute('aria-hidden', 'true');
-    label.append(enter);
     link.append(art, label);
     return link;
   }
@@ -182,9 +180,7 @@
     img.loading = 'lazy';
     img.width = 300;
     img.height = 200;
-    const enter = element('span', 'card-enter', 'Enter');
-    enter.setAttribute('aria-hidden', 'true');
-    link.append(img, element('span', 'gallery-card-title', item.title), enter);
+    link.append(img, element('span', 'gallery-card-title', item.title));
     return link;
   }
 
@@ -300,10 +296,12 @@
     const changed = next !== route;
     if (changed) setExpanded(false);
     route = next;
+    backButton.hidden = route === '/';
+    backButton.disabled = false;
     if (updateURL) {
       const url = locationFor(next);
       const currentUrl = window.portfolioOffline ? location.hash : location.pathname + location.hash;
-      if (currentUrl !== url) history.pushState(null, '', url);
+      if (currentUrl !== url) history.pushState({ portfolioBack: changed }, '', url);
     }
     showWindow(true);
     if (changed || !content.childElementCount) render();
@@ -379,6 +377,18 @@
     }
   });
   document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => stepGallery(Number(button.dataset.step))));
+
+  backButton.addEventListener('click', () => {
+    if (history.state?.portfolioBack) {
+      backButton.disabled = true;
+      history.back();
+      return;
+    }
+    const [, section, detail] = route.split('/');
+    const fallback = detail ? '/' + section + '/' : '/';
+    history.replaceState(null, '', locationFor(fallback));
+    navigate(fallback, false);
+  });
 
   expandButton.addEventListener('click', () => setExpanded(!app.classList.contains('is-expanded')));
   select('[data-window="minimize"]').addEventListener('click', () => {
