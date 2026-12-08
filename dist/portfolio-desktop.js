@@ -594,11 +594,19 @@
     document.body.style.setProperty('--desktop-dim', (100 - Number(event.target.value)) / 140);
   });
 
-  const music = select('#music-panel');
-  music.addEventListener('beforetoggle', event => {
+  const musicControls = select('#desktop-controls');
+  musicControls.addEventListener('beforetoggle', event => {
     if (event.newState !== 'open') return;
     const player = select('#spotify-player');
     if (!player.hasAttribute('src')) player.src = player.dataset.src;
+  });
+  select('#spotify-widget').addEventListener('click', () => {
+    window.requestAnimationFrame(() => {
+      if (!musicControls.matches(':popover-open')) return;
+      const album = musicControls.querySelector('.cc-spotify');
+      album.focus({ preventScroll: true });
+      musicControls.scrollTop = album.offsetTop - musicControls.clientTop;
+    });
   });
   if (typeof navigator !== 'undefined') {
     updateConnection();

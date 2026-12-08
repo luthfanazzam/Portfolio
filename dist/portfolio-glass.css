@@ -530,10 +530,10 @@ body.desktop { --bar: 32px; --dock: 86px; }
 .cc-mode { grid-column: span 2; }
 .cc-keyboard { flex-direction: column; }
 .desktop .system-bar .cc-fullscreen { background: #ffffffa3; text-align: center; font-size: .72rem; }
-.cc-slider, .cc-sound { grid-column: 1/-1; }
+.cc-slider { grid-column: 1/-1; }
 .cc-slider { display: grid; gap: 3px; }
 .cc-slider input { width: 100%; accent-color: #537cad; }
-.cc-sound, .cc-switch { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.cc-switch { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
 .cc-switch small { display: block; opacity: .72; }
 .cc-switch input {
   appearance: none;
@@ -1000,7 +1000,7 @@ body.desktop.cc-dark, html.portfolio-dark {
 .desktop #desktop-controls .cc-slider { grid-template-columns: 19px minmax(0, 1fr); align-items: center; }
 .desktop #desktop-controls .cc-slider input { grid-column: 1 / -1; accent-color: #a2c9f8; }
 .desktop #desktop-controls .cc-switch small { opacity: 1; }
-.desktop .system-bar #desktop-controls :is(.cc-fullscreen,.cc-sound):hover { background: #13233e99; }
+.desktop .system-bar #desktop-controls .cc-fullscreen:hover { background: #13233e99; }
 @media (prefers-reduced-transparency: reduce) {
   .desktop .system-bar #desktop-controls { background: #303643; }
   .desktop.cc-dark .system-bar #desktop-controls { background: #171c24; }
@@ -1108,19 +1108,7 @@ body.desktop { isolation: isolate; }
 .desktop #desktop-controls .cc-slider { display: grid; grid-template-columns: 18px 1fr; gap: 6px; }
 .desktop #desktop-controls .cc-slider .menu-glyph { margin: 0; }
 .desktop #desktop-controls .cc-slider input { margin: 0; height: 21px; accent-color: #73a8e8; }
-.desktop #desktop-controls .cc-sound { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 9px; }
-.desktop #desktop-controls .cc-media-art {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 8px;
-  background: linear-gradient(150deg, #25466e, #674c8d);
-  color: white;
-  font-size: 1.25rem;
-}
-.desktop #desktop-controls .cc-media-copy { display: grid; gap: 2px; }
-.desktop #desktop-controls .cc-media-copy small { color: var(--cc-caption); }
-.desktop .system-bar #desktop-controls :is(.cc-fullscreen,.cc-sound):hover { background: var(--cc-track); }
+.desktop .system-bar #desktop-controls .cc-fullscreen:hover { background: var(--cc-track); }
 @media (max-width: 350px) {
   .desktop #desktop-controls .cc-network .cc-switch > span { grid-template-columns: 26px minmax(0, 1fr); column-gap: 5px; }
   .desktop .system-bar #desktop-controls .cc-network .menu-glyph { width: 26px; height: 26px; }
@@ -1145,23 +1133,34 @@ body.desktop { isolation: isolate; }
   white-space: nowrap;
 }
 
-.desktop .system-bar #desktop-controls .cc-sound {
-  text-align: left;
+
+.desktop .desktop-stage {
+  grid-template-rows: 34px minmax(0,1fr);
+  row-gap: 8px;
+}
+.desktop .app-window:not(.is-expanded) {
+  height: min(var(--window-height, var(--window-default-height, 715px)), calc(100dvh - var(--bar) - var(--dock) - 58px));
+  min-height: min(220px, calc(100dvh - var(--bar) - var(--dock) - 58px));
+}
+.spotify-widget {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--chrome-edge);
+  border-radius: 10px;
+  background: var(--chrome-glass);
+  backdrop-filter: var(--chrome-blur);
+  color: #f4f7ff;
+  text-shadow: 0 1px 2px #122239;
+  font: inherit;
   cursor: pointer;
 }
-.desktop .system-bar #desktop-controls .cc-media-copy small { display: block; }
-.desktop .system-bar .cc-media-art .toolbar-symbol { width: 21px; height: 21px; }
-.desktop .system-bar:has(#music-panel:popover-open) .music-button { background: var(--menu-hover); }
-.desktop .system-bar #music-panel {
-  width: min(360px, calc(100vw - 14px));
-  max-height: calc(100dvh - var(--bar) - 12px);
-  overflow: auto;
-  box-sizing: border-box;
-  border-radius: 16px;
-  background: #142338e8;
-  color: #f4f7ff;
-}
-.music-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.desktop .music-heading button { width: 28px; height: 28px; padding: 0; }
-#spotify-player { display: block; width: 100%; border: 0; border-radius: 10px; background: #1b2635; }
-.desktop #music-panel .music-external { margin-top: 6px; }
+.spotify-widget svg { color: #80fac0; }
+.desktop.is-locked .spotify-widget { visibility: hidden; }
+.desktop .system-bar #desktop-controls { width: min(360px, calc(100vw - 12px)); }
+.desktop #desktop-controls .cc-spotify { grid-column: 1 / -1; padding: 5px; }
+#spotify-player { display: block; width: 100%; border: 0; border-radius: 12px; background: #1b2635; }
+.desktop #desktop-controls .cc-spotify a { display: block; margin-top: 4px; }
