@@ -545,7 +545,6 @@ body.desktop { --bar: 32px; --dock: 86px; }
   background: radial-gradient(circle at 8px 50%, white 5px, transparent 6px), #758398;
 }
 .cc-switch input:checked { background: radial-gradient(circle at 20px 50%, white 5px, transparent 6px), #2879ce; }
-.desktop .system-bar #sound-preview { color: #245b91; background: #cbddee; padding: 5px 10px; }
 .wifi-icon.is-off { opacity: .42; }
 .desktop.cc-dark .app-main { --muted: #c5d4e8; --accent: #a2d2ff; --line: #45607c; }
 .desktop.cc-keyboard .dock { box-shadow: 0 0 16px #cce7ffc4; }
@@ -1001,13 +1000,7 @@ body.desktop.cc-dark, html.portfolio-dark {
 .desktop #desktop-controls .cc-slider { grid-template-columns: 19px minmax(0, 1fr); align-items: center; }
 .desktop #desktop-controls .cc-slider input { grid-column: 1 / -1; accent-color: #a2c9f8; }
 .desktop #desktop-controls .cc-switch small { opacity: 1; }
-.desktop .system-bar #desktop-controls #sound-preview {
-  background: #15274360;
-  border: 1px solid #ffffff38;
-  color: inherit;
-  text-shadow: inherit;
-}
-.desktop .system-bar #desktop-controls :is(.cc-fullscreen,#sound-preview):hover { background: #13233e99; }
+.desktop .system-bar #desktop-controls :is(.cc-fullscreen,.cc-sound):hover { background: #13233e99; }
 @media (prefers-reduced-transparency: reduce) {
   .desktop .system-bar #desktop-controls { background: #303643; }
   .desktop.cc-dark .system-bar #desktop-controls { background: #171c24; }
@@ -1127,11 +1120,7 @@ body.desktop { isolation: isolate; }
 }
 .desktop #desktop-controls .cc-media-copy { display: grid; gap: 2px; }
 .desktop #desktop-controls .cc-media-copy small { color: var(--cc-caption); }
-.desktop .system-bar #desktop-controls :is(.cc-fullscreen,#sound-preview):hover { background: var(--cc-track); }
-.desktop .system-bar #desktop-controls #sound-preview {
-  background: var(--cc-track);
-  text-shadow: none;
-}
+.desktop .system-bar #desktop-controls :is(.cc-fullscreen,.cc-sound):hover { background: var(--cc-track); }
 @media (max-width: 350px) {
   .desktop #desktop-controls .cc-network .cc-switch > span { grid-template-columns: 26px minmax(0, 1fr); column-gap: 5px; }
   .desktop .system-bar #desktop-controls .cc-network .menu-glyph { width: 26px; height: 26px; }
@@ -1155,3 +1144,24 @@ body.desktop { isolation: isolate; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.desktop .system-bar #desktop-controls .cc-sound {
+  text-align: left;
+  cursor: pointer;
+}
+.desktop .system-bar #desktop-controls .cc-media-copy small { display: block; }
+.desktop .system-bar .cc-media-art .toolbar-symbol { width: 21px; height: 21px; }
+.desktop .system-bar:has(#music-panel:popover-open) .music-button { background: var(--menu-hover); }
+.desktop .system-bar #music-panel {
+  width: min(360px, calc(100vw - 14px));
+  max-height: calc(100dvh - var(--bar) - 12px);
+  overflow: auto;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: #142338e8;
+  color: #f4f7ff;
+}
+.music-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.desktop .music-heading button { width: 28px; height: 28px; padding: 0; }
+#spotify-player { display: block; width: 100%; border: 0; border-radius: 10px; background: #1b2635; }
+.desktop #music-panel .music-external { margin-top: 6px; }

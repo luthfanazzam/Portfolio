@@ -594,42 +594,11 @@
     document.body.style.setProperty('--desktop-dim', (100 - Number(event.target.value)) / 140);
   });
 
-  const sound = select('#sound-preview');
-  const volume = select('#sound-volume');
-  let audio, oscillator, gain;
-  function stopSound() {
-    if (!oscillator) return;
-    oscillator.stop();
-    oscillator.disconnect();
-    gain.disconnect();
-    oscillator = null;
-    sound.textContent = 'Play';
-    sound.setAttribute('aria-pressed', 'false');
-  }
-  function adjustSound() {
-    if (oscillator) gain.gain.setTargetAtTime(Number(volume.value) / 5000, audio.currentTime, .04);
-  }
-  volume.addEventListener('input', adjustSound);
-  sound.addEventListener('click', async () => {
-    if (oscillator) { stopSound(); return; }
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) { sound.textContent = 'Unavailable'; sound.disabled = true; return; }
-    audio ||= new Audio();
-    await audio.resume();
-    if (oscillator) return;
-    gain = audio.createGain();
-    gain.gain.value = 0;
-    gain.connect(audio.destination);
-    oscillator = audio.createOscillator();
-    oscillator.frequency.value = 440;
-    oscillator.connect(gain);
-    oscillator.start();
-    adjustSound();
-    sound.textContent = 'Stop';
-    sound.setAttribute('aria-pressed', 'true');
-  });
-  select('#desktop-controls').addEventListener('toggle', event => {
-    if (event.newState === 'closed') stopSound();
+  const music = select('#music-panel');
+  music.addEventListener('beforetoggle', event => {
+    if (event.newState !== 'open') return;
+    const player = select('#spotify-player');
+    if (!player.hasAttribute('src')) player.src = player.dataset.src;
   });
   if (typeof navigator !== 'undefined') {
     updateConnection();
