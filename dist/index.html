@@ -58,11 +58,31 @@
 </header>
 
 <main class="desktop-stage" id="portfolio-content">
-  <details class="spotify-widget" id="spotify-widget">
-    <summary>Spotify</summary>
+  <aside class="desktop-widgets" aria-label="Desktop widgets">
+    <section class="desktop-widget weather-widget" data-widget="weather" aria-label="Jakarta weather">
+      <button type="button" class="widget-handle" aria-label="Move Jakarta weather">Jakarta <span aria-hidden="true">⠿</span></button>
+      <div class="weather-current"><strong id="weather-temperature">—</strong><span id="weather-summary" role="status">Loading weather…</span></div>
+      <div id="weather-hours" class="weather-hours"></div>
+    </section>
+    <section class="desktop-widget battery-widget" data-widget="battery" aria-label="Battery">
+      <button type="button" class="widget-handle" aria-label="Move Battery">Battery <span aria-hidden="true">⠿</span></button>
+      <div class="battery-ring" aria-hidden="true"><span>▱</span></div>
+      <strong id="widget-battery">—</strong>
+      <small id="widget-battery-status">Unavailable</small>
+    </section>
+    <section class="desktop-widget calendar-widget" data-widget="calendar" aria-label="Jakarta clock and calendar">
+      <button type="button" class="widget-handle" aria-label="Move Clock and calendar"><span id="widget-date">Jakarta</span> <span aria-hidden="true">⠿</span></button>
+      <div class="calendar-layout">
+        <time id="widget-time" aria-label="Jakarta time"><span>--</span><span>--</span></time>
+        <table aria-label="Jakarta calendar"><thead><tr><th scope="col">S</th><th scope="col">M</th><th scope="col">T</th><th scope="col">W</th><th scope="col">T</th><th scope="col">F</th><th scope="col">S</th></tr></thead><tbody id="widget-calendar"></tbody></table>
+      </div>
+    </section>
+    <section class="desktop-widget spotify-widget" data-widget="spotify" aria-label="Spotify">
+    <button type="button" class="widget-handle" aria-label="Move Spotify">Spotify <span aria-hidden="true">⠿</span></button>
     <iframe id="spotify-player" title="Spotify album player" src="https://open.spotify.com/embed/album/6Oerd7nrDTd7Iqu5KT9QZv?utm_source=generator&amp;si=4af90508d91e4018" width="100%" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     <a href="https://open.spotify.com/album/6Oerd7nrDTd7Iqu5KT9QZv" target="_blank" rel="noopener">Open in Spotify <span aria-hidden="true">↗</span></a>
-  </details>
+    </section>
+  </aside>
   <section class="app-window" id="portfolio-window" aria-labelledby="window-title">
     <header class="app-titlebar" id="titlebar">
       <div class="window-controls">

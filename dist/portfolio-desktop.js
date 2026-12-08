@@ -617,13 +617,15 @@
   }, true);
   applyVolume(document);
 
-  select('#spotify-widget').open = window.matchMedia('(min-width: 1050px)').matches;
   if (typeof navigator !== 'undefined') {
     updateConnection();
     navigator.getBattery?.().then(battery => {
       const update = () => {
         const level = Math.round(battery.level * 100) + '%';
         select('#battery-level').textContent = level;
+        select('#widget-battery').textContent = level;
+        select('#widget-battery-status').textContent = battery.charging ? 'Charging' : 'On battery';
+        select('.battery-ring').style.setProperty('--charge', level);
         select('.battery-icon').style.setProperty('--battery-fill', level);
         select('#battery-status').textContent = level + (battery.charging ? ' · Charging' : '');
       };
@@ -849,8 +851,41 @@
   dockMotion?.addEventListener('change', resetDockMotion);
 
   const clock = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Jakarta', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true});
+  const widgetClock = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
+  const widgetDate = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', weekday: 'long', day: 'numeric', month: 'short'});
+  const calendarDate = new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Jakarta', year: 'numeric', month: 'numeric', day: 'numeric'});
+  let displayedDay;
+
+  function updateCalendar(now) {
+    const [hour, minute] = widgetClock.format(now).split(':');
+    const face = select('#widget-time');
+    face.dateTime = now.toISOString();
+    face.firstElementChild.textContent = hour;
+    face.lastElementChild.textContent = minute;
+    const today = calendarDate.format(now);
+    if (displayedDay === today) return;
+    displayedDay = today;
+    const [day, month, year] = today.split('/').map(Number);
+    select('#widget-date').textContent = widgetDate.format(now);
+    const calendar = select('#widget-calendar');
+    calendar.replaceChildren();
+    const firstWeekday = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+    const totalDays = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    for (let offset = 0; offset < firstWeekday + totalDays; offset += 7) {
+      const row = calendar.insertRow();
+      for (let column = 0; column < 7; column++) {
+        const date = offset + column - firstWeekday + 1;
+        const cell = row.insertCell();
+        if (date < 1 || date > totalDays) continue;
+        cell.textContent = date;
+        if (date === day) cell.setAttribute('aria-current', 'date');
+      }
+    }
+  }
+
   const updateClock = () => {
     const now = new Date();
+    updateCalendar(now);
     const time = select('#jakarta-time');
     time.dateTime = now.toISOString();
     time.textContent = clock.format(now).replaceAll(',', '');
@@ -860,4 +895,106 @@
   setInterval(updateClock, 15000);
   if (location.hash.startsWith('#/')) navigate(location.hash.slice(1), false);
   else if (new URLSearchParams(location.search).get('session') === 'login') enterSessionScreen('logout');
+})();
+
+(() => {
+  const board = document.querySelector('.desktop-widgets');
+  const widgets = () => [...board.children];
+  const key = 'portfolio-widget-order';
+  let drag;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '[]');
+    const remaining = new Map(widgets().map(card => [card.dataset.widget, card]));
+    for (const id of saved) {
+      const card = remaining.get(id);
+      if (!card) continue;
+      board.append(card);
+      remaining.delete(id);
+    }
+    board.append(...remaining.values());
+  } catch {}
+
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(widgets().map(card => card.dataset.widget))); } catch {}
+  }
+
+  board.addEventListener('pointerdown', event => {
+    const handle = event.target.closest('.widget-handle');
+    if (!handle || !event.isPrimary || event.button !== 0) return;
+    drag = {id: event.pointerId, handle, card: handle.parentElement, x: event.clientX, y: event.clientY, order: widgets()};
+    board.setPointerCapture(event.pointerId);
+  });
+  board.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    if (!drag.active && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
+    drag.active = true;
+    drag.card.classList.add('widget-dragging');
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-widget]');
+    if (!target || target === drag.card || target === drag.lastTarget || target.parentElement !== board) return;
+    const list = widgets();
+    board.insertBefore(drag.card, list.indexOf(drag.card) < list.indexOf(target) ? target.nextElementSibling : target);
+    drag.lastTarget = target;
+  });
+  function finish(event) {
+    if (drag?.id !== event.pointerId) return;
+    if (drag.active) {
+      drag.card.classList.remove('widget-dragging');
+      if (event.type === 'pointerup') save();
+      else board.append(...drag.order);
+    }
+    drag = undefined;
+  }
+  board.addEventListener('pointerup', finish);
+  board.addEventListener('pointercancel', finish);
+  board.addEventListener('lostpointercapture', event => { if (event.target === board) finish(event); });
+  board.addEventListener('keydown', event => {
+    const handle = event.target.closest('.widget-handle');
+    if (!handle || !event.altKey || !['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const card = handle.parentElement;
+    const back = ['ArrowUp','ArrowLeft'].includes(event.key);
+    const sibling = back ? card.previousElementSibling : card.nextElementSibling;
+    if (!sibling) return;
+    if (back) board.insertBefore(card, sibling);
+    else board.insertBefore(sibling, card);
+    handle.focus();
+    save();
+  });
+
+  const field = document.querySelector('#weather-summary');
+  const weather = code => {
+    if (code === 0) return ['☀️', 'Clear'];
+    if (code <= 2) return ['⛅', 'Partly cloudy'];
+    if (code === 3) return ['☁️', 'Cloudy'];
+    if (code < 50) return ['🌫️', 'Fog'];
+    if (code >= 95) return ['⛈️', 'Thunderstorms'];
+    return ['🌧️', 'Rain'];
+  };
+  async function loadWeather() {
+    try {
+      const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.21&longitude=106.85&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&forecast_days=2&timezone=Asia%2FJakarta', {signal: AbortSignal.timeout(8000)});
+      if (!response.ok) throw new Error('Weather unavailable');
+      const {current, hourly} = await response.json();
+      const [icon, label] = weather(current.weather_code);
+      document.querySelector('#weather-temperature').textContent = Math.round(current.temperature_2m) + '°';
+      field.textContent = icon + ' ' + label;
+      const forecast = document.querySelector('#weather-hours');
+      forecast.replaceChildren();
+      const start = hourly.time.findIndex(time => time >= current.time);
+      if (start < 0) return;
+      hourly.time.slice(start, start + 4).forEach((time, index) => {
+        const item = document.createElement('span');
+        const [symbol, condition] = weather(hourly.weather_code[start + index]);
+        const temperature = Math.round(hourly.temperature_2m[start + index]) + '°';
+        item.textContent = time.slice(11,16) + ' ' + symbol + ' ' + temperature;
+        item.setAttribute('aria-label', time.slice(11,16) + ', ' + condition + ', ' + temperature);
+        forecast.append(item);
+      });
+    } catch {
+      field.textContent = 'Weather unavailable';
+    }
+  }
+  loadWeather();
+  window.setInterval(loadWeather, 30 * 60 * 1000);
 })();
