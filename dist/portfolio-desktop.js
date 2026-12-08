@@ -917,11 +917,28 @@
     const maxY = Math.max(0, board.clientHeight - card.offsetHeight);
     const left = Math.min(maxX, Math.max(0, x));
     const top = Math.min(maxY, Math.max(0, y));
+    const bounds = board.getBoundingClientRect();
+    const current = card.getBoundingClientRect();
+    const xOnScreen = bounds.left + left;
+    const yOnScreen = bounds.top + top;
+    const gap = 8;
+    const collision = widgets().some(other => {
+      if (other === card) return false;
+      const rect = other.getBoundingClientRect();
+      return xOnScreen < rect.right + gap && xOnScreen + current.width > rect.left - gap &&
+        yOnScreen < rect.bottom + gap && yOnScreen + current.height > rect.top - gap;
+    });
+    if (collision) {
+      return {x: maxX ? (current.left - bounds.left) / maxX : 0,
+        y: maxY ? (current.top - bounds.top) / maxY : 0};
+    }
     card.style.translate = (left - card.offsetLeft) + 'px ' + (top - card.offsetTop) + 'px';
     return { x: maxX ? left / maxX : 0, y: maxY ? top / maxY : 0 };
   }
 
   function restorePositions() {
+    if (drag) return;
+    widgets().forEach(card => card.style.removeProperty('translate'));
     widgets().forEach(card => {
       const position = positions[card.dataset.widget];
       if (!Number.isFinite(position?.x) || !Number.isFinite(position?.y)) return;
@@ -997,46 +1014,11 @@
     if (code >= 95) return ['⛈️', 'Thunderstorms'];
     return ['🌧️', 'Rain'];
   };
-  const defaultWeather = { latitude: -6.21, longitude: 106.85, name: 'Jakarta', timezone: 'Asia/Jakarta' };
-  let weatherLocation = defaultWeather;
   let weatherRequest = 0;
-  const locationButton = document.querySelector('#weather-location');
-  const locationStatus = document.querySelector('#weather-location-status');
-  locationButton.addEventListener('click', () => {
-    if (weatherLocation !== defaultWeather) {
-      weatherLocation = defaultWeather;
-      locationButton.textContent = 'Use my location';
-      locationStatus.textContent = 'Showing Jakarta weather.';
-      loadWeather();
-      return;
-    }
-    if (!navigator.geolocation) {
-      locationStatus.textContent = 'Location unavailable. Showing Jakarta weather.';
-      locationButton.textContent = 'Location unavailable';
-      return;
-    }
-    locationButton.disabled = true;
-    navigator.geolocation.getCurrentPosition(({coords}) => {
-      weatherLocation = {
-        latitude: coords.latitude.toFixed(2), longitude: coords.longitude.toFixed(2),
-        name: 'Near you', timezone: 'auto'
-      };
-      locationButton.disabled = false;
-      locationButton.textContent = 'Use Jakarta';
-      locationStatus.textContent = 'Showing weather near you.';
-      loadWeather();
-    }, () => {
-      locationButton.disabled = false;
-      locationButton.textContent = 'Retry location';
-      locationStatus.textContent = 'Location unavailable. Showing Jakarta weather.';
-    }, {timeout: 10000, maximumAge: 300000});
-  });
-
   async function loadWeather() {
     const request = ++weatherRequest;
-    const { latitude, longitude, name, timezone } = weatherLocation;
     const query = new URLSearchParams({
-      latitude, longitude, timezone, current: 'temperature_2m,weather_code',
+      latitude: '-6.21', longitude: '106.85', timezone: 'Asia/Jakarta', current: 'temperature_2m,weather_code',
       hourly: 'temperature_2m,weather_code', daily: 'temperature_2m_max,temperature_2m_min', forecast_days: '2'
     });
     try {
@@ -1044,7 +1026,6 @@
       if (!response.ok) throw new Error('Weather unavailable');
       const {current, hourly, daily} = await response.json();
       if (request !== weatherRequest) return;
-      document.querySelector('#weather-city').textContent = name;
       document.querySelector('#weather-range').textContent =
         'H:' + Math.round(daily.temperature_2m_max[0]) + '° L:' + Math.round(daily.temperature_2m_min[0]) + '°';
       const [icon, label] = weather(current.weather_code);
