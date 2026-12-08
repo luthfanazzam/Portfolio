@@ -1274,3 +1274,11 @@ body.desktop { isolation: isolate; }
   .weather-hours { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .desktop-widgets .spotify-widget { grid-column: 1 / 4; grid-row: 3; }
 }
+
+@media (min-width: 660px) {
+  .desktop-widgets { grid-template-rows: 150px 150px; }
+  .desktop-widgets .spotify-widget { align-self: start; }
+}
+@media (min-width: 960px) {
+  .desktop-widgets { grid-template-rows: 156px 156px; }
+}
