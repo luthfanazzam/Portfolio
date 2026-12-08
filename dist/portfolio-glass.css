@@ -1761,3 +1761,43 @@ body.desktop::before {
   .desktop-widgets .spotify-widget { grid-row: 4; }
   .desktop-widgets :is(.weather-widget,.battery-widget,.calendar-widget) { min-height: 112px; }
 }
+
+/* Avatar branding and portfolio welcome screen. */
+.desktop .system-brand .monogram { width: 23px; height: 23px; }
+.desktop .sidebar-profile .profile-icon { flex: none; }
+.desktop .entry-screen {
+  position: fixed;
+  inset: var(--bar) 0 var(--dock);
+  align-content: center;
+  padding: 12px;
+  overflow: auto;
+  text-align: center;
+}
+.desktop .entry-avatar {
+  display: block;
+  width: min(92vw,460px,51dvh);
+  height: auto;
+  filter: drop-shadow(0 14px 28px #08142669);
+}
+.desktop .entry-screen h2 {
+  margin: 2px 0 16px;
+  font-size: clamp(1.85rem,5vw,3.2rem);
+  line-height: 1.14;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+.desktop .entry-screen button {
+  min-height: 44px;
+  padding-inline: 20px;
+  border: 1px solid #ffffff94;
+  border-radius: 12px;
+  background: #f4f8f0ed;
+  color: #162c44;
+  box-shadow: 0 8px 20px #0b182959;
+}
+.desktop.cc-dark .entry-screen button {
+  background: #293e55ed;
+  border-color: #b9d8fd62;
+  color: #f0f6ff;
+}
+.desktop .entry-screen button:hover { filter: brightness(1.13); }

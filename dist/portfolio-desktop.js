@@ -527,7 +527,7 @@
   let sessionMode = 'lock';
   function enterSessionScreen(mode = 'lock') {
     sessionMode = mode;
-    const labels = { lock: ['Luthfan Azzam', 'Unlock workspace'], sleep: ['Workspace asleep', 'Wake workspace'], restart: ['Restarting workspace', 'Open workspace'], off: ['Workspace shut down', 'Power on'], logout: ['Luthfan Azzam', 'Enter workspace'] };
+    const labels = { welcome: ['Luthfan Azzam', 'Open portfolio'], lock: ['Luthfan Azzam', 'Unlock workspace'], sleep: ['Workspace asleep', 'Wake workspace'], restart: ['Restarting workspace', 'Open workspace'], off: ['Workspace shut down', 'Power on'], logout: ['Luthfan Azzam', 'Enter workspace'] };
     const [title, button] = labels[mode];
     select('#entry-title').textContent = title;
     select('#enter-workspace').textContent = button;
@@ -924,7 +924,7 @@
   updateClock();
   setInterval(updateClock, 15000);
   if (location.hash.startsWith('#/')) navigate(location.hash.slice(1), false);
-  else if (new URLSearchParams(location.search).get('session') === 'login') enterSessionScreen('logout');
+  else enterSessionScreen(new URLSearchParams(location.search).get('session') === 'login' ? 'logout' : 'welcome');
 })();
 
 (() => {

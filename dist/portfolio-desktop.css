@@ -116,7 +116,7 @@ a { color: inherit; text-decoration: none; }
 [data-icon="about"] { --icon: url('/assets/desktop-icons/about.png'); }
 [data-icon="contact"] { --icon: url('/assets/desktop-icons/contact.png'); }
 [data-icon="lock"] { --icon: url('/assets/desktop-icons/lock.png'); }
-[data-icon="brand"] { --icon: url('/assets/desktop-icons/brand.png'); }
+[data-icon="brand"] { --icon: url('/assets/desktop-icons/portfolio-avatar.png'); }
 [data-icon="search"] { --icon: url('/assets/desktop-icons/search.png'); }
 [data-icon="linkedin"] { --icon: url('/assets/desktop-icons/linkedin.png'); }
 /* Keep the macOS artwork intact and place the glass treatment behind it. */
