@@ -78,6 +78,10 @@
     return window.portfolioOffline?.asset(path) ?? hosted(path);
   }
 
+  function routeFromLocation() {
+    return cleanPath(location.hash.startsWith('#/') ? location.hash.slice(1) : '/');
+  }
+
   function locationFor(path) {
     const hash = path === '/' ? '' : '#' + path;
     return window.portfolioOffline ? hash || '#/' : hosted('/') + hash;
@@ -370,7 +374,7 @@
     if (launchpad.open) launchpad.close();
     navigate(link.dataset.route);
   });
-  window.addEventListener('popstate', () => navigate(location.hash.startsWith('#/') ? location.hash.slice(1) : '/', false));
+  window.addEventListener('popstate', () => navigate(routeFromLocation(), false));
   window.addEventListener('message', event => {
     const frame = content.querySelector('iframe');
     if ((event.origin === location.origin || (window.portfolioOffline && event.origin === 'null')) &&
@@ -575,6 +579,11 @@
       startupProgress.hidden = true;
       unlockButton.disabled = false;
       document.body.classList.remove('is-locked');
+      const currentRoute = routeFromLocation();
+      if (currentRoute !== route) {
+        navigate(currentRoute, false);
+        return;
+      }
       showWindow(workspaceOpen);
       if (workspaceOpen) content.focus({preventScroll: true});
       else select('.dock [aria-current]')?.focus({preventScroll: true});
@@ -960,7 +969,7 @@
   };
   updateClock();
   setInterval(updateClock, 15000);
-  if (location.hash.startsWith('#/')) navigate(location.hash.slice(1), false);
+  if (location.hash.startsWith('#/')) navigate(routeFromLocation(), false);
   enterSessionScreen(new URLSearchParams(location.search).get('session') === 'login' ? 'logout' : 'lock');
 })();
 
