@@ -291,11 +291,15 @@
 
   function searchMatches(entries) {
     const term = globalQuery.value.trim().toLowerCase();
+    globalResults.hidden = !term;
+    if (!term) {
+      globalResults.replaceChildren();
+      return;
+    }
     const words = term.split(/\s+/);
-    const matches = term ? entries.filter(([,name,category]) =>
+    const matches = entries.filter(([,name,category]) =>
       words.every(word => (name + ' ' + category).toLowerCase().includes(word)))
-      .sort((a, b) => Number(b[1].toLowerCase().startsWith(term)) - Number(a[1].toLowerCase().startsWith(term)))
-      : entries.slice(0, 8);
+      .sort((a, b) => Number(b[1].toLowerCase().startsWith(term)) - Number(a[1].toLowerCase().startsWith(term)));
     const results = matches.map(([path,name,category]) => {
       const icon = element('span', 'menu-art');
       icon.dataset.icon = path === '/' ? 'home' : ({work: 'work', playground: 'gallery', about: 'about', contact: 'contact'})[path.split('/')[1]];
@@ -325,9 +329,9 @@
     }
     lastSearchTrigger = trigger ?? document.activeElement;
     globalQuery.value = '';
-    globalResults.textContent = '';
+    globalResults.replaceChildren();
+    globalResults.hidden = true;
     search.showModal();
-    searchable.then(searchMatches);
   }
 
   document.addEventListener('click', event => {

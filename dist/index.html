@@ -167,10 +167,9 @@
   <p id="launchpad-empty" role="status" hidden>No apps found.</p>
 </dialog>
 
-<dialog id="search-panel" aria-labelledby="search-title">
-  <div class="search-head"><h2 id="search-title">Spotlight Search</h2><form method="dialog"><button type="submit" aria-label="Close search">×</button></form></div>
-  <label class="search-field"><span class="search-icon" data-icon="search" aria-hidden="true"></span><input type="search" id="global-query" aria-label="Search pages, projects, and designs" placeholder="Spotlight Search" autofocus></label>
-  <div id="global-results" role="region" aria-label="Search results"></div>
+<dialog id="search-panel" aria-label="Spotlight Search">
+  <label class="search-field"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/></svg><input type="text" inputmode="search" role="searchbox" enterkeyhint="search" autocomplete="off" spellcheck="false" id="global-query" aria-label="Search pages, projects, and designs" placeholder="Spotlight Search" autofocus></label>
+  <div id="global-results" role="region" aria-label="Search results" hidden></div>
 </dialog>
 </body>
 </html>
