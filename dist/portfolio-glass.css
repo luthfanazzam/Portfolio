@@ -1964,19 +1964,14 @@ body.desktop::before {
 #main :is([data-framer-name="Socials"],a[data-framer-name="LinkedIn"]) { display: none !important; }
 
 .desktop .entry-actions { position: relative; }
-.desktop .entry-actions button:disabled {
-  cursor: wait;
-  opacity: 1;
-  filter: none;
-}
+.desktop .entry-actions button:disabled { visibility: hidden; }
 #startup-progress {
   appearance: none;
   position: absolute;
-  inset-block-start: calc(100% + 12px);
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
+  inset: 0;
+  margin: auto;
   display: block;
-  width: min(42vw,168px);
+  width: 100%;
   height: 4px;
   overflow: hidden;
   border: 0;
