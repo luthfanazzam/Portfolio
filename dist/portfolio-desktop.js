@@ -129,8 +129,10 @@
   }
 
   function folderHeading(name, description) {
-    const section = element('section', 'folder-content');
-    section.append(element('h1', '', name), element('p', '', description));
+    const section = element('section', 'folder-content collection-overview');
+    const heading = element('header', 'collection-heading');
+    heading.append(element('h1', '', name), element('p', '', description));
+    section.append(heading);
     return section;
   }
 
@@ -214,11 +216,7 @@
       return;
     }
     if (index === -1) {
-      const section = element('section', 'folder-content gallery-overview');
-      const heading = element('header', 'gallery-heading');
-      heading.append(element('h1', '', 'Playground'),
-        element('p', '', 'Interface explorations and small design experiments.'));
-      section.append(heading);
+      const section = folderHeading('Playground', 'Interface explorations and small design experiments.');
       const grid = element('div', 'gallery-grid');
       grid.append(...items.map(galleryCard));
       section.append(grid);
