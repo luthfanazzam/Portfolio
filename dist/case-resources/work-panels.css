@@ -1,0 +1,149 @@
+/* Reading surfaces only. Screenshots and brand artwork retain their source palettes. */
+.case-study {
+  --study-inset: #e8f0fa;
+  --study-shadow: 0 6px 20px #1f385012;
+  --study-accent-fill: #075ab3;
+  --study-accent-ink: white;
+  --reg-line: var(--case-line);
+}
+.portfolio-dark .case-study {
+  --study-inset: var(--document-raised);
+  --study-shadow: 0 6px 20px #101c2a40;
+  --study-accent-fill: var(--document-accent);
+  --study-accent-ink: #142a42;
+}
+.reference-case .case-study > :is(section:not(.bksa-gallery), .reg-screen-pair, .work-detail-nav, .study-overview) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: none;
+  margin: 0 0 var(--case-gap);
+  padding: var(--case-space);
+  border: 1px solid var(--case-line);
+  border-radius: 18px;
+  background: var(--case-panel);
+  box-shadow: var(--study-shadow);
+}
+.reference-case .case-study > .work-detail-nav { padding: 8px; }
+.case-study > section[id] { scroll-margin-block-start: 16px; }
+.case-study > :is(.bksa-gallery, .case-bento-cover) { margin: 0 0 var(--case-gap); }
+.case-study :is(.reg-intro-grid, .bksa-title-row) { grid-template-columns: minmax(0, 1fr); }
+.case-study :is(.work-detail-meta > div, .study-overview > div, .reg-journey-branches > div,
+  .reg-shared-flow, .reg-design-question, .reg-cohort-results article, .reg-routing-comparison > div,
+  .reg-field-schematic, .reg-table-wrap, .bk-handoff, .bk-editorial-note, .bk-validation-plan > div,
+  .bk-form-preview) {
+  min-width: 0;
+  padding: clamp(12px, 2.1vw, 22px);
+  border: 1px solid var(--case-line);
+  border-radius: 12px;
+  background: var(--study-inset);
+}
+.case-study .reg-table-wrap { padding: 0; }
+.case-study :is(.reg-task-table thead th, .reg-method-strip, .reg-finding-list article) {
+  background: transparent;
+  border-color: var(--case-line);
+}
+.case-study .study-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.study-overview > h2 { grid-column: 1 / -1; margin: 0 0 4px; }
+.study-overview h3 { margin: 0 0 6px; }
+.study-overview p { margin: 0; }
+.case-study > :is(.reg-editorial, .reg-sources) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.case-study :is(.reg-section-head, .reg-iteration-title) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.case-study .reg-iteration-title > span { grid-row: auto; }
+.case-study :is(.reg-section-head, .reg-iteration-title) > :is(p, h3) { margin: 0; max-width: 70ch; }
+.case-study :is(.reg-label, .bksa-section-label, .bksa-editorial-label) { margin-bottom: 8px; }
+.case-study :is(.study-overview, .work-detail-intro, .reg-editorial, .reg-wide-section, .reg-testing, .reg-sources,
+  .bksa-editorial, .bksa-symbol-notes, .bksa-closing, .invite-brand-idea) :is(h1,h2,h3,h4) {
+  color: var(--case-ink);
+  font-weight: 650;
+}
+.case-study :is(.study-overview, .reg-editorial, .reg-wide-section, .reg-testing, .reg-sources,
+  .bksa-editorial, .bksa-closing, .invite-brand-idea) h2 {
+  font-size: clamp(1.3rem, 3.3vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+.case-study :is(.study-overview, .reg-editorial, .reg-wide-section, .reg-testing, .reg-sources,
+  .bksa-editorial, .bksa-symbol-notes, .bksa-closing, .invite-brand-idea) :is(p,ol,summary,figcaption),
+.case-study :is(.bksa-credit, .invite-by, .reg-cohort-top > span, .reg-result-numbers span,
+  .reg-result-numbers small, .reg-score small, .reg-task-heading > span, .reg-branch-label,
+  .reg-iteration-title > span, .reg-finding-list article > span, .reg-finding-list small,
+  .reg-shared-flow > div > span, .reg-design-question > span, .reg-routing-comparison > div > span,
+  .reg-field-schematic > div > span, .reg-method-strip span, .bk-journey > li > span, .bk-handoff > span,
+  .bk-editorial-note > span, .bk-validation-plan > div > span, .bksa-story-heading > p,
+  .bksa-lockup-grid figcaption, .bksa-symbol-notes > div > span) {
+  color: var(--case-muted);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+.case-study :is(.reg-task-table th, .reg-task-table td) { color: var(--case-ink); font-size: .82rem; }
+.case-study :is(.reg-method-strip b, .reg-result-numbers b, .reg-score, .reg-field-schematic b,
+  .reg-finding-list p > b, .invite-principles b) { color: var(--case-ink); }
+.case-study :is(.reg-editorial, .reg-wide-section, .reg-testing, .reg-sources, .bksa-source-section,
+  .bksa-editorial, .bksa-closing, .bksa-credit, .reg-bottom-links) a { color: var(--case-accent); }
+.case-study :is(.reg-cohort-tabs, .reg-compare-tabs, .bksa-variant-toolbar) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-color: var(--case-line);
+}
+.case-study :is(.reg-cohort-tabs, .reg-compare-tabs, .bksa-variant-toolbar) button,
+.reference-case :is(.reg-image-close, .bk-dialog-heading button) {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--case-line);
+  border-radius: 8px;
+  background: var(--case-hover);
+  color: var(--case-ink);
+  font-size: .84rem;
+}
+.case-study :is(.reg-cohort-tabs, .reg-compare-tabs, .bksa-variant-toolbar) button:is(.selected, [aria-pressed="true"]) {
+  background: var(--study-accent-fill);
+  color: var(--study-accent-ink);
+}
+.case-study :is(a,button,summary,[tabindex]):focus-visible,
+.reference-case dialog button:focus-visible { outline: 2px solid var(--case-accent); outline-offset: 2px; }
+.reference-case :is(#reg-image-dialog,#booking-image-dialog) {
+  background: var(--case-panel);
+  border-color: var(--case-line);
+  border-radius: 16px;
+  color: var(--case-ink);
+}
+.reference-case .bk-dialog-heading { color: var(--case-muted); }
+.case-study :is(.reg-image-button, .bk-image-open, .bksa-panel, .bksa-source-board) { border-radius: 12px; }
+.case-study :is(.bk-image-action, .reg-image-button > span) {
+  border-radius: 8px;
+  background: #f5f9ff;
+  color: #233d5b;
+  font-size: .75rem;
+}
+.case-study :is(.bk-journey, .reg-method-strip, .reg-iteration, .bk-decision, .reg-data-note, .invite-principles),
+.case-study :is(.bk-journey > li, .bksa-symbol-notes > div, .reg-field-schematic > div) + * {
+  border-color: var(--case-line);
+}
+.case-study .reg-finding-list article { grid-template-columns: minmax(28px, 42px) minmax(0, 1fr); }
+.case-study .reg-result-numbers { gap: 10px; }
+.case-study .reg-result-numbers b { font-size: clamp(1.45rem, 4vw, 2.5rem); }
+.case-study .bk-figure figcaption { flex-wrap: wrap; gap: 4px 12px; }
+.case-study .reg-iteration .reg-figure { background: var(--study-inset); }
+.case-study :is(.bksa-application-section, .bksa-palette-section, .bksa-logo-system) .bksa-story-heading > p {
+  color: var(--case-muted);
+}
+@media (max-width: 680px) {
+  .case-study .study-overview,
+  .case-study :is(.reg-cohort-results, .reg-journey-branches, .reg-routing-comparison, .bk-validation-plan,
+    .bk-responsive-notes, .invite-principles) { grid-template-columns: minmax(0, 1fr); }
+}
