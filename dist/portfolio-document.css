@@ -129,12 +129,16 @@ html.portfolio-dark {
 
 /* Shared window surfaces for product-design and visual-identity studies. */
 body:is(.reference-case,.tb-case) {
-  --case-surface: #edf3fa;
-  --case-panel: #f8fbff;
+  --case-surface: #f0f4fb;
+  --case-panel: #ffffffd6;
   --case-ink: #182940;
-  --case-line: #ccd9e8;
+  --case-line: #5269862e;
+  --case-muted: #465b70;
+  --case-hover: #e8f0fa;
   --case-accent: #255e93;
-  --case-radius: 18px;
+  --case-radius: 14px;
+  --case-gutter: clamp(12px, 3.5vw, 36px);
+  --case-gap: clamp(12px, 2vw, 20px);
   --case-space: clamp(16px,3.4vw,34px);
   background: var(--case-surface);
   color: var(--case-ink);
@@ -145,6 +149,8 @@ body:is(.reference-case,.tb-case) {
   --case-ink: var(--document-ink);
   --case-line: var(--document-line);
   --case-accent: var(--document-accent);
+  --case-muted: var(--document-muted);
+  --case-hover: var(--document-raised);
 }
 body.reference-case #case-main,
 body.tb-case .tb-case-main {
@@ -163,7 +169,7 @@ body.tb-case .tb-case-main {
   overflow-wrap: anywhere;
   color: var(--case-ink);
 }
-.reference-case :is(.reg-toc,.reg-editorial,.reg-wide-section,.reg-testing,.reg-sources,.bksa-editorial,.bksa-symbol-story,.bksa-logo-system,.bksa-palette-section,.bksa-application-section,.bksa-source-section,.bksa-closing,.invite-brand-idea),
+.reference-case :is(.reg-editorial,.reg-wide-section,.reg-testing,.reg-sources,.bksa-editorial,.bksa-symbol-story,.bksa-logo-system,.bksa-palette-section,.bksa-application-section,.bksa-source-section,.bksa-closing,.invite-brand-idea),
 .tb-case .tb-section {
   border: 1px solid var(--case-line);
   border-radius: var(--case-radius);
@@ -182,19 +188,19 @@ body.tb-case .tb-case-main {
 }
 .reference-case :is(.reg-editorial,.reg-wide-section,.bksa-editorial) :is(p,li),
 .tb-case :is(.tb-intro,.tb-section) :is(p,li) { overflow-wrap: anywhere; }
-.reference-case :is(.reg-toc,.reg-compare-tabs,.reg-cohort-tabs),
-.tb-case :is(.tb-filters,.tb-section-nav) {
+.reference-case :is(.reg-compare-tabs,.reg-cohort-tabs),
+.tb-case .tb-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.reference-case :is(.reg-toc,.reg-compare-tabs,.reg-cohort-tabs) :is(a,button),
-.tb-case :is(.tb-filters,.tb-section-nav) :is(a,button) {
+.reference-case :is(.reg-compare-tabs,.reg-cohort-tabs) :is(a,button),
+.tb-case .tb-filters :is(a,button) {
   border-radius: 8px;
   padding: 6px 10px;
 }
-.reference-case :is(.reg-toc,.reg-compare-tabs,.reg-cohort-tabs) :is(a,button):focus-visible,
-.tb-case :is(.tb-filters,.tb-section-nav) :is(a,button):focus-visible {
+.reference-case :is(.reg-compare-tabs,.reg-cohort-tabs) :is(a,button):focus-visible,
+.tb-case .tb-filters :is(a,button):focus-visible {
   outline: 2px solid var(--case-accent);
   outline-offset: 2px;
 }
@@ -216,4 +222,170 @@ body.tb-case .tb-case-main {
 }
 .portfolio-embedded :is(.reg-intro dl,.bksa-meta,.tb-project-info) :is(dt,dd) {
   overflow-wrap: anywhere;
+}
+
+/* Match Selected Work while letting project artwork keep its own colours. */
+body:is(.reference-case,.tb-case) main.work-detail {
+  width: min(100%, 1120px);
+  padding: var(--case-gutter);
+}
+
+.work-detail .work-detail-intro,
+.work-detail .work-detail-nav {
+  box-sizing: border-box;
+  max-width: none;
+  margin: 0 0 var(--case-gap);
+  padding: var(--case-space);
+  border: 1px solid var(--case-line);
+  border-radius: var(--case-radius);
+  background: var(--case-panel);
+}
+
+.work-detail .reg-intro-grid,
+.work-detail .bksa-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  gap: var(--case-gap);
+}
+
+.work-detail .bksa-credit {
+  margin: 0;
+  color: var(--case-muted);
+}
+
+.work-detail .work-detail-intro :is(.reg-kicker,.bksa-kicker,.tb-eyebrow) {
+  margin: 0 0 10px;
+  color: var(--case-muted);
+  font-size: .72rem;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: .04em;
+}
+
+.work-detail .work-detail-intro h1 {
+  margin: 0 0 var(--case-gap);
+  font-size: clamp(1.55rem, 5.1vw, 3.75rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.work-detail .work-detail-intro h1 em {
+  color: var(--case-accent);
+}
+
+.work-detail .work-detail-intro :is(.reg-lead,.bksa-subtitle,.tb-intro-row p) {
+  margin: 0;
+  color: var(--case-muted);
+  font-size: clamp(.9rem, 1.6vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.work-detail .tb-intro-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.work-detail .tb-intro-row h2 {
+  font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+  letter-spacing: -.025em;
+}
+
+.work-detail .tb-links { margin-block-start: 14px; }
+
+.work-detail .work-detail-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: var(--case-gap) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.work-detail .reg-intro-grid .work-detail-meta { margin: 0; }
+
+.work-detail .work-detail-meta > div {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--case-line);
+  border-radius: 10px;
+}
+
+.work-detail .work-detail-meta dt,
+.work-detail .work-detail-meta dd {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.work-detail .work-detail-meta dt {
+  margin: 0 0 4px;
+  color: var(--case-muted);
+  font-size: .69rem;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.work-detail .work-detail-meta dd {
+  margin: 0;
+  color: var(--case-ink);
+  font-size: .83rem;
+}
+
+.work-detail .case-bento-cover {
+  margin: 0 0 var(--case-gap);
+  max-width: none;
+}
+
+.work-detail .case-bento-cover > .bento-art {
+  border: 1px solid var(--case-line);
+  border-radius: var(--case-radius);
+}
+
+.work-detail .case-bento-cover > figcaption { color: var(--case-muted); }
+
+.work-detail .work-detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px;
+}
+
+.work-detail .work-detail-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--case-ink);
+  font-size: .83rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.work-detail .work-detail-nav a:is(:hover,:focus-visible) {
+  background: var(--case-hover);
+  color: var(--case-accent);
+}
+
+.work-detail .work-detail-nav a:focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: 2px;
+}
+
+.work-detail > section[id] { scroll-margin-top: 12px; }
+.portfolio-embedded:has(.work-detail) { scroll-padding-top: 0; }
+
+@media (max-width: 720px) {
+  .work-detail .work-detail-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 360px) {
+  .work-detail .work-detail-meta { grid-template-columns: minmax(0, 1fr); }
 }

@@ -193,7 +193,7 @@ body.desktop {
 .ss-footer .ss-footer-bottom { color: var(--glass-muted); }
 .ss-footer .ss-email a, .ss-footer .ss-email-name, .ss-footer .ss-email-domain { white-space: normal; overflow-wrap: anywhere; }
 
-.reference-case .reg-toc, .reference-case .case-return, .tb-case .tb-section-nav, .pg-bottom {
+.reference-case .case-return, .pg-bottom {
   background: var(--glass-light), #f4f8fbc9;
   border: 1px solid var(--glass-edge);
   border-radius: 12px;
@@ -201,18 +201,18 @@ body.desktop {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
-.reference-case :is(.reg-toc, .case-return), .tb-case .tb-section-nav, .pg-bottom {
+.reference-case .case-return, .pg-bottom {
   width: min(1160px, calc(100% - 2 * var(--glass-gutter)));
   margin-inline: auto;
   padding: 10px 14px;
   gap: 6px 10px;
 }
-.reference-case :is(.reg-toc, .case-return) a, .tb-case .tb-section-nav a, .pg-bottom a {
+.reference-case .case-return a, .pg-bottom a {
   color: var(--glass-ink);
   padding: 8px 10px;
   border-radius: 7px;
 }
-.reference-case :is(.reg-toc, .case-return) a:hover, .tb-case .tb-section-nav a:hover, .pg-bottom a:hover { background: var(--glass-active); }
+.reference-case .case-return a:hover, .pg-bottom a:hover { background: var(--glass-active); }
 
 @media (max-width: 760px) {
   .ss-header { top: 6px; margin-block: 6px 12px; }
