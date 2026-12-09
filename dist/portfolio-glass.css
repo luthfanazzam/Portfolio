@@ -2675,3 +2675,9 @@ body.playground-page .pg-bottom { margin-top: 24px; border-color: var(--gallery-
     width: 44px;
   }
 }
+@container (max-width: 540px) {
+  .desktop [data-view="work"] .gallery-thumbnail {
+    width: 152px;
+    max-width: none;
+  }
+}

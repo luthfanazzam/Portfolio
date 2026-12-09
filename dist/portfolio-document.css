@@ -117,9 +117,9 @@ html.portfolio-dark {
   color: var(--document-ink);
 }
 .portfolio-dark .reference-case :is(.reg-intro,.bksa-intro,.reg-editorial,.reg-wide-section,.reg-testing,.reg-sources,.bksa-editorial,.bksa-symbol-story,.bksa-closing,.case-contact) :is(h1,h2,h3,h4,em,dd,b),
-.portfolio-dark .tb-case :is(.tb-section h2,.tb-section h3,.tb-intro h1,.tb-job blockquote) { color: var(--document-ink); }
+.portfolio-dark .tb-case :is(.tb-section h2,.tb-section h3,.tb-intro h1,.tb-job blockquote):not(.tb-mini-app *) { color: var(--document-ink); }
 .portfolio-dark .reference-case :is(.reg-label,.reg-section-label,.reg-kicker,.reg-lead,.reg-intro-note,.bksa-kicker,.bksa-subtitle,.bksa-section-label,.bksa-credit,.reg-toc a,.reg-task-table th,.reg-task-table td,.reg-figure figcaption,.bk-figure figcaption,.case-bento-cover figcaption,.reg-editorial p,.reg-wide-section p,.reg-testing p,.reg-sources p,.bksa-editorial p,.bksa-closing p),
-.portfolio-dark .tb-case :is(.tb-eyebrow,.tb-intro-row p,.tb-editorial p,.tb-flow span,.tb-section-nav,.tb-screen-description,figcaption,p,dt,th,td) { color: var(--document-muted); }
+.portfolio-dark .tb-case :is(.tb-eyebrow,.tb-intro-row p,.tb-editorial p,.tb-flow span,.tb-section-nav,.tb-screen-description,figcaption,p,dt,th,td):not(.tb-mini-app *) { color: var(--document-muted); }
 .portfolio-dark .reference-case :is(.reg-toc a:hover,.bksa-credit a),
 .portfolio-dark .tb-case :is(.tb-case-main a:hover,.tb-text-link) { color: var(--document-accent) !important; }
 .portfolio-dark :is(.reference-case .reg-cohort-tabs button.selected,.reference-case .reg-compare-tabs button.selected,.tb-case .tb-filters button[aria-pressed="true"],.reference-case .case-contact>a) {
