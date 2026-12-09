@@ -278,6 +278,9 @@
       content.append(overview.cloneNode(true));
     } else if (route === '/work/') {
       await showWork(version);
+    } else if (section === 'about') {
+      setWindow('About');
+      content.append(select('#about-profile').content.cloneNode(true));
     } else if (section === 'playground') {
       await showGallery(id, version);
     } else if (section === 'work') {

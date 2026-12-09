@@ -2046,3 +2046,87 @@ body.desktop::before {
   .desktop .intro h1 { font-size: clamp(2rem,10cqw,3rem); }
   .desktop .intro-copy { font-size: .93rem; margin-top: 10px; }
 }
+
+/* Profile and preference-pane styling for the About window. */
+.desktop [data-view="about"] .app-main {
+  background: linear-gradient(155deg,#f0f4fb,#e6edf7);
+}
+.desktop .about-profile {
+  --about-row: #ffffffd6;
+  --about-rule: #5269862e;
+  --about-icon: #dbe9fc;
+  display: grid;
+  gap: clamp(18px,3cqw,26px);
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(16px,4cqw,38px);
+}
+.desktop.cc-dark [data-view="about"] .app-main {
+  background: linear-gradient(155deg,#25374e,#1a283a);
+}
+.desktop.cc-dark .about-profile {
+  --about-row: #ffffff0d;
+  --about-rule: #c5ddff2b;
+  --about-icon: #355574;
+}
+.desktop .about-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px,2.5cqw,20px);
+  padding: 14px;
+  border: 1px solid var(--about-rule);
+  border-radius: 18px;
+  background: var(--about-row);
+}
+.desktop .about-identity img {
+  flex: none;
+  width: clamp(51px,10cqw,76px);
+  height: auto;
+  padding: 6px;
+  border-radius: 19px;
+  background: var(--about-icon);
+}
+.desktop .about-identity h1 {
+  margin: 0;
+  font-size: clamp(1.26rem,4.2cqw,2rem);
+  line-height: 1.18;
+  letter-spacing: -.045em;
+}
+.desktop .about-identity p { margin: 4px 0 0; color: var(--muted); font-size: .87rem; }
+.desktop .about-profile h2 { margin: 0 0 8px 3px; font-size: .89rem; }
+.desktop .about-list {
+  margin: 0;
+  padding-inline: 14px;
+  border: 1px solid var(--about-rule);
+  border-radius: 14px;
+  background: var(--about-row);
+}
+.desktop .about-list > div {
+  display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  gap: 12px;
+  padding-block: 11px;
+  font-size: .84rem;
+  line-height: 1.48;
+}
+.desktop .about-list > div + div { border-top: 1px solid var(--about-rule); }
+.desktop .about-list dt { font-weight: 650; }
+.desktop .about-list dd { margin: 0; color: var(--muted); }
+.desktop .about-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.desktop .about-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 5px 11px;
+  border: 1px solid var(--about-rule);
+  border-radius: 9px;
+  background: var(--about-row);
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.desktop .about-actions a:is(:hover,:focus-visible) { background: var(--glass-active); }
+@container (max-width: 500px) {
+  .desktop .about-list > div { grid-template-columns: minmax(0,1fr); gap: 2px; }
+}
