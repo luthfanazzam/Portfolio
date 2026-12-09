@@ -1933,40 +1933,8 @@ body.desktop::before {
 
 .desktop.cc-dark .notes-widget .widget-handle { color: #dfcca7; }
 
-.desktop .desktop-widgets :is(.calendar-widget,.weather-widget) {
-  align-self: start;
-  height: 168px;
-  min-height: 0;
-  overflow: auto;
-}
-
-.desktop .desktop-widgets :is(.battery-widget,.notes-widget) {
-  align-self: start;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  aspect-ratio: 1;
-  overflow: auto;
-}
-
-.desktop .desktop-widgets :is(.calendar-widget,.battery-widget) { container-type: inline-size; }
-.desktop .desktop-widgets .notes-widget { justify-self: start; }
-
-@container (max-width: 215px) {
-  .desktop .calendar-layout { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .desktop #widget-time { font-size: 1.3rem; }
-  .desktop .calendar-layout table { padding: 2px; border-spacing: 1px; }
-  .desktop .calendar-layout :is(th,td) { height: 12px; }
-}
-
-@container (max-width: 106px) {
-  .desktop .battery-widget .widget-handle { min-height: 19px; margin-bottom: 3px; padding: 1px 0; }
-  .desktop .battery-ring { width: 21px; height: 21px; }
-  .desktop .battery-ring span { width: 16px; height: 16px; }
-  .desktop .battery-ring svg { width: 13px; height: 13px; }
-  .desktop #widget-battery { margin-top: 2px; font-size: 1rem; }
-  .desktop .battery-widget small { margin-top: 0; font-size: .59rem; }
+@media (max-width: 340px) {
+  .desktop .calendar-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (min-width: 660px) {
@@ -1974,20 +1942,21 @@ body.desktop::before {
     grid-template-columns: repeat(5,minmax(0,min(145px,calc((100% - 48px) / 5))));
     grid-template-rows: max-content max-content max-content;
   }
-  .desktop .desktop-widgets .calendar-widget { grid-column: 1 / 3; grid-row: 1; }
-  .desktop .desktop-widgets .weather-widget { grid-column: 1 / 3; grid-row: 2; }
-  .desktop .desktop-widgets .battery-widget { grid-column: 3; grid-row: 1; }
-  .desktop .desktop-widgets .notes-widget { grid-column: 1 / 3; grid-row: 3; }
+  .desktop .desktop-widgets .calendar-widget { grid-column: 1 / 4; grid-row: 1; min-height: 0; }
+  .desktop .desktop-widgets .weather-widget { grid-column: 1 / 3; grid-row: 2; min-height: 0; }
+  .desktop .desktop-widgets .battery-widget { grid-column: 3; grid-row: 2; min-height: 0; }
+  .desktop .desktop-widgets .notes-widget { grid-column: 1 / 4; grid-row: 3; }
   .desktop .desktop-widgets .spotify-widget { grid-column: 4 / 6; grid-row: 1 / 4; }
 }
 
 @media (max-width: 659px) {
-  .desktop .desktop-widgets :is(.notes-widget,.spotify-widget) { grid-column: 1 / 4; width: min(100%, 400px); }
-  .desktop .desktop-widgets .notes-widget { grid-row: 4; }
+  .desktop .desktop-widgets .notes-widget { grid-column: 1 / 4; grid-row: 4; width: 100%; }
   .desktop .desktop-widgets .weather-widget { grid-column: 1 / 3; grid-row: 2; }
-  .desktop .desktop-widgets .battery-widget { grid-column: 3; grid-row: 1; padding: 6px; }
-  .desktop .desktop-widgets .calendar-widget { grid-column: 1 / 3; grid-row: 1; }
+  .desktop .desktop-widgets .battery-widget { grid-column: 3; grid-row: 2; }
+  .desktop .desktop-widgets .calendar-widget { grid-row: 1; }
   .desktop .desktop-widgets .spotify-widget { grid-row: 3; }
+  .desktop .desktop-widgets :is(.weather-widget,.battery-widget,.calendar-widget) { min-height: 0; }
+  .desktop .battery-widget .widget-handle { padding-inline: 3px; gap: 2px; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -2113,7 +2082,7 @@ body.desktop::before {
 @media (max-width: 420px) {
   .desktop .menu-clock-date { display: none; }
 }
-@media (max-width: 659px), (max-height: 800px) {
+@media (max-width: 659px), (max-height: 640px) {
   .desktop:not(.is-locked) .desktop-widgets {
     grid-auto-rows: max-content;
     grid-template-rows: none;
@@ -2127,6 +2096,10 @@ body.desktop::before {
   .desktop .desktop-widgets {
     --widget-gap: 10px;
     grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .desktop .desktop-widgets .notes-widget {
+    width: 100%;
+    padding: 10px 12px;
   }
 }
 @container (max-width: 640px) {
