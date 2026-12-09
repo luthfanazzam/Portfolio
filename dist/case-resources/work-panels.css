@@ -12,7 +12,8 @@
   --study-accent-fill: var(--document-accent);
   --study-accent-ink: #142a42;
 }
-.reference-case .case-study > :is(section:not(.bksa-gallery), .reg-screen-pair, .work-detail-nav, .study-overview) {
+.reference-case .case-study > :is(section:not(.bksa-gallery), .reg-screen-pair, .work-detail-nav, .study-overview),
+.tb-case .case-study > :is(.work-detail-intro, .work-detail-nav, .tb-section) {
   box-sizing: border-box;
   min-width: 0;
   max-width: none;
@@ -23,7 +24,8 @@
   background: var(--case-panel);
   box-shadow: var(--study-shadow);
 }
-.reference-case .case-study > .work-detail-nav { padding: 8px; }
+.reference-case .case-study > .work-detail-nav,
+.tb-case .case-study > .work-detail-nav { padding: 8px; gap: 4px 6px; }
 .case-study > section[id] { scroll-margin-block-start: 16px; }
 .case-study > :is(.bksa-gallery, .case-bento-cover) { margin: 0 0 var(--case-gap); }
 .case-study :is(.reg-intro-grid, .bksa-title-row) { grid-template-columns: minmax(0, 1fr); }
