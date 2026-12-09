@@ -4,15 +4,46 @@ function enhance(){
  document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='Playground'&&a.closest('footer'))a.href='/playground';});
 }
 enhance(); new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
-// An independent static deployment prepares an email instead of posting to the original site's form service.
-document.addEventListener('submit',event=>{
- const form=event.target;if(!(form instanceof HTMLFormElement)||!form.elements.namedItem('Email'))return;
- event.preventDefault();event.stopImmediatePropagation();if(!form.reportValidity())return;
- const data=new FormData(form),name=String(data.get('Name')||''),email=String(data.get('Email')||''),message=String(data.get('Message')||'');
- let feedback=form.querySelector('#contact-feedback');if(!feedback){feedback=document.createElement('div');feedback.id='contact-feedback';feedback.setAttribute('role','status');form.append(feedback);}
- feedback.replaceChildren();const text=document.createElement('p');text.textContent='Your draft is ready to review and send.';
- const link=document.createElement('a');link.textContent='Open in email app ↗';link.href='mailto:luthfanazzamm@gmail.com?subject='+encodeURIComponent('Portfolio inquiry from '+name)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);link.style.textDecoration='underline';feedback.append(text,link);
-},true);
+document.querySelector('.contact-form')?.addEventListener('submit', async event => {
+ const form = event.currentTarget;
+ event.preventDefault();
+ const button = form.querySelector('button[type="submit"]');
+ if (button.disabled || !form.reportValidity()) return;
+ let feedback = form.querySelector('#contact-feedback');
+ if (!feedback) {
+  feedback = document.createElement('div');
+  feedback.id = 'contact-feedback';
+  feedback.setAttribute('role', 'status');
+  form.append(feedback);
+ }
+ const endpoint = new URL(form.action);
+ endpoint.pathname = '/ajax' + endpoint.pathname;
+ const data = Object.fromEntries(new FormData(form));
+ button.disabled = true;
+ button.textContent = 'Sending…';
+ feedback.textContent = 'Sending your message…';
+ try {
+  const response = await fetch(endpoint, {
+   method: 'POST',
+   headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+   body: JSON.stringify(data),
+   signal: AbortSignal.timeout(15000)
+  });
+  const result = await response.json();
+  if (/activat|confirm.*form/i.test(String(result.message ?? ''))) {
+   feedback.textContent = 'Email delivery is awaiting activation. Please try again later.';
+   return;
+  }
+  if (!response.ok || ![true, 'true'].includes(result.success)) throw Error('Email service rejected the submission');
+  form.reset();
+  feedback.textContent = 'Your message was submitted. Thank you for getting in touch.';
+ } catch {
+  feedback.textContent = 'We couldn’t confirm delivery. Your message is still here. Please try again in a moment.';
+ } finally {
+  button.disabled = false;
+  button.textContent = 'Send email';
+ }
+});
 // Use the bundled document for each route, avoiding the original Framer CMS router.
 document.addEventListener('click',event=>{
  const link=event.target.closest?.('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||link.target==='_blank')return;
