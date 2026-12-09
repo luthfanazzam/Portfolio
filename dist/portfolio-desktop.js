@@ -13,6 +13,11 @@
   const sidebar = app.querySelector('.sidebar');
   const appBody = app.querySelector('.app-body');
   const backButton = select('.window-back');
+  const galleryToolbar = select('.app-toolbar');
+  const galleryControls = select('.gallery-controls');
+  const galleryPosition = select('#gallery-position');
+  const previousDesign = galleryControls.querySelector('[data-step="-1"]');
+  const nextDesign = galleryControls.querySelector('[data-step="1"]');
   const expandButton = select('[data-window="expand"]');
   const entry = select('.entry-screen');
   const unlockButton = select('#enter-workspace');
@@ -233,8 +238,15 @@
     img.src = asset(item.src);
     const caption = element('figcaption');
     caption.append(element('h1', '', item.title), element('p', '', item.description));
-    const close = routeLink('/playground/', 'Close preview', 'window-back');
-    caption.append(close);
+    if (sidebar.hidden) {
+      caption.append(routeLink('/playground/', 'Close preview', 'window-back'));
+    } else {
+      galleryPosition.textContent = (index + 1) + ' of ' + items.length;
+      previousDesign.disabled = index === 0;
+      nextDesign.disabled = index === items.length - 1;
+      galleryControls.hidden = false;
+      galleryToolbar.hidden = false;
+    }
     figure.append(img, caption);
     content.replaceChildren(figure);
   }
@@ -272,6 +284,8 @@
   async function render() {
     const version = ++renderVersion;
     refreshNavigation();
+    galleryToolbar.hidden = true;
+    galleryControls.hidden = true;
     content.classList.remove('has-frame');
     content.replaceChildren();
     content.scrollTop = 0;
@@ -314,7 +328,8 @@
     sidebar.hidden = !showSidebar;
     appBody.style.gridTemplateColumns = showSidebar ? '' : 'minmax(0, 1fr)';
     route = next;
-    backButton.hidden = !route.startsWith('/work/') || route.split('/').filter(Boolean).length !== 2;
+    const [, section, detail] = route.split('/');
+    backButton.hidden = !detail || (section !== 'work' && !(showSidebar && section === 'playground'));
     backButton.disabled = false;
     showWindow(true);
     if (changed || !content.childElementCount) render();
@@ -393,7 +408,11 @@
       navigate(event.data.path);
     }
   });
-  backButton.addEventListener('click', () => navigate('/work/'));
+  backButton.addEventListener('click', () => {
+    navigate(route.startsWith('/playground/') ? '/playground/' : '/work/');
+  });
+  previousDesign.addEventListener('click', () => stepGallery(-1));
+  nextDesign.addEventListener('click', () => stepGallery(1));
 
   expandButton.addEventListener('click', () => setExpanded(!app.classList.contains('is-expanded')));
   select('[data-window="minimize"]').addEventListener('click', () => {
