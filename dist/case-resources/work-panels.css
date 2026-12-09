@@ -353,3 +353,19 @@
 }
 .portfolio-dark .case-study :is(.reg-result-bar, .reg-score-track) { background: var(--case-line); }
 .portfolio-dark .case-study :is(.reg-result-bar, .reg-score-track) > i { background: var(--case-accent); }
+
+.tb-case .case-study > .study-overview {
+  margin: 0 0 var(--case-gap);
+  padding: var(--case-space);
+  border-radius: 18px;
+  background: var(--case-panel);
+  box-shadow: var(--study-shadow);
+}
+.tb-case .case-study .reg-finding-list article {
+  padding: 16px 0;
+  align-items: start;
+}
+.tb-case .case-study .reg-finding-list h3 { margin: 0 0 8px; }
+.tb-case .case-study .reg-finding-list p { margin: 0 0 8px; }
+.tb-case .case-study .reg-finding-list p:last-child { margin-bottom: 0; }
+.tb-case .case-study .reg-finding-list strong { color: var(--case-ink); }
