@@ -1872,11 +1872,6 @@ body.desktop::before {
 .desktop.cc-dark .portfolio-directory a { background: var(--glass-raised); }
 .desktop.cc-dark .portfolio-directory a:hover { background: var(--glass-active); }
 
-/* Keep the sidebar in the Portfolio directory. */
-.desktop .app-window:not([data-view="overview"]) .app-body {
-  grid-template-columns: minmax(0,1fr);
-}
-.desktop .app-window:not([data-view="overview"]) .sidebar { display: none; }
 .desktop .window-back {
   grid-column: 3;
   justify-self: end;

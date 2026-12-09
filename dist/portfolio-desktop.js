@@ -8,7 +8,6 @@
   const content = select('#app-content');
   const overview = content.firstElementChild.cloneNode(true);
   const titlebar = select('#titlebar');
-  const title = select('#window-title');
   const backButton = select('.window-back');
   const expandButton = select('[data-window="expand"]');
   const entry = select('.entry-screen');
@@ -118,9 +117,7 @@
     }
   }
 
-  function setWindow(name) {
-    title.textContent = name;
-    select("#active-app").textContent = name;
+  function setPageTitle(name) {
     document.title = route === '/' ? 'Luthfan Azzam — Product Designer' : name + ' — Luthfan Azzam';
   }
 
@@ -158,7 +155,7 @@
   }
 
   async function showWork(version) {
-    setWindow('Selected Work');
+    setPageTitle('Selected Work');
     const section = folderHeading('Selected Work', 'Case studies on registration, service booking, online consultation, and brand identity.');
     const status = element('p', '', 'Loading projects…');
     status.setAttribute('role', 'status');
@@ -194,7 +191,7 @@
   }
 
   async function showGallery(id, version) {
-    setWindow('Playground');
+    setPageTitle('Playground');
     const loading = element('p', 'status', 'Loading gallery…');
     loading.setAttribute('role', 'status');
     content.append(loading);
@@ -220,7 +217,7 @@
       return;
     }
     const item = items[index];
-    setWindow(item.title);
+    setPageTitle(item.title);
     const figure = element('figure', 'gallery-focus');
     const img = element('img');
     img.alt = item.title + ' interface design';
@@ -243,7 +240,7 @@
   }
 
   function showDocument(path, name) {
-    setWindow(name);
+    setPageTitle(name);
     const frame = element('iframe', 'case-frame');
     frame.title = name;
     const loading = element('p', 'status document-loading', 'Loading ' + name + '…');
@@ -273,17 +270,17 @@
     const [, section, id] = route.split('/');
     app.dataset.view = id ? (section === 'work' ? 'case' : 'design') : section || 'overview';
     if (route === '/') {
-      setWindow('Portfolio');
+      setPageTitle('Portfolio');
       content.append(overview.cloneNode(true));
     } else if (route === '/work/') {
       await showWork(version);
     } else if (section === 'about') {
-      setWindow('About');
+      setPageTitle('About');
       content.append(select('#about-profile').content.cloneNode(true));
     } else if (section === 'playground') {
       await showGallery(id, version);
     } else if (section === 'work') {
-      setWindow('Case study');
+      setPageTitle('Case study');
       content.append(element('p', 'status', 'Loading case study…'));
       const projects = await projectData;
       if (version !== renderVersion) return;
@@ -303,8 +300,6 @@
     if (locked) return;
     const next = cleanPath(target);
     const changed = next !== route;
-    const switchingImages = route.startsWith('/playground/') && next.startsWith('/playground/');
-    if (changed && !switchingImages) setExpanded(false);
     route = next;
     backButton.hidden = !route.startsWith('/work/') || route.split('/').filter(Boolean).length !== 2;
     backButton.disabled = false;
