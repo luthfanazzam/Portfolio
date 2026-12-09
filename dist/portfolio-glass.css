@@ -1876,11 +1876,66 @@ body.desktop::before {
 .desktop #widget-battery { margin-top: 5px; font-size: clamp(1.45rem, 3.6vw, 1.9rem); }
 .desktop .battery-widget small { margin-top: 3px; line-height: 1.3; }
 
-.desktop .calendar-layout { gap: 12px; }
-.desktop #widget-time { font-size: clamp(1.6rem, 4.1vw, 2.8rem); }
-.desktop #widget-time span { background: #ffffff12; }
-.desktop .calendar-layout td[aria-current="date"] { background: #2667b2; }
-.desktop .notes-widget h2 { margin-top: 0; }
+.desktop .calendar-widget { align-self: start; }
+.desktop .calendar-layout {
+  grid-template-columns: minmax(0, .9fr) minmax(132px, 1.1fr);
+  gap: clamp(8px, 2vw, 18px);
+}
+
+.desktop #widget-time {
+  align-items: center;
+  gap: 0;
+  font-size: clamp(1.35rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.desktop #widget-time span {
+  padding: 0;
+  background: transparent;
+}
+
+.desktop #widget-time span:first-child::after {
+  content: ":";
+  margin-inline: .08em;
+  color: #cadff8;
+}
+
+.desktop .calendar-layout table {
+  padding: 5px;
+  border-spacing: 2px;
+  border-radius: 10px;
+  background: #091a303b;
+  font-variant-numeric: tabular-nums;
+}
+
+.desktop .calendar-layout th { color: #c4d8ef; font-weight: 600; }
+.desktop .calendar-layout :is(th,td) { height: 16px; padding: 0; }
+.desktop .calendar-layout td[aria-current="date"] { border-radius: 5px; background: #2667b2; }
+
+.desktop .notes-widget .widget-handle {
+  margin-block-end: 6px;
+  color: #655139;
+}
+
+.desktop .notes-widget h2 {
+  margin: 0 0 5px;
+  font-size: .94rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.desktop .notes-widget p {
+  max-width: 46ch;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+
+.desktop.cc-dark .notes-widget .widget-handle { color: #dfcca7; }
+
+@media (max-width: 340px) {
+  .desktop .calendar-layout { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (min-width: 660px) {
   .desktop .desktop-widgets {
@@ -2046,8 +2101,6 @@ body.desktop::before {
     width: 100%;
     padding: 10px 12px;
   }
-  .desktop .notes-widget p { font-size: .75rem; line-height: 1.45; }
-  .desktop .calendar-layout { gap: 5px; }
 }
 @container (max-width: 640px) {
   .desktop .portfolio-directory {
