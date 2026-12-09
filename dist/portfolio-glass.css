@@ -2137,13 +2137,6 @@ body.desktop::before {
   border-radius: 14px;
   background: var(--about-row);
 }
-.desktop .about-story {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,2.4fr);
-  align-items: start;
-  gap: 16px;
-}
-.desktop .about-story img { width: 100%; height: auto; border-radius: 10px; }
 .desktop .about-profile h3 { margin: 0 0 4px; font-size: .95rem; }
 .desktop .about-profile :is(.about-story,.about-job) :is(p,li) {
   color: var(--muted);
@@ -2155,17 +2148,63 @@ body.desktop::before {
 .desktop .about-job + .about-job { margin-top: 9px; }
 .desktop .about-job ul { margin: 6px 0 0; padding-inline-start: 19px; }
 .desktop .about-job li + li { margin-top: 4px; }
-.desktop .about-disclosures { margin-top: 11px; }
-.desktop .about-disclosures details { border-top: 1px solid var(--about-rule); }
-.desktop .about-disclosures summary {
-  padding-block: 10px;
-  font-size: .84rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-.desktop .about-disclosures details ul { margin-block: 0 10px; }
 .desktop .about-list dd a { color: var(--accent); overflow-wrap: anywhere; }
-@container (max-width: 500px) {
-  .desktop .about-story { grid-template-columns: minmax(0,1fr); }
-  .desktop .about-story img { max-width: 160px; }
+
+.desktop .about-story { padding: clamp(14px,2.8cqw,23px); }
+.desktop .about-story p { max-width: 70ch; }
+.desktop .about-workflow,
+.desktop .about-toolkit {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.desktop .about-workflow > li,
+.desktop .about-toolkit > li {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--about-rule);
+  border-radius: 14px;
+  background: var(--about-row);
+}
+.desktop .about-stage-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 10px;
+  border-radius: 11px;
+  background: var(--about-icon);
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 750;
+}
+.desktop .about-workflow p,
+.desktop .about-toolkit p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: .81rem;
+  line-height: 1.54;
+}
+.desktop .about-experience-list { margin-top: 12px; }
+.desktop .about-experience-list section { padding: 11px 0 5px; border-top: 1px solid var(--about-rule); }
+.desktop .about-experience-list section + section { margin-top: 8px; }
+.desktop .about-experience-list h4 { margin: 0; font-size: .85rem; }
+.desktop .about-toolkit { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.desktop .about-toolkit > li { display: flex; align-items: flex-start; gap: 10px; }
+.desktop .about-tool-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 1px 4px #10244120;
+}
+.desktop .about-tool-icon img { object-fit: contain; }
+@container (max-width: 550px) {
+  .desktop :is(.about-workflow,.about-toolkit) { grid-template-columns: minmax(0,1fr); }
 }
