@@ -10,8 +10,8 @@ document.addEventListener('submit',event=>{
  event.preventDefault();event.stopImmediatePropagation();if(!form.reportValidity())return;
  const data=new FormData(form),name=String(data.get('Name')||''),email=String(data.get('Email')||''),message=String(data.get('Message')||'');
  let feedback=form.querySelector('#contact-feedback');if(!feedback){feedback=document.createElement('div');feedback.id='contact-feedback';feedback.setAttribute('role','status');form.append(feedback);}
- feedback.replaceChildren();const text=document.createElement('p');text.textContent='Your message is ready. Open your email app to review and send it.';
- const link=document.createElement('a');link.textContent='Open email draft ↗';link.href='mailto:luthfanazzamm@gmail.com?subject='+encodeURIComponent('Portfolio inquiry from '+name)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);link.style.textDecoration='underline';feedback.append(text,link);
+ feedback.replaceChildren();const text=document.createElement('p');text.textContent='Your draft is ready to review and send.';
+ const link=document.createElement('a');link.textContent='Open in email app ↗';link.href='mailto:luthfanazzamm@gmail.com?subject='+encodeURIComponent('Portfolio inquiry from '+name)+'&body='+encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);link.style.textDecoration='underline';feedback.append(text,link);
 },true);
 // Use the bundled document for each route, avoiding the original Framer CMS router.
 document.addEventListener('click',event=>{
