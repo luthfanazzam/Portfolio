@@ -8,7 +8,7 @@ function bksaCard(){return `<article data-project-id="bksa" class="project-card 
 function bksaCaseStudy(){return `<article class="bksa-case">
   <section class="bksa-intro">
     <a href="/work/" class="bksa-back">[ ← Back to work ]</a>
-    <div class="bksa-title-row"><div><p class="bksa-kicker">LOGO DESIGN / VISUAL IDENTITY</p><h1>Bidang Kesejahteraan<br>Sosial Astra</h1><p class="bksa-subtitle">Different people. <em>One shared circle.</em></p></div><div class="bksa-credit"><span>Design &amp; presentation</span><b>Luthfan Azzam</b><a href="mailto:luthfanazzamm@gmail.com">[ Let’s talk ↗ ]</a></div></div>
+    <div class="bksa-title-row"><div><p class="bksa-kicker">LOGO DESIGN / VISUAL IDENTITY</p><h1>Bidang Kesejahteraan<br>Sosial Astra</h1><p class="bksa-subtitle">Different people. <em>One shared circle.</em></p></div><div class="bksa-credit"><span>Design &amp; presentation</span><b>Luthfan Azzam</b></div></div>
     <dl class="bksa-meta"><div><dt>Project</dt><dd>Bidang Kesejahteraan Sosial Astra</dd></div><div><dt>Discipline</dt><dd>Logo Design</dd></div><div><dt>Focus</dt><dd>Symbol, colour &amp; logo variations</dd></div><div><dt>Presentation</dt><dd>Identity showcase</dd></div></dl>
   </section>
 
