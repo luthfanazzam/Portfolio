@@ -216,11 +216,6 @@
     const requestedIndex = items.findIndex(item => item.id === id);
     const index = Math.max(0, requestedIndex);
     const item = items[index];
-    toolbar.hidden = false;
-    galleryControls.hidden = false;
-    select('#gallery-position').textContent = (index + 1) + ' of ' + items.length;
-    select('[data-step="-1"]').disabled = index === 0;
-    select('[data-step="1"]').disabled = index === items.length - 1;
 
     if (!layout) {
       layout = element('div', 'gallery-browser');
@@ -328,7 +323,7 @@
     const switchingImages = route.startsWith('/playground/') && next.startsWith('/playground/');
     if (changed && !switchingImages) setExpanded(false);
     route = next;
-    backButton.hidden = route.split('/').filter(Boolean).length !== 2;
+    backButton.hidden = !route.startsWith('/work/') || route.split('/').filter(Boolean).length !== 2;
     backButton.disabled = false;
     if (updateURL) {
       const url = locationFor(next);
@@ -341,7 +336,7 @@
   }
 
   function stepGallery(step) {
-    if (!route.startsWith('/playground/') || galleryControls.hidden) return;
+    if (!route.startsWith('/playground/')) return;
     const index = Math.max(0, currentGallery.findIndex(item => '/playground/' + item.id + '/' === route));
     const next = currentGallery[index + step];
     if (next) navigate('/playground/' + next.id + '/');
@@ -562,7 +557,7 @@
         ? event.target.nextElementSibling ?? globalResults.firstElementChild
         : event.target.previousElementSibling ?? globalQuery;
       next?.focus();
-    } else if (!search.open && workspaceOpen && !galleryControls.hidden && !event.altKey && !event.metaKey && !event.ctrlKey) {
+    } else if (!search.open && workspaceOpen && route.startsWith('/playground/') && !event.altKey && !event.metaKey && !event.ctrlKey) {
       if (event.key === 'Escape') navigate('/playground/');
       if (['ArrowLeft','ArrowRight'].includes(event.key) && !event.target.closest('input,select')) {
         event.preventDefault();
