@@ -8,6 +8,10 @@
   const content = select('#app-content');
   const overview = content.firstElementChild.cloneNode(true);
   const titlebar = select('#titlebar');
+  const windowTitle = select('#window-title');
+  const activeApp = select('#active-app');
+  const sidebar = app.querySelector('.sidebar');
+  const appBody = app.querySelector('.app-body');
   const backButton = select('.window-back');
   const expandButton = select('[data-window="expand"]');
   const entry = select('.entry-screen');
@@ -112,12 +116,16 @@
   function refreshNavigation() {
     const section = route === '/' ? '/' : '/' + route.split('/')[1] + '/';
     for (const link of document.querySelectorAll('.sidebar a[data-route],.dock a[data-route],.system-nav a[data-route]')) {
-      if (link.dataset.route === section) link.setAttribute('aria-current', 'page');
+      const activeSection = !sidebar.hidden && !sidebar.contains(link) ? '/' : section;
+      if (link.dataset.route === activeSection) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
   }
 
   function setPageTitle(name) {
+    const label = sidebar.hidden ? name : 'Portfolio';
+    windowTitle.textContent = label;
+    activeApp.textContent = label;
     document.title = route === '/' ? 'Luthfan Azzam — Product Designer' : name + ' — Luthfan Azzam';
   }
 
@@ -296,10 +304,15 @@
     }
   }
 
-  function navigate(target) {
+  function navigate(target, inPortfolio = !sidebar.hidden) {
     if (locked) return;
     const next = cleanPath(target);
-    const changed = next !== route;
+    const showSidebar = next === '/' || inPortfolio;
+    const modeChanged = sidebar.hidden === showSidebar;
+    const changed = next !== route || modeChanged;
+    if (modeChanged) setExpanded(false);
+    sidebar.hidden = !showSidebar;
+    appBody.style.gridTemplateColumns = showSidebar ? '' : 'minmax(0, 1fr)';
     route = next;
     backButton.hidden = !route.startsWith('/work/') || route.split('/').filter(Boolean).length !== 2;
     backButton.disabled = false;
@@ -366,12 +379,13 @@
     event.preventDefault();
     if (search.open) search.close();
     if (launchpad.open) launchpad.close();
-    navigate(link.dataset.route);
+    const opensStandalone = Boolean(link.closest('.dock,.system-nav,.launchpad-grid'));
+    navigate(link.dataset.route, !opensStandalone && !sidebar.hidden);
   });
   for (const link of document.querySelectorAll('a[data-route]')) {
     link.href = locationFor(link.dataset.route);
   }
-  window.addEventListener('popstate', () => navigate(routeFromLocation()));
+  window.addEventListener('popstate', () => navigate(routeFromLocation(), false));
   window.addEventListener('message', event => {
     const frame = content.querySelector('iframe');
     if ((event.origin === location.origin || (window.portfolioOffline && event.origin === 'null')) &&
@@ -564,11 +578,6 @@
       startupProgress.hidden = true;
       unlockButton.disabled = false;
       document.body.classList.remove('is-locked');
-      const currentRoute = routeFromLocation();
-      if (currentRoute !== route) {
-        navigate(currentRoute);
-        return;
-      }
       showWindow(workspaceOpen);
       if (workspaceOpen) content.focus({preventScroll: true});
       else select('.dock [aria-current]')?.focus({preventScroll: true});
@@ -954,7 +963,7 @@
   };
   updateClock();
   setInterval(updateClock, 15000);
-  if (location.hash.startsWith('#/')) navigate(routeFromLocation());
+  if (location.hash.startsWith('#/')) navigate(routeFromLocation(), false);
   enterSessionScreen(new URLSearchParams(location.search).get('session') === 'login' ? 'logout' : 'lock');
 })();
 
