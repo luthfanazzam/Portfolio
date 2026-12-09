@@ -2565,3 +2565,59 @@ body.playground-page .pg-bottom { margin-top: 24px; border-color: var(--gallery-
   .gallery-thumbnail { max-width: 136px; }
   .gallery-thumbnail img { width: 40px; height: 30px; }
 }
+
+.desktop .overview-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  margin-block-start: 14px;
+  padding: clamp(12px, 2.2cqw, 20px);
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background: linear-gradient(155deg,#ffffffed,#f1f7fc);
+  color: var(--ink);
+}
+
+.desktop.cc-dark .overview-panel { background: var(--glass-raised); }
+
+.overview-panel-copy h2 {
+  margin: 0 0 5px;
+  font-size: .98rem;
+}
+
+.overview-panel-copy h3,
+.overview-panel-copy p {
+  margin: 0;
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
+.overview-panel-copy p {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.overview-panel-copy h3 + p { margin-top: 5px; }
+
+.desktop .overview-panel-action {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.desktop .overview-panel-action:is(:hover,:focus-visible) { background: var(--glass-active); }
+
+@container (max-width: 670px) {
+  .desktop .overview-panel { grid-template-columns: auto minmax(0, 1fr); }
+  .desktop .overview-panel-action { grid-column: 2; }
+}
