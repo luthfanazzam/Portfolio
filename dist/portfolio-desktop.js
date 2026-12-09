@@ -185,9 +185,13 @@
     img.src = asset(item.src);
     img.alt = '';
     img.loading = 'lazy';
-    img.width = 300;
-    img.height = 200;
-    link.append(img, element('span', 'gallery-card-title', item.title));
+    img.width = 1672;
+    img.height = 941;
+    const label = element('div', 'gallery-label');
+    const arrow = element('span', 'gallery-arrow', '›');
+    arrow.setAttribute('aria-hidden', 'true');
+    label.append(element('span', 'gallery-card-title', item.title), arrow);
+    link.append(img, label);
     return link;
   }
 
@@ -210,7 +214,11 @@
       return;
     }
     if (index === -1) {
-      const section = folderHeading('Playground', 'Interface explorations and small design experiments.');
+      const section = element('section', 'folder-content gallery-overview');
+      const heading = element('header', 'gallery-heading');
+      heading.append(element('h1', '', 'Playground'),
+        element('p', '', 'Interface explorations and small design experiments.'));
+      section.append(heading);
       const grid = element('div', 'gallery-grid');
       grid.append(...items.map(galleryCard));
       section.append(grid);
