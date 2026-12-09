@@ -338,7 +338,7 @@ body.desktop {
 }
 .desktop .app-window:not(.is-expanded) {
   position: relative;
-  width: min(var(--window-width, var(--window-default-width, 1160px)), 100%);
+  width: min(var(--window-width, 1160px), 100%);
   height: min(var(--window-height, var(--window-default-height, 715px)), calc(100dvh - var(--bar) - var(--dock) - 16px));
   min-height: min(220px, calc(100dvh - var(--bar) - var(--dock) - 16px));
 }
@@ -687,10 +687,6 @@ body.desktop.cc-dark, html.portfolio-dark {
 .desktop.cc-dark .gallery-focus { background: #16283d; }
 .desktop.cc-dark .case-frame { background: #18283c; }
 
-/* Default window proportions follow the content of each menu. */
-.desktop .app-window:is([data-view="work"],[data-view="about"],[data-view="contact"]) { --window-default-width: 1080px; }
-.desktop .app-window[data-view="playground"] { --window-default-width: 1120px; }
-.desktop .app-window[data-view="design"] { --window-default-width: 1000px; }
 .desktop .app-toolbar { justify-content: flex-end; }
 .desktop [data-view="design"] .app-toolbar { justify-content: center; }
 
@@ -1343,7 +1339,7 @@ body.desktop::before {
   inset: calc(var(--bar) + 6px) 0 calc(var(--dock) + 3px);
   margin: auto;
   z-index: 1;
-  width: min(var(--window-width, var(--window-default-width, 1160px)), calc(100% - 16px));
+  width: min(var(--window-width, 1160px), calc(100% - 16px));
 }
 .desktop .app-window.is-floating:not(.is-expanded) { right: auto; bottom: auto; margin: 0; }
 @media (max-width: 779px) and (max-height: 920px) {
