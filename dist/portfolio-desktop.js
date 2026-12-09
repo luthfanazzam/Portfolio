@@ -181,64 +181,77 @@
     section.append(grid);
   }
 
-  function galleryCard(item) {
-    const link = routeLink('/playground/' + item.id + '/', '', 'gallery-card');
-    const img = element('img');
-    img.src = asset(item.src);
-    img.alt = '';
-    img.loading = 'lazy';
-    img.width = 1672;
-    img.height = 941;
-    const label = element('div', 'gallery-label');
-    const arrow = element('span', 'gallery-arrow', '›');
-    arrow.setAttribute('aria-hidden', 'true');
-    label.append(element('span', 'gallery-card-title', item.title), arrow);
-    link.append(img, label);
+  function galleryThumbnail(item) {
+    const link = routeLink('/playground/' + item.id + '/', '', 'gallery-thumbnail');
+    const image = element('img');
+    image.src = asset(item.src);
+    image.alt = '';
+    image.loading = 'lazy';
+    image.width = 64;
+    image.height = 42;
+    link.append(image, element('span', '', item.title));
     return link;
   }
 
   async function showGallery(id, version) {
     setWindow('Playground');
-    const loading = element('p', 'status', 'Loading gallery…');
-    loading.setAttribute('role', 'status');
-    content.append(loading);
+    let layout = content.querySelector('.gallery-browser');
+    if (!layout) {
+      const loading = element('p', 'status', 'Loading gallery…');
+      loading.setAttribute('role', 'status');
+      content.replaceChildren(loading);
+    }
     const items = await galleryData;
     if (version !== renderVersion) return;
-    if (!items) {
-      loading.replaceChildren('The gallery is temporarily unavailable. ', element('a', '', 'Open Playground page'));
-      loading.lastElementChild.href = hosted('/playground/');
+    if (!items?.length) {
+      const link = element('a', '', 'Open Playground page');
+      link.href = hosted('/playground/');
+      const status = element('p', 'status', 'The gallery is temporarily unavailable. ');
+      status.append(link);
+      content.replaceChildren(status);
       return;
     }
+
     currentGallery = items;
-    const index = items.findIndex(item => item.id === id);
-    if (id && index === -1) {
-      loading.replaceChildren('This design could not be found. ', routeLink('/playground/', 'Browse all designs'));
-      return;
-    }
-    if (index === -1) {
-      const section = folderHeading('Playground', 'Interface explorations and small design experiments.');
-      const grid = element('div', 'gallery-grid');
-      grid.append(...items.map(galleryCard));
-      section.append(grid);
-      content.replaceChildren(section);
-      return;
-    }
+    const requestedIndex = items.findIndex(item => item.id === id);
+    const index = Math.max(0, requestedIndex);
     const item = items[index];
-    setWindow(item.title);
     toolbar.hidden = false;
     galleryControls.hidden = false;
     select('#gallery-position').textContent = (index + 1) + ' of ' + items.length;
     select('[data-step="-1"]').disabled = index === 0;
     select('[data-step="1"]').disabled = index === items.length - 1;
-    const figure = element('figure', 'gallery-focus');
-    const img = element('img');
-    img.alt = item.title + ' interface design';
-    img.addEventListener('error', () => img.replaceWith(element('p', 'status', 'The design image could not load.')));
-    img.src = asset(item.src);
-    const caption = element('figcaption');
+
+    if (!layout) {
+      layout = element('div', 'gallery-browser');
+      const navigation = element('nav', 'gallery-rail');
+      navigation.setAttribute('aria-label', 'Playground designs');
+      navigation.append(...items.map(galleryThumbnail));
+      const preview = element('section', 'gallery-preview');
+      preview.setAttribute('aria-label', 'Image preview');
+      layout.append(navigation, preview);
+      content.replaceChildren(layout);
+    }
+
+    const thumbnails = [...layout.querySelectorAll('.gallery-thumbnail')];
+    thumbnails.forEach((link, position) => {
+      if (position === index) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+
+    const preview = layout.querySelector('.gallery-preview');
+    const figure = element('figure', 'gallery-preview-figure');
+    const image = element('img');
+    image.alt = item.title + ' interface design';
+    image.addEventListener('error', () => image.replaceWith(element('p', 'status', 'The design image could not load.')));
+    image.src = asset(item.src);
+    const caption = element('figcaption', 'gallery-preview-caption');
+    caption.setAttribute('aria-live', 'polite');
     caption.append(element('h1', '', item.title), element('p', '', item.description));
-    figure.append(img, caption);
-    content.replaceChildren(figure);
+    figure.append(caption, image);
+    preview.replaceChildren(figure);
+    preview.scrollTop = 0;
+    thumbnails[index].scrollIntoView({block: 'nearest', inline: 'nearest'});
   }
 
   function syncDocumentTheme(frame) {
@@ -275,10 +288,12 @@
     const version = ++renderVersion;
     refreshNavigation();
     content.classList.remove('has-frame');
-    content.replaceChildren();
-    content.scrollTop = 0;
     const [, section, id] = route.split('/');
-    app.dataset.view = id ? (section === 'work' ? 'case' : 'design') : section || 'overview';
+    if (section !== 'playground' || !content.querySelector('.gallery-browser')) {
+      content.replaceChildren();
+      content.scrollTop = 0;
+    }
+    app.dataset.view = section === 'work' && id ? 'case' : section || 'overview';
     if (route === '/') {
       setWindow('Portfolio');
       content.append(overview.cloneNode(true));
@@ -310,7 +325,8 @@
     if (locked) return;
     const next = cleanPath(target);
     const changed = next !== route;
-    if (changed) setExpanded(false);
+    const switchingImages = route.startsWith('/playground/') && next.startsWith('/playground/');
+    if (changed && !switchingImages) setExpanded(false);
     route = next;
     backButton.hidden = route.split('/').filter(Boolean).length !== 2;
     backButton.disabled = false;
@@ -321,12 +337,12 @@
     }
     showWindow(true);
     if (changed || !content.childElementCount) render();
-    content.focus({preventScroll: true});
+    if (!switchingImages) content.focus({preventScroll: true});
   }
 
   function stepGallery(step) {
     if (!route.startsWith('/playground/') || galleryControls.hidden) return;
-    const index = currentGallery.findIndex(item => '/playground/' + item.id + '/' === route);
+    const index = Math.max(0, currentGallery.findIndex(item => '/playground/' + item.id + '/' === route));
     const next = currentGallery[index + step];
     if (next) navigate('/playground/' + next.id + '/');
   }

@@ -2469,3 +2469,108 @@ body.playground-page .pg-bottom { margin-top: 24px; border-color: var(--gallery-
 @media (max-width: 430px) {
   .work-page .bento-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+.desktop [data-view="playground"] #app-content {
+  container-type: inline-size;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.gallery-browser {
+  display: grid;
+  grid-template-columns: clamp(160px, 27%, 240px) minmax(0, 1fr);
+  height: 100%;
+  color: var(--gallery-ink);
+}
+
+.gallery-rail,
+.gallery-preview {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.gallery-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-inline-end: 1px solid var(--gallery-edge);
+  background: var(--gallery-panel);
+}
+
+.gallery-thumbnail {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 7px;
+  border-radius: 9px;
+  color: var(--gallery-ink);
+  text-decoration: none;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.gallery-thumbnail img {
+  flex: none;
+  width: 48px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 5px;
+  background: var(--gallery-inset);
+}
+
+.gallery-thumbnail:hover { background: var(--glass-active); }
+.gallery-thumbnail[aria-current="true"] { background: #0767bd; color: #fff; }
+.gallery-thumbnail:focus-visible { outline: 2px solid var(--gallery-accent); }
+
+.gallery-preview { padding: clamp(12px, 3cqw, 28px); }
+
+.gallery-preview-figure {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+
+.gallery-preview-caption h1 {
+  margin: 0;
+  color: var(--gallery-ink);
+  font-size: clamp(1.2rem, 3.2cqw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.gallery-preview-caption p {
+  margin: 5px 0 0;
+  color: var(--gallery-muted);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.gallery-preview-figure > img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: min(62vh, 730px);
+  object-fit: contain;
+  border: 1px solid var(--gallery-edge);
+  border-radius: 12px;
+  background: var(--gallery-inset);
+}
+
+@container (max-width: 540px) {
+  .gallery-browser { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .gallery-rail {
+    flex-direction: row;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--gallery-edge);
+    padding: 8px;
+  }
+  .gallery-thumbnail { max-width: 136px; }
+  .gallery-thumbnail img { width: 40px; height: 30px; }
+}
