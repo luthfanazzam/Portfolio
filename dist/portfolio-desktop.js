@@ -37,13 +37,7 @@
     ['artefact-review', 'astra-account-registration'], ['willow-ash', 'daihatsu-booking-service'],
     ['frame-festival', 'bksa-logo-design'], ['fern-quarterly', 'invite-logo-design']
   ]);
-  const artwork = {
-    registration: ['/assets/registration/account-choice-current.png', '/assets/registration/account-choice-mobile.png'],
-    booking: ['/assets/booking/outlet-list.png', '/assets/booking/booking-mobile.png'],
-    teman: ['/assets/teman-bicaramu/home.png', '/assets/teman-bicaramu/review.png'],
-    bksa: ['/assets/bksa-logo-original.png'],
-    invite: ['/assets/invite-logo-original.png']
-  };
+  const projectCover = id => '/assets/work-covers/' + id + '.webp';
   const workOrder = ['registration', 'booking', 'teman', 'bksa', 'invite'];
   const loadJSON = async path => {
     if (window.portfolioOffline) return window.portfolioOffline.data[path];
@@ -144,22 +138,15 @@
 
   function projectCard(project) {
     const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
-    const art = element('div', 'project-art project-art-' + project.id);
-    const images = artwork[project.id];
-    const logoTile = images.length === 1 ? element('span', 'project-logo-mark') : null;
-    const imageGroup = logoTile ? element('span', 'project-logo-crop') : art;
-    for (const path of images) {
-      const img = element('img');
-      img.src = asset(path);
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      imageGroup.append(img);
-    }
-    if (logoTile) {
-      logoTile.append(imageGroup);
-      art.append(logoTile);
-    }
+    const art = element('div', 'project-art work-cover');
+    const cover = element('img');
+    cover.src = asset(projectCover(project.id));
+    cover.alt = '';
+    cover.width = 960;
+    cover.height = 540;
+    cover.loading = 'lazy';
+    cover.decoding = 'async';
+    art.append(cover);
     const label = element('div', 'project-label');
     label.append(element('p', '', project.category), element('h3', '', project.title),
       element('small', '', project.subtitle));
@@ -251,7 +238,7 @@
     const index = Math.max(0, projects.findIndex(project => project.slug === id));
     const entries = projects.map(project => ({
       path: '/work/' + project.slug + '/',
-      thumbnail: artwork[project.id][0],
+      thumbnail: projectCover(project.id),
       title: project.title
     }));
     const preview = collectionPreview('Selected Work projects', entries, index, 'app-content', 'Project details');
