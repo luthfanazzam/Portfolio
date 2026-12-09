@@ -247,3 +247,32 @@
   max-width: 220px;
   height: 82px;
 }
+
+.case-visual-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--visual-accent);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.case-visual-label svg {
+  flex: 0 0 auto;
+  box-sizing: content-box;
+  width: 19px;
+  height: 19px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--visual-start);
+}
+.case-study .case-visual-identity .case-visual-art {
+  min-height: clamp(88px, 13vw, 132px);
+}
+.case-study :is(.bk-image-open, .reg-image-button) {
+  overflow: hidden;
+}
+.case-study :is(.bk-image-action, .reg-image-button > span) {
+  opacity: 1;
+}
