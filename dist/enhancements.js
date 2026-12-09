@@ -20,6 +20,21 @@ document.querySelector('.contact-form')?.addEventListener('submit', async event 
  const endpoint = new URL(form.action);
  endpoint.pathname = '/ajax' + endpoint.pathname;
  const data = Object.fromEntries(new FormData(form));
+ const email = document.querySelector('.contact-info a[href^="mailto:"]');
+ const showEmailFallback = message => {
+  feedback.textContent = message;
+  if (!email) return;
+  const draft = document.createElement('a');
+  const params = new URLSearchParams({
+   subject: 'Portfolio enquiry',
+   body: [data.Message, '', data.Name, data.email].join('\n')
+  });
+  draft.href = email.href + '?' + params.toString().replaceAll('+', '%20');
+  draft.textContent = 'Open email draft';
+  feedback.append(' ', draft);
+ };
+ const controller = new AbortController();
+ const timeout = setTimeout(() => controller.abort(), 15000);
  button.disabled = true;
  button.textContent = 'Sending…';
  feedback.textContent = 'Sending your message…';
@@ -28,19 +43,20 @@ document.querySelector('.contact-form')?.addEventListener('submit', async event 
    method: 'POST',
    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
    body: JSON.stringify(data),
-   signal: AbortSignal.timeout(15000)
+   signal: controller.signal
   });
   const result = await response.json();
   if (/activat|confirm.*form/i.test(String(result.message ?? ''))) {
-   feedback.textContent = 'Email delivery is awaiting activation. Please try again later.';
+   showEmailFallback('The contact form is awaiting activation. Your message is still here.');
    return;
   }
   if (!response.ok || ![true, 'true'].includes(result.success)) throw Error('Email service rejected the submission');
   form.reset();
   feedback.textContent = 'Your message was submitted. Thank you for getting in touch.';
  } catch {
-  feedback.textContent = 'We couldn’t confirm delivery. Your message is still here. Please try again in a moment.';
+  showEmailFallback('We couldn’t confirm delivery. Your message is still here.');
  } finally {
+  clearTimeout(timeout);
   button.disabled = false;
   button.textContent = 'Send email';
  }
