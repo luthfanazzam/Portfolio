@@ -13,7 +13,7 @@
   --study-accent-ink: #142a42;
 }
 .reference-case .case-study > :is(section:not(.bksa-gallery), .reg-screen-pair, .work-detail-nav, .study-overview),
-.tb-case .case-study > :is(.work-detail-intro, .work-detail-nav, .tb-section) {
+.tb-case .case-study > :is(.work-detail-intro, .work-detail-nav, .tb-section, .study-overview) {
   box-sizing: border-box;
   min-width: 0;
   max-width: none;
@@ -354,13 +354,6 @@
 .portfolio-dark .case-study :is(.reg-result-bar, .reg-score-track) { background: var(--case-line); }
 .portfolio-dark .case-study :is(.reg-result-bar, .reg-score-track) > i { background: var(--case-accent); }
 
-.tb-case .case-study > .study-overview {
-  margin: 0 0 var(--case-gap);
-  padding: var(--case-space);
-  border-radius: 18px;
-  background: var(--case-panel);
-  box-shadow: var(--study-shadow);
-}
 .tb-case .case-study .reg-finding-list article {
   padding: 16px 0;
   align-items: start;
@@ -369,3 +362,29 @@
 .tb-case .case-study .reg-finding-list p { margin: 0 0 8px; }
 .tb-case .case-study .reg-finding-list p:last-child { margin-bottom: 0; }
 .tb-case .case-study .reg-finding-list strong { color: var(--case-ink); }
+
+/* Match the reading controls and captions in the registration case. */
+.tb-case .case-study .tb-filters button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--case-line);
+  border-radius: 8px;
+  background: var(--case-hover);
+  color: var(--case-ink);
+  font-size: .84rem;
+}
+.tb-case .case-study .tb-filters button[aria-pressed="true"] {
+  background: var(--study-accent-fill);
+  color: var(--study-accent-ink);
+}
+.tb-case .case-study .tb-screen-study > button { border-radius: 12px; }
+.tb-case .case-study .tb-screen-study figcaption {
+  padding: 0 2px;
+  color: var(--case-muted);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.tb-case .case-study .tb-screen-study figcaption > span {
+  color: var(--case-muted);
+  font: inherit;
+}
