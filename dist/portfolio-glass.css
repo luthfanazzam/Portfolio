@@ -2130,3 +2130,42 @@ body.desktop::before {
 @container (max-width: 500px) {
   .desktop .about-list > div { grid-template-columns: minmax(0,1fr); gap: 2px; }
 }
+
+.desktop .about-profile :is(.about-story,.about-job) {
+  padding: 14px;
+  border: 1px solid var(--about-rule);
+  border-radius: 14px;
+  background: var(--about-row);
+}
+.desktop .about-story {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,2.4fr);
+  align-items: start;
+  gap: 16px;
+}
+.desktop .about-story img { width: 100%; height: auto; border-radius: 10px; }
+.desktop .about-profile h3 { margin: 0 0 4px; font-size: .95rem; }
+.desktop .about-profile :is(.about-story,.about-job) :is(p,li) {
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.62;
+}
+.desktop .about-profile :is(.about-story,.about-job) p { margin: 8px 0 0; }
+.desktop .about-profile .about-job-meta { margin-top: 0; }
+.desktop .about-job + .about-job { margin-top: 9px; }
+.desktop .about-job ul { margin: 6px 0 0; padding-inline-start: 19px; }
+.desktop .about-job li + li { margin-top: 4px; }
+.desktop .about-disclosures { margin-top: 11px; }
+.desktop .about-disclosures details { border-top: 1px solid var(--about-rule); }
+.desktop .about-disclosures summary {
+  padding-block: 10px;
+  font-size: .84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.desktop .about-disclosures details ul { margin-block: 0 10px; }
+.desktop .about-list dd a { color: var(--accent); overflow-wrap: anywhere; }
+@container (max-width: 500px) {
+  .desktop .about-story { grid-template-columns: minmax(0,1fr); }
+  .desktop .about-story img { max-width: 160px; }
+}
