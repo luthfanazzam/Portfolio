@@ -1833,11 +1833,6 @@ body.desktop::before {
 .portfolio-embedded.portfolio-dark[data-portfolio-view="contact"] :is(input,textarea) {
   border-color: #6d87a3;
 }
-@media (min-width: 650px) {
-  .portfolio-embedded[data-portfolio-view="contact"] .contact-grid {
-    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
-  }
-}
 .portfolio-embedded.portfolio-dark[data-portfolio-view="about"] #main [data-layout-template] {
   background-color: var(--info-surface);
 }
@@ -2239,4 +2234,32 @@ body.desktop::before {
   border-radius: 9px;
   background: var(--contact-field);
 }
-.portfolio-embedded[data-portfolio-view="contact"] .contact-form button { min-height: 42px; }
+.portfolio-embedded[data-portfolio-view="contact"] .contact-grid {
+  grid-template-columns: minmax(0,1fr);
+  gap: clamp(14px,2.4vw,20px);
+}
+.portfolio-embedded[data-portfolio-view="contact"] .contact-info > p { margin: 8px 0 0; }
+.portfolio-embedded[data-portfolio-view="contact"] .contact-info > div {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-color: var(--info-edge);
+}
+.portfolio-embedded[data-portfolio-view="contact"] .contact-info > div p { margin: 4px 0 0; }
+.portfolio-embedded[data-portfolio-view="contact"] .contact-form > p {
+  max-width: 56ch;
+  margin-bottom: 16px;
+}
+.portfolio-embedded[data-portfolio-view="contact"] .contact-form label {
+  gap: 6px;
+  margin-bottom: 13px;
+  font-size: .82rem;
+  font-weight: 650;
+}
+.portfolio-embedded[data-portfolio-view="contact"] .contact-form :is(input,textarea) { font-weight: 400; }
+.portfolio-embedded[data-portfolio-view="contact"] .contact-form button {
+  width: auto;
+  min-height: 42px;
+  padding: 9px 14px;
+  gap: 10px;
+  justify-content: center;
+}
