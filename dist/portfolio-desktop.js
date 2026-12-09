@@ -142,8 +142,7 @@
     return section;
   }
 
-  function projectCard(project) {
-    const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
+  function projectArtwork(project) {
     const art = element('div', 'project-art project-art-' + project.id);
     const images = artwork[project.id];
     const logoTile = images.length === 1 ? element('span', 'project-logo-mark') : null;
@@ -160,10 +159,15 @@
       logoTile.append(imageGroup);
       art.append(logoTile);
     }
+    return art;
+  }
+
+  function projectCard(project) {
+    const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
     const label = element('div', 'project-label');
     label.append(element('p', '', project.category), element('h3', '', project.title),
       element('small', '', project.subtitle));
-    link.append(art, label);
+    link.append(projectArtwork(project), label);
     return link;
   }
 
@@ -212,11 +216,16 @@
       rail.setAttribute('aria-label', name);
       for (const entry of entries) {
         const link = routeLink(entry.path, '', 'gallery-thumbnail');
-        const image = element('img');
-        image.src = asset(entry.thumbnail);
-        image.alt = '';
-        image.loading = 'lazy';
-        link.append(image, element('span', '', entry.title));
+        if (entry.project) {
+          link.append(projectArtwork(entry.project));
+        } else {
+          const image = element('img');
+          image.src = asset(entry.thumbnail);
+          image.alt = '';
+          image.loading = 'lazy';
+          link.append(image);
+        }
+        link.append(element('span', '', entry.title));
         rail.append(link);
       }
       const preview = element('section', previewClass);
@@ -251,7 +260,7 @@
     const index = Math.max(0, projects.findIndex(project => project.slug === id));
     const entries = projects.map(project => ({
       path: '/work/' + project.slug + '/',
-      thumbnail: artwork[project.id][0],
+      project,
       title: project.title
     }));
     const preview = collectionPreview('Selected Work projects', entries, index, 'app-content', 'Project details');
@@ -331,8 +340,7 @@
     const root = frame?.contentDocument?.documentElement;
     if (root) {
       root.dataset.portfolioView = app.dataset.view;
-      const isCaseStudy = Boolean(root.querySelector('main.work-detail'));
-      root.classList.toggle('portfolio-dark', !isCaseStudy && document.body.classList.contains('cc-dark'));
+      root.classList.toggle('portfolio-dark', document.body.classList.contains('cc-dark'));
     }
   }
 

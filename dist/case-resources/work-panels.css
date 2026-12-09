@@ -344,3 +344,10 @@
   }
   .case-study .bksa-lockup-grid svg { max-width: 100%; }
 }
+
+.portfolio-dark .case-study :is(.reg-image-button, .bk-image-open, .bk-form-preview),
+.portfolio-dark .tb-case .tb-screen-study > button {
+  border-color: var(--case-line);
+}
+.portfolio-dark .case-study :is(.reg-result-bar, .reg-score-track) { background: var(--case-line); }
+.portfolio-dark .case-study :is(.reg-result-bar, .reg-score-track) > i { background: var(--case-accent); }
