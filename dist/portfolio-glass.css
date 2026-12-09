@@ -1817,17 +1817,21 @@ body.desktop::before {
 
 @media (660px <= width < 1104px) {
   .desktop-widgets { grid-template-rows: repeat(2,minmax(156px,auto)); }
-  .desktop-widgets .notes-widget { grid-column: 4 / 6; }
+  .desktop-widgets .notes-widget { grid-column: 1 / 3; grid-row: 3; }
   .desktop-widgets .calendar-widget { align-self: start; }
-  .desktop-widgets .spotify-widget { grid-column: 4 / 6; grid-row: 2; }
+  .desktop-widgets .spotify-widget { grid-column: 4 / 6; grid-row: 1 / 4; }
 }
 @media (min-width: 1104px) {
   .desktop-widgets {
     --desktop-widget-column: 145px;
     grid-template-columns: repeat(5,var(--desktop-widget-column)) minmax(0,1fr);
   }
-  .desktop-widgets .notes-widget {
+  .desktop-widgets .notes-widget { grid-column: 4 / 6; }
+  .desktop-widgets .spotify-widget {
     grid-column: 6;
+    grid-row: 1 / 3;
+    justify-self: end;
+    box-sizing: border-box;
     width: calc(2 * var(--desktop-widget-column) + var(--widget-gap));
   }
 }
