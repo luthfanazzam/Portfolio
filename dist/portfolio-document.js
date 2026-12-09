@@ -1,7 +1,23 @@
 (() => {
   const embedded = window.parent !== window && new URLSearchParams(location.search).get('in') === 'desktop';
-  if (!embedded) return;
-  const base = document.documentElement.dataset.portfolioBase ?? '';
+  const root = document.documentElement;
+  const base = root.dataset.portfolioBase ?? '';
+  if (!embedded) {
+    const path = base && location.pathname.startsWith(base + '/') ? location.pathname.slice(base.length) : location.pathname;
+    root.dataset.portfolioView = path.split('/')[1] || 'overview';
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncTheme = () => {
+      let preference;
+      try { preference = localStorage.getItem('portfolio-theme'); } catch {}
+      root.classList.toggle('portfolio-dark', preference ? preference === 'dark' : scheme.matches);
+    };
+    syncTheme();
+    scheme.addEventListener('change', syncTheme);
+    window.addEventListener('storage', event => {
+      if (event.key === 'portfolio-theme' || event.key === null) syncTheme();
+    });
+    return;
+  }
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     const link = event.target.closest('a[href]');

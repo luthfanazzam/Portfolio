@@ -410,7 +410,7 @@
     }
   }
 
-  function navigate(target, inPortfolio = !sidebar.hidden) {
+  function navigate(target, inPortfolio = !sidebar.hidden, record = true) {
     if (locked) return;
     const next = cleanPath(target);
     const showSidebar = next === '/' || inPortfolio;
@@ -420,6 +420,11 @@
     sidebar.hidden = !showSidebar;
     appBody.style.gridTemplateColumns = showSidebar ? '' : 'minmax(0, 1fr)';
     route = next;
+    if (record && changed) {
+      const url = new URL(location.href);
+      url.hash = next === '/' ? '' : next;
+      history.pushState({portfolioSidebar: showSidebar}, '', url);
+    }
     const [, section, detail] = route.split('/');
     backButton.hidden = !detail || !showSidebar || (section !== 'work' && section !== 'playground');
     backButton.disabled = false;
@@ -492,7 +497,7 @@
   for (const link of document.querySelectorAll('a[data-route]')) {
     link.href = locationFor(link.dataset.route);
   }
-  window.addEventListener('popstate', () => navigate(routeFromLocation(), false));
+  window.addEventListener('popstate', event => navigate(routeFromLocation(), event.state?.portfolioSidebar ?? false, false));
   window.addEventListener('message', event => {
     const frame = content.querySelector('iframe');
     if ((event.origin === location.origin || (window.portfolioOffline && event.origin === 'null')) &&
@@ -1074,7 +1079,7 @@
   };
   updateClock();
   setInterval(updateClock, 15000);
-  if (location.hash.startsWith('#/')) navigate(routeFromLocation(), false);
+  if (location.hash.startsWith('#/')) navigate(routeFromLocation(), history.state?.portfolioSidebar ?? false, false);
   enterSessionScreen(new URLSearchParams(location.search).get('session') === 'login' ? 'logout' : 'lock');
 })();
 

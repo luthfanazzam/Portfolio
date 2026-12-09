@@ -14,3 +14,35 @@ html{scroll-padding-top:88px}.framer-tpcv9p-container,footer[data-framer-name="F
 
 @media(max-width:760px){.ss-email>a{font-size:12px}.ss-email-name,.ss-email-domain{display:block;white-space:nowrap}.ss-email>a>.ss-email-arrow{display:inline-block;margin-top:6px}.ss-email>p:last-child{margin-top:8px}}
 body:has(#main) .ss-footer,body:has(#playground-main) .ss-footer{margin-top:0}
+
+/* Direct page links use the same theme as the workspace. */
+.portfolio-dark :is(.ss-header,.ss-footer) {
+  background: var(--document-surface);
+  border-color: var(--document-line);
+  color: var(--document-ink);
+}
+.portfolio-dark :is(.ss-footer .ss-tile,.ss-header .ss-menu,.ss-connect .ss-pill) {
+  background: var(--document-panel);
+  border-color: var(--document-line);
+  color: var(--document-ink);
+}
+.portfolio-dark .ss-header #ss-navigation > a:is(:hover,[aria-current]),
+.portfolio-dark .ss-header .ss-header-cta:hover,
+.portfolio-dark .ss-connect .ss-pill:hover {
+  background: var(--document-raised);
+  color: var(--document-accent);
+}
+.portfolio-dark :is(.ss-header #ss-navigation>a>span,.ss-connect h2>span,.ss-email-arrow) {
+  color: var(--document-accent);
+}
+.portfolio-dark :is(.ss-connect > p,.ss-status > p,.ss-email > p,.ss-eyebrow,.ss-footer-bottom,.ss-footer-bottom > a:first-child) {
+  color: var(--document-muted);
+}
+.portfolio-dark .ss-footer-bottom > a:hover { color: var(--document-accent); }
+@media (max-width: 760px) {
+  .portfolio-dark .ss-header #ss-navigation {
+    background: var(--document-surface);
+    border-color: var(--document-line);
+  }
+}
+.portfolio-dark .ss-connect > p:not(.ss-eyebrow) { color: var(--document-muted); }

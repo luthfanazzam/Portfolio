@@ -2255,17 +2255,6 @@ body:is(.playground-page,.work-page) {
   --gallery-muted: #b9c8db;
   --gallery-accent: #a8d4ff;
 }
-@media (prefers-color-scheme: dark) {
-  html:not(.portfolio-embedded) body:is(.playground-page,.work-page) {
-    --gallery-surface: linear-gradient(155deg,#25374e,#1a283a);
-    --gallery-panel: #ffffff0d;
-    --gallery-edge: #c5ddff2b;
-    --gallery-inset: #19283b;
-    --gallery-ink: #e7edf6;
-    --gallery-muted: #b9c8db;
-    --gallery-accent: #a8d4ff;
-  }
-}
 .desktop :is([data-view="work"],[data-view="playground"],[data-view="design"]) .app-main,
 body.playground-page #playground-main {
   background: var(--gallery-surface);

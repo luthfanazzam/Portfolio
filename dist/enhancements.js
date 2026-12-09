@@ -1,7 +1,8 @@
 // Keep displayed contact details and the actual destination consistent.
+const portfolioBase = document.documentElement.dataset.portfolioBase ?? '';
 function enhance(){
  document.querySelectorAll('a[href="mailto:youremail@gmail.com"]').forEach(a=>a.href='mailto:luthfanazzamm@gmail.com');
- document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='Playground'&&a.closest('footer'))a.href='/playground';});
+ document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='Playground'&&a.closest('footer'))a.href=portfolioBase+'/playground/';});
 }
 enhance(); new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true});
 document.querySelector('.contact-form')?.addEventListener('submit', async event => {
@@ -49,7 +50,10 @@ document.addEventListener('click',event=>{
  const link=event.target.closest?.('a[href]');if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||link.target==='_blank')return;
  const raw=link.getAttribute('href');if(!raw||raw.startsWith('#')||/^(?:https?:|mailto:|tel:)/i.test(raw))return;
  let route=raw.replace(/^(?:\.\.\/|\.\/)+/,'');
+ const embedded = window.parent !== window && new URLSearchParams(location.search).get('in') === 'desktop';
+ if (embedded) return;
+ if (portfolioBase && route.startsWith(portfolioBase + '/')) return;
  if(['artefact-review','fern-quarterly','frame-festival','willow-ash'].includes(route))route='work/'+route;
- const url=new URL('/'+route.replace(/^\//,''),location.origin);
+ const url=new URL(portfolioBase+'/'+route.replace(/^\//,''),location.origin);
  event.preventDefault();event.stopImmediatePropagation();location.assign(url.href);
 },true);
