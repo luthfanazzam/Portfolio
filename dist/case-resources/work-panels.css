@@ -276,3 +276,71 @@
 .case-study :is(.bk-image-action, .reg-image-button > span) {
   opacity: 1;
 }
+
+/* Keep the same outer edge in reading, gallery, and branding sections. */
+.reference-case #case-main > .case-study {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-inline: 0;
+}
+.reference-case .case-study > .bksa-gallery { max-width: none; padding-inline: 0; }
+.reference-case .case-study > :is(.work-detail-nav, .reg-toc) {
+  display: flex;
+  gap: 4px 6px;
+  padding: 8px;
+}
+.case-study :is(.reg-hero-visual, .reg-bottom-links) { margin-inline: 0; }
+.case-study :is(.reg-screen-pair, .bk-discovery-grid, .bk-service-grid, .bk-schedule-grid,
+  .bksa-opening-grid, .bksa-lockup-grid) { gap: var(--case-gap); }
+.case-study :is(.reg-figure, .bksa-panel, .bksa-lockup-grid > figure) { min-width: 0; }
+.case-study :is(.reg-figure, .bk-figure, .bksa-lockup-grid figure) > figcaption {
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.case-study .bk-image-viewport { max-height: none; }
+.case-study .bk-image-viewport > img {
+  width: 100%;
+  height: auto;
+  max-height: min(620px, 78vh);
+  object-fit: contain;
+}
+.case-study :is(.bk-image-open, .reg-image-button) > :is(.bk-image-action, span:last-child:not(.bk-image-viewport)) {
+  max-width: calc(100% - 16px);
+}
+.case-study .bksa-source-board { display: block; width: 100%; height: auto; }
+
+.tb-case .tb-case-main .tb-screen-grid { gap: clamp(14px, 3vw, 26px) var(--case-gap); }
+.tb-case .tb-case-main .tb-screen-study { display: flex; flex-direction: column; gap: 8px; }
+.tb-case .tb-case-main .tb-screen-study figcaption { margin: 0; }
+
+@media (max-width: 680px) {
+  .case-study :is(.reg-screen-pair, .bksa-opening-grid, .bksa-lockup-grid, .bksa-symbol-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .case-study .reg-task-table {
+    min-width: 0;
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+  .case-study .reg-task-table :is(th, td) {
+    padding: 9px 6px;
+    font-size: .75rem;
+    line-height: 1.5;
+  }
+  .case-study .reg-task-table :is(th, td):nth-child(1) { width: 31%; }
+  .case-study .reg-task-table :is(th, td):nth-child(2) { width: 20%; }
+  .case-study .reg-task-table :is(th, td):nth-child(3) { width: 49%; }
+  .case-study .reg-score small { margin-inline-start: 2px; }
+  .case-study .reg-score-track { width: min(55px, 100%); }
+  .case-study .bksa-lockup-grid figcaption { position: static; align-self: end; }
+  .case-study .bksa-lockup-grid > figure {
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    height: auto;
+    min-height: 170px;
+    margin: 0;
+  }
+  .case-study .bksa-lockup-grid svg { max-width: 100%; }
+}
