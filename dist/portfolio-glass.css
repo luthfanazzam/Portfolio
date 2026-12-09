@@ -1815,23 +1815,93 @@ body.desktop::before {
 }
 .desktop.cc-dark .notes-widget .widget-handle { border-color: #ffc96d50; }
 
-@media (min-width: 660px) and (max-width: 1039px) {
-  .desktop-widgets { grid-template-rows: repeat(2,minmax(156px,auto)); }
-  .desktop-widgets .notes-widget { grid-column: 4 / 6; }
-  .desktop-widgets .calendar-widget { align-self: start; }
-  .desktop-widgets .spotify-widget { grid-column: 4 / 6; grid-row: 2; }
+/* Desktop widgets share a glass surface and a consistent drag target. */
+.desktop .desktop-widgets {
+  --widget-padding: clamp(10px, 1.25vw, 14px);
+  --widget-gap: 12px;
 }
-@media (min-width: 1040px) {
-  .desktop-widgets { grid-template-columns: repeat(5,145px) minmax(0,1fr); }
-  .desktop-widgets .notes-widget { grid-column: 6; width: min(100%,280px); }
+
+.desktop .desktop-widgets .desktop-widget {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--widget-padding);
+  border-radius: 20px;
+  border-color: #cae4ff45;
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+  box-shadow: inset 0 1px #ffffff26, 0 7px 24px #08142640;
 }
+
+.desktop .weather-widget { background: linear-gradient(150deg,#4c739ac9,#203c59e8); }
+.desktop .battery-widget { background: linear-gradient(150deg,#344f70bd,#16283de8); }
+.desktop .calendar-widget { background: linear-gradient(150deg,#354e70bf,#1b2c47e8); }
+.desktop .desktop-widgets .notes-widget { border-color: #ffe9b16b; }
+
+.desktop .desktop-widget .widget-handle {
+  min-height: 32px;
+  margin-block-end: 8px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 8px;
+  background: #06132638;
+  font-size: .76rem;
+  line-height: 1.2;
+}
+
+.desktop .notes-widget .widget-handle { background: #694c161a; }
+.desktop .spotify-widget .widget-handle { margin-block-end: 0; }
+.desktop .desktop-widget .widget-handle > span[aria-hidden="true"]:last-child { flex: none; }
+.desktop .desktop-widget .widget-handle:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.desktop .desktop-widget .widget-handle:focus-visible { outline: 2px solid currentColor; }
+
+.desktop .weather-current { margin: 0 0 8px; }
+.desktop .weather-current strong { font-size: clamp(1.65rem, 4vw, 2.45rem); }
+.desktop .weather-current > div { min-width: 0; }
+.desktop .weather-hours > span {
+  padding-block: 4px;
+  border-radius: 6px;
+  background: #06132638;
+}
+
+.desktop .battery-ring { width: 34px; height: 34px; margin: 0; }
+.desktop .battery-ring span { width: 27px; height: 27px; }
+.desktop .battery-ring svg { width: 17px; height: 17px; }
+.desktop #widget-battery { margin-top: 5px; font-size: clamp(1.45rem, 3.6vw, 1.9rem); }
+.desktop .battery-widget small { margin-top: 3px; line-height: 1.3; }
+
+.desktop .calendar-layout { gap: 10px; }
+.desktop #widget-time { font-size: clamp(1.35rem, 3vw, 2.15rem); }
+.desktop .calendar-layout td[aria-current="date"] { background: #2667b2; }
+.desktop .notes-widget h2 { margin-top: 0; }
+
+@media (min-width: 660px) {
+  .desktop .desktop-widgets {
+    grid-template-columns: repeat(5,minmax(0,min(145px,calc((100% - 48px) / 5))));
+    grid-template-rows: auto auto auto;
+  }
+  .desktop .desktop-widgets .calendar-widget { grid-column: 1 / 4; grid-row: 2; min-height: 0; }
+  .desktop .desktop-widgets .notes-widget { grid-column: 1 / 4; grid-row: 3; }
+  .desktop .desktop-widgets .spotify-widget { grid-column: 4 / 6; grid-row: 1 / 4; }
+}
+
 @media (max-width: 659px) {
-  .desktop-widgets .notes-widget { grid-column: 1 / 4; width: min(100%,450px); }
-  .desktop-widgets .weather-widget { grid-row: 2; grid-column: 1 / 3; }
-  .desktop-widgets .battery-widget { grid-row: 2; grid-column: 3; }
-  .desktop-widgets .calendar-widget { grid-row: 3; }
-  .desktop-widgets .spotify-widget { grid-row: 4; }
-  .desktop-widgets :is(.weather-widget,.battery-widget,.calendar-widget) { min-height: 112px; }
+  .desktop .desktop-widgets .notes-widget { grid-column: 1 / 4; grid-row: 4; width: 100%; }
+  .desktop .desktop-widgets .weather-widget { grid-column: 1 / 3; grid-row: 1; }
+  .desktop .desktop-widgets .battery-widget { grid-column: 3; grid-row: 1; }
+  .desktop .desktop-widgets .calendar-widget { grid-row: 2; }
+  .desktop .desktop-widgets .spotify-widget { grid-row: 3; }
+  .desktop .desktop-widgets :is(.weather-widget,.battery-widget,.calendar-widget) { min-height: 0; }
+  .desktop .battery-widget .widget-handle { padding-inline: 3px; gap: 2px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .desktop .desktop-widgets .desktop-widget {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .desktop .desktop-widgets :is(.weather-widget,.battery-widget,.calendar-widget,.spotify-widget) { background: #233952; }
+  .desktop .desktop-widgets .notes-widget { background: #fff0bf; }
+  .desktop.cc-dark .desktop-widgets .notes-widget { background: #3c3020; }
 }
 
 /* Avatar branding and portfolio welcome screen. */
