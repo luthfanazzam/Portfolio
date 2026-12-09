@@ -68,18 +68,18 @@
 .case-study :is(.reg-section-head, .reg-iteration-title) > :is(p, h3) { margin: 0; max-width: 70ch; }
 .case-study :is(.reg-label, .bksa-section-label, .bksa-editorial-label) { margin-bottom: 8px; }
 .case-study :is(.study-overview, .work-detail-intro, .reg-editorial, .reg-wide-section, .reg-testing, .reg-sources,
-  .bksa-editorial, .bksa-symbol-notes, .bksa-closing, .invite-brand-idea) :is(h1,h2,h3,h4) {
+  .bksa-editorial, .bksa-symbol-notes, .bksa-closing, .invite-brand-idea) :is(h1,h2,h3,h4):where(:not(.tb-mini-app *)) {
   color: var(--case-ink);
   font-weight: 650;
 }
 .case-study :is(.study-overview, .reg-editorial, .reg-wide-section, .reg-testing, .reg-sources,
-  .bksa-editorial, .bksa-closing, .invite-brand-idea) h2 {
+  .bksa-editorial, .bksa-closing, .invite-brand-idea) h2:where(:not(.tb-mini-app *)) {
   font-size: clamp(1.3rem, 3.3vw, 2.1rem);
   line-height: 1.2;
   letter-spacing: -.035em;
 }
 .case-study :is(.study-overview, .reg-editorial, .reg-wide-section, .reg-testing, .reg-sources,
-  .bksa-editorial, .bksa-symbol-notes, .bksa-closing, .invite-brand-idea) :is(p,ol,summary,figcaption),
+  .bksa-editorial, .bksa-symbol-notes, .bksa-closing, .invite-brand-idea) :is(p,ol,summary,figcaption):where(:not(.tb-mini-app *)),
 .case-study :is(.bksa-credit, .invite-by, .reg-cohort-top > span, .reg-result-numbers span,
   .reg-result-numbers small, .reg-score small, .reg-task-heading > span, .reg-branch-label,
   .reg-iteration-title > span, .reg-finding-list article > span, .reg-finding-list small,
