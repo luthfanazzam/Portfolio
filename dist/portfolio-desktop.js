@@ -203,23 +203,24 @@
     return link;
   }
 
-  function showDockGallery(items, index) {
+  function collectionPreview(name, entries, index, previewClass, previewLabel) {
     let layout = content.querySelector('.gallery-browser');
     if (!layout) {
       layout = element('div', 'gallery-browser');
+      layout.dataset.collection = name;
       const rail = element('nav', 'gallery-rail');
-      rail.setAttribute('aria-label', 'Playground designs');
-      for (const item of items) {
-        const link = routeLink('/playground/' + item.id + '/', '', 'gallery-thumbnail');
+      rail.setAttribute('aria-label', name);
+      for (const entry of entries) {
+        const link = routeLink(entry.path, '', 'gallery-thumbnail');
         const image = element('img');
-        image.src = asset(item.src);
+        image.src = asset(entry.thumbnail);
         image.alt = '';
         image.loading = 'lazy';
-        link.append(image, element('span', '', item.title));
+        link.append(image, element('span', '', entry.title));
         rail.append(link);
       }
-      const preview = element('section', 'gallery-preview');
-      preview.setAttribute('aria-label', 'Image preview');
+      const preview = element('section', previewClass);
+      preview.setAttribute('aria-label', previewLabel);
       layout.append(rail, preview);
       content.replaceChildren(layout);
     }
@@ -229,7 +230,42 @@
       if (position === index) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+    thumbnails[index].scrollIntoView({block: 'nearest', inline: 'nearest'});
+    return layout.lastElementChild;
+  }
 
+  async function showDockWork(id, version) {
+    setPageTitle('Selected Work');
+    const loading = element('p', 'status', 'Loading projects…');
+    loading.setAttribute('role', 'status');
+    if (!content.querySelector('.gallery-browser')) content.append(loading);
+    const projects = await projectData;
+    if (version !== renderVersion) return;
+    if (!projects?.length) {
+      const fallback = element('a', '', 'Open Work page');
+      fallback.href = hosted('/work/');
+      loading.replaceChildren('Projects are temporarily unavailable. ', fallback);
+      return;
+    }
+
+    const index = Math.max(0, projects.findIndex(project => project.slug === id));
+    const entries = projects.map(project => ({
+      path: '/work/' + project.slug + '/',
+      thumbnail: artwork[project.id][0],
+      title: project.title
+    }));
+    const preview = collectionPreview('Selected Work projects', entries, index, 'app-content', 'Project details');
+    content.classList.add('has-frame');
+    showDocument(entries[index].path, entries[index].title, preview);
+  }
+
+  function showDockGallery(items, index) {
+    const entries = items.map(item => ({
+      path: '/playground/' + item.id + '/',
+      thumbnail: item.src,
+      title: item.title
+    }));
+    const preview = collectionPreview('Playground designs', entries, index, 'gallery-preview', 'Image preview');
     const item = items[index];
     const figure = element('figure', 'gallery-preview-figure');
     const caption = element('figcaption', 'gallery-preview-caption');
@@ -239,10 +275,8 @@
     image.addEventListener('error', () => image.replaceWith(element('p', 'status', 'The design image could not load.')));
     image.src = asset(item.src);
     figure.append(caption, image);
-    const preview = layout.querySelector('.gallery-preview');
     preview.replaceChildren(figure);
     preview.scrollTop = 0;
-    thumbnails[index].scrollIntoView({block: 'nearest', inline: 'nearest'});
   }
 
   async function showGallery(id, version) {
@@ -301,8 +335,8 @@
     }
   }
 
-  function showDocument(path, name) {
-    setPageTitle(name);
+  function showDocument(path, name, target = content) {
+    if (target === content) setPageTitle(name);
     const frame = element('iframe', 'case-frame');
     frame.title = name;
     const loading = element('p', 'status document-loading', 'Loading ' + name + '…');
@@ -319,8 +353,8 @@
       if (revision) query.set('v', revision);
       frame.src = hosted(path) + '?' + query;
     }
-    content.classList.add('has-frame');
-    content.replaceChildren(loading, frame);
+    target.classList.add('has-frame');
+    target.replaceChildren(loading, frame);
   }
 
   async function render() {
@@ -330,15 +364,19 @@
     galleryControls.hidden = true;
     content.classList.remove('has-frame');
     const [, section, id] = route.split('/');
-    const dockGallery = section === 'playground' && sidebar.hidden;
-    if (!dockGallery || !content.querySelector('.gallery-browser')) {
+    const dockCollection = sidebar.hidden && (section === 'playground' || section === 'work');
+    const collectionName = section === 'work' ? 'Selected Work projects' : 'Playground designs';
+    const activeCollection = content.querySelector('.gallery-browser')?.dataset.collection;
+    if (!dockCollection || activeCollection !== collectionName) {
       content.replaceChildren();
       content.scrollTop = 0;
     }
-    app.dataset.view = id && !dockGallery ? (section === 'work' ? 'case' : 'design') : section || 'overview';
+    app.dataset.view = id && !dockCollection ? (section === 'work' ? 'case' : 'design') : section || 'overview';
     if (route === '/') {
       setPageTitle('Portfolio');
       content.append(overview.cloneNode(true));
+    } else if (section === 'work' && dockCollection) {
+      await showDockWork(id, version);
     } else if (route === '/work/') {
       await showWork(version);
     } else if (section === 'about') {
@@ -374,7 +412,7 @@
     appBody.style.gridTemplateColumns = showSidebar ? '' : 'minmax(0, 1fr)';
     route = next;
     const [, section, detail] = route.split('/');
-    backButton.hidden = !detail || (section !== 'work' && !(showSidebar && section === 'playground'));
+    backButton.hidden = !detail || !showSidebar || (section !== 'work' && section !== 'playground');
     backButton.disabled = false;
     showWindow(true);
     if (changed || !content.childElementCount) render();
