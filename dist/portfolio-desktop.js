@@ -307,6 +307,7 @@
     if (window.portfolioOffline) frame.srcdoc = window.portfolioOffline.document(path);
     else {
       const query = new URLSearchParams({ in: 'desktop' });
+      if (sidebar.hidden && path.startsWith('/work/')) query.set('case-nav', 'sidebar');
       if (revision) query.set('v', revision);
       frame.src = hosted(path) + '?' + query;
     }
