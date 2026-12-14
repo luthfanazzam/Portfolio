@@ -390,10 +390,10 @@ body:is(.reference-case,.tb-case) main.work-detail {
   .work-detail .work-detail-meta { grid-template-columns: minmax(0, 1fr); }
 }
 
-.work-detail.has-section-nav > .work-detail-nav a {
+:is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav a {
   gap: 9px;
 }
-.work-detail.has-section-nav > .work-detail-nav svg {
+:is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav svg {
   flex: 0 0 17px;
   width: 17px;
   height: 17px;
@@ -404,24 +404,24 @@ body:is(.reference-case,.tb-case) main.work-detail {
   stroke-linejoin: round;
   color: var(--case-accent);
 }
-.work-detail.has-section-nav > .work-detail-nav a[aria-current="location"] {
+:is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav a[aria-current="location"] {
   background: var(--case-hover);
   color: var(--case-accent);
 }
 
-@media (min-width: 700px) {
-  body:is(.reference-case,.tb-case) main.work-detail.has-section-nav {
+@media (min-width: 620px) {
+  body:is(.reference-case,.tb-case) :is(.work-detail.has-section-nav, .work-detail .has-section-nav) {
     display: grid;
     grid-template-columns: clamp(132px, 20vw, 176px) minmax(0, 1fr);
     column-gap: clamp(12px, 2vw, 24px);
     align-items: start;
   }
-  main.work-detail.has-section-nav > :not(.work-detail-nav) {
+  :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > :not(.work-detail-nav) {
     grid-column: 2;
     min-width: 0;
     width: 100%;
   }
-  body:is(.reference-case,.tb-case) main.work-detail.has-section-nav > .work-detail-nav {
+  body:is(.reference-case,.tb-case) :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav {
     grid-column: 1;
     grid-row: 1 / span var(--case-nav-rows);
     position: sticky;
@@ -433,7 +433,7 @@ body:is(.reference-case,.tb-case) main.work-detail {
     overflow-y: auto;
     margin: 0;
   }
-  .work-detail.has-section-nav > .work-detail-nav a {
+  :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav a {
     min-height: 40px;
     white-space: normal;
   }
