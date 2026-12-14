@@ -2941,3 +2941,88 @@ html.portfolio-embedded[data-portfolio-view="contact"] {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
+
+/* Frosted window material shared by the workspace and its popups. */
+:root {
+  --popup-glass: linear-gradient(152deg, #f3f8ffb8, #c8d8e99e 64%, #e7edf4ad);
+  --popup-film: linear-gradient(160deg, #ffffff35, #d4e5f426 68%, #b9d0e125);
+  --popup-menu: linear-gradient(155deg, #f4f8ffed, #dce9f6c4);
+  --popup-edge: #ffffffa3;
+  --popup-ink: #172b3d;
+  --popup-light: #ffffff4f;
+  --popup-shadow: inset 0 1px var(--popup-light), 0 20px 52px #10243b45;
+  --popup-blur: blur(34px) saturate(138%);
+}
+
+.desktop.cc-dark,
+html.portfolio-dark {
+  --popup-glass: linear-gradient(152deg, #293e58cf, #13253bd1 72%, #192a40c9);
+  --popup-film: linear-gradient(160deg, #9abce41c, #5a7caa0c 68%, #11213a25);
+  --popup-menu: linear-gradient(155deg, #283d55ef, #101e30dc);
+  --popup-edge: #bfdaff50;
+  --popup-ink: #edf5ff;
+  --popup-light: #c9dfff30;
+}
+
+.desktop .app-window,
+.desktop.cc-dark .app-window {
+  background: var(--popup-glass);
+  border-color: var(--popup-edge);
+  box-shadow: var(--popup-shadow);
+  -webkit-backdrop-filter: var(--popup-blur);
+  backdrop-filter: var(--popup-blur);
+}
+
+.desktop .app-window :is(.app-main,.app-titlebar,.app-toolbar,.sidebar),
+.desktop.cc-dark .app-window :is(.app-main,.app-titlebar,.app-toolbar,.sidebar) {
+  background: var(--popup-film);
+}
+.desktop .app-window :is(.app-titlebar,.app-toolbar,.sidebar) {
+  border-color: var(--popup-edge);
+  box-shadow: inset 0 1px var(--popup-light);
+}
+
+.desktop .system-bar :is(.system-menu, #desktop-controls),
+.desktop.cc-dark .system-bar :is(.system-menu, #desktop-controls),
+.desktop #search-panel[open] {
+  background: var(--popup-menu);
+  color: var(--popup-ink);
+  border-color: var(--popup-edge);
+  box-shadow: var(--popup-shadow);
+  text-shadow: none;
+  -webkit-backdrop-filter: var(--popup-blur);
+  backdrop-filter: var(--popup-blur);
+}
+
+.desktop #launchpad::backdrop {
+  background: linear-gradient(160deg, #263f5a84, #142740a8);
+  -webkit-backdrop-filter: var(--popup-blur);
+  backdrop-filter: var(--popup-blur);
+}
+.desktop.cc-dark #launchpad::backdrop {
+  background: linear-gradient(160deg, #243a587a, #0b172abe);
+}
+
+html.portfolio-embedded,
+html.portfolio-embedded body,
+html.portfolio-embedded body:is(.reference-case,.tb-case) main.work-detail {
+  background: transparent !important;
+}
+
+.portfolio-embedded :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav {
+  background: var(--popup-film);
+}
+
+:is(.reference-case,.tb-case) dialog[open] {
+  background: var(--popup-menu) !important;
+  color: var(--popup-ink);
+  border: 1px solid var(--popup-edge);
+  box-shadow: var(--popup-shadow);
+  -webkit-backdrop-filter: var(--popup-blur);
+  backdrop-filter: var(--popup-blur);
+}
+:is(.reference-case,.tb-case) dialog::backdrop {
+  background: #10243b75;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
