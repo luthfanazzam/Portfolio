@@ -3091,3 +3091,21 @@ html.portfolio-embedded[data-portfolio-view="case"] body:is(.reference-case,.tb-
 
 .work-page .work-collection + .work-collection { margin-block-start: var(--portfolio-content-gutter); }
 .work-page .work-collection .section-heading h3 { margin: 0 0 8px; color: var(--gallery-ink); font-size: 1rem; }
+
+/* Let framed views share the desktop window material above the content. */
+.desktop .app-window:is([data-view="contact"], [data-view="case"]) .case-frame {
+  background: transparent;
+}
+
+html.portfolio-embedded :is(.contact-heading, .work-detail .work-detail-intro) {
+  background: var(--popup-film);
+}
+
+@media (max-width: 760px) {
+  html.portfolio-embedded[data-portfolio-view="case"] body:is(.reference-case,.tb-case) .work-detail .work-detail-nav {
+    background: var(--popup-menu);
+    border-color: var(--popup-edge);
+    -webkit-backdrop-filter: var(--popup-blur);
+    backdrop-filter: var(--popup-blur);
+  }
+}
