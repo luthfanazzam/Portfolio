@@ -377,7 +377,7 @@
     galleryControls.hidden = true;
     content.classList.remove('has-frame');
     const [, section, id] = route.split('/');
-    const dockCollection = sidebar.hidden && (section === 'playground' || section === 'work');
+    const dockCollection = sidebar.hidden && (section === 'playground' || (section === 'work' && Boolean(id)));
     const collectionName = section === 'work' ? 'Selected Work projects' : 'Playground designs';
     const activeCollection = content.querySelector('.gallery-browser')?.dataset.collection;
     if (!dockCollection || activeCollection !== collectionName) {
@@ -430,7 +430,7 @@
       history.pushState({portfolioSidebar: showSidebar}, '', url);
     }
     const [, section, detail] = route.split('/');
-    backButton.hidden = !detail || !showSidebar || (section !== 'work' && section !== 'playground');
+    backButton.hidden = !detail || (section !== 'work' && !(section === 'playground' && showSidebar));
     backButton.disabled = false;
     showWindow(true);
     if (changed || !content.childElementCount) render();
