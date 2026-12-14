@@ -2006,9 +2006,6 @@ body.desktop::before {
   margin-inline: auto;
   padding: clamp(16px,4cqw,38px);
 }
-.desktop.cc-dark [data-view="about"] .app-main {
-  background: linear-gradient(155deg,#25374e,#1a283a);
-}
 .desktop.cc-dark .about-profile {
   --about-row: #ffffff0d;
   --about-rule: #c5ddff2b;
@@ -2946,7 +2943,8 @@ html.portfolio-embedded[data-portfolio-view="contact"] {
 :root {
   --popup-glass: linear-gradient(152deg, #f3f8ffb8, #c8d8e99e 64%, #e7edf4ad);
   --popup-film: linear-gradient(160deg, #ffffff35, #d4e5f426 68%, #b9d0e125);
-  --popup-menu: linear-gradient(155deg, #f4f8ffed, #dce9f6c4);
+  --popup-content: var(--popup-film);
+  --popup-menu: var(--popup-content), var(--popup-glass);
   --popup-edge: #ffffffa3;
   --popup-ink: #172b3d;
   --popup-light: #ffffff4f;
@@ -2958,7 +2956,7 @@ html.portfolio-embedded[data-portfolio-view="contact"] {
 html.portfolio-dark {
   --popup-glass: linear-gradient(152deg, #293e58cf, #13253bd1 72%, #192a40c9);
   --popup-film: linear-gradient(160deg, #9abce41c, #5a7caa0c 68%, #11213a25);
-  --popup-menu: linear-gradient(155deg, #283d55ef, #101e30dc);
+  --popup-content: linear-gradient(155deg, #25374e, #1a283a);
   --popup-edge: #bfdaff50;
   --popup-ink: #edf5ff;
   --popup-light: #c9dfff30;
@@ -2973,9 +2971,13 @@ html.portfolio-dark {
   backdrop-filter: var(--popup-blur);
 }
 
-.desktop .app-window :is(.app-main,.app-titlebar,.app-toolbar,.sidebar),
-.desktop.cc-dark .app-window :is(.app-main,.app-titlebar,.app-toolbar,.sidebar) {
+.desktop .app-window :is(.app-titlebar,.app-toolbar,.sidebar),
+.desktop.cc-dark .app-window :is(.app-titlebar,.app-toolbar,.sidebar) {
   background: var(--popup-film);
+}
+.desktop .app-window .app-main,
+.desktop.cc-dark .app-window .app-main {
+  background: var(--popup-content);
 }
 .desktop .app-window :is(.app-titlebar,.app-toolbar,.sidebar) {
   border-color: var(--popup-edge);
@@ -2995,12 +2997,12 @@ html.portfolio-dark {
 }
 
 .desktop #launchpad::backdrop {
-  background: linear-gradient(160deg, #263f5a84, #142740a8);
+  background: linear-gradient(155deg, #25374edb, #1a283ae8);
   -webkit-backdrop-filter: var(--popup-blur);
   backdrop-filter: var(--popup-blur);
 }
 .desktop.cc-dark #launchpad::backdrop {
-  background: linear-gradient(160deg, #243a587a, #0b172abe);
+  background: linear-gradient(155deg, #25374ee8, #1a283af2);
 }
 
 html.portfolio-embedded,
