@@ -51,6 +51,7 @@
     }).catch(() => null);
   const galleryData = loadJSON('/playground-items.json').catch(() => null);
   let route = '/';
+  let portfolioMode = true;
   let renderVersion = 0;
   let currentGallery = [];
   let drag;
@@ -114,7 +115,7 @@
   function refreshNavigation() {
     const section = route === '/' ? '/' : '/' + route.split('/')[1] + '/';
     for (const link of document.querySelectorAll('.sidebar a[data-route],.dock a[data-route],.system-nav a[data-route]')) {
-      const activeSection = !sidebar.hidden && !sidebar.contains(link) ? '/' : section;
+      const activeSection = portfolioMode && !sidebar.contains(link) ? '/' : section;
       if (link.dataset.route === activeSection) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
@@ -356,22 +357,24 @@
     }
   }
 
-  function navigate(target, inPortfolio = !sidebar.hidden, record = true) {
+  function navigate(target, inPortfolio = portfolioMode, record = true) {
     if (locked) return;
     const next = cleanPath(target);
-    const showSidebar = next === '/' || inPortfolio;
-    const modeChanged = sidebar.hidden === showSidebar;
-    const changed = next !== route || modeChanged;
-    if (modeChanged) setExpanded(false);
+    const [, section, detail] = next.split('/');
+    const nextPortfolioMode = next === '/' || inPortfolio;
+    const showSidebar = nextPortfolioMode && !(section === 'work' && detail);
+    const sidebarChanged = sidebar.hidden === showSidebar;
+    const changed = next !== route || portfolioMode !== nextPortfolioMode || sidebarChanged;
+    if (sidebarChanged) setExpanded(false);
+    portfolioMode = nextPortfolioMode;
     sidebar.hidden = !showSidebar;
     appBody.style.gridTemplateColumns = showSidebar ? '' : 'minmax(0, 1fr)';
     route = next;
     if (record && changed) {
       const url = new URL(location.href);
       url.hash = next === '/' ? '' : next;
-      history.pushState({portfolioSidebar: showSidebar}, '', url);
+      history.pushState({portfolioSidebar: portfolioMode}, '', url);
     }
-    const [, section, detail] = route.split('/');
     backButton.hidden = !detail || (section !== 'work' && !(section === 'playground' && showSidebar));
     backButton.disabled = false;
     showWindow(true);
@@ -438,7 +441,7 @@
     if (search.open) search.close();
     if (launchpad.open) launchpad.close();
     const opensStandalone = Boolean(link.closest('.dock,.system-nav,.launchpad-grid'));
-    navigate(link.dataset.route, !opensStandalone && !sidebar.hidden);
+    navigate(link.dataset.route, !opensStandalone && portfolioMode);
   });
   for (const link of document.querySelectorAll('a[data-route]')) {
     link.href = locationFor(link.dataset.route);
@@ -452,7 +455,8 @@
     }
   });
   backButton.addEventListener('click', () => {
-    navigate(route.startsWith('/playground/') ? '/playground/' : '/work/');
+    if (route.startsWith('/playground/')) navigate('/playground/');
+    else navigate(portfolioMode ? '/' : '/work/');
   });
   previousDesign.addEventListener('click', () => stepGallery(-1));
   nextDesign.addEventListener('click', () => stepGallery(1));
