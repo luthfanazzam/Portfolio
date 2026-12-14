@@ -2957,6 +2957,7 @@ html.portfolio-dark {
   --popup-glass: linear-gradient(152deg, #293e58cf, #13253bd1 72%, #192a40c9);
   --popup-film: linear-gradient(160deg, #9abce41c, #5a7caa0c 68%, #11213a25);
   --popup-content: linear-gradient(155deg, #25374e, #1a283a);
+  --popup-menu: var(--popup-content);
   --popup-edge: #bfdaff50;
   --popup-ink: #edf5ff;
   --popup-light: #c9dfff30;
