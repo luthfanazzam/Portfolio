@@ -445,3 +445,20 @@ body:is(.reference-case,.tb-case) main.work-detail {
     max-height: calc(100dvh - 104px);
   }
 }
+
+/* Match the navigation bar to the width of the case content. */
+body:is(.reference-case,.tb-case) main.work-detail .work-detail-nav {
+  inline-size: 100%;
+}
+
+body:is(.reference-case,.tb-case) main.work-detail .work-detail-nav:not(.has-section-nav > .work-detail-nav) {
+  gap: 4px;
+  padding: 6px;
+}
+
+.work-detail .work-detail-nav:not(.has-section-nav > .work-detail-nav) a {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 40px;
+  text-align: center;
+}
