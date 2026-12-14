@@ -485,3 +485,32 @@ body:is(.reference-case,.tb-case) main.work-detail .work-detail-nav:not(.has-sec
 @media (max-width: 1024px) {
   .work-detail { --case-sidebar-width: 170px; }
 }
+
+@media (min-width: 620px) {
+  .portfolio-embedded body:is(.reference-case,.tb-case) main.work-detail:is(.has-section-nav, :has(.has-section-nav)) {
+    width: 100%;
+    max-width: none;
+    padding: 0 var(--case-gutter) 0 0;
+  }
+
+  .portfolio-embedded .work-detail .has-section-nav,
+  .portfolio-embedded .work-detail.has-section-nav {
+    min-height: 100dvh;
+  }
+
+  .portfolio-embedded body:is(.reference-case,.tb-case) :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav {
+    top: 0;
+    height: 100dvh;
+    max-height: none;
+    padding: 20px 13px 16px;
+    border: 0;
+    border-inline-end: 1px solid var(--case-line);
+    border-radius: 0;
+    background: linear-gradient(158deg, var(--case-panel), var(--case-hover));
+    box-shadow: none;
+  }
+
+  .portfolio-embedded :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-intro {
+    margin-block-start: var(--case-gutter);
+  }
+}
