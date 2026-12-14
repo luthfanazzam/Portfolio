@@ -3004,12 +3004,11 @@ html.portfolio-dark {
 }
 
 html.portfolio-embedded,
-html.portfolio-embedded body,
-html.portfolio-embedded body:is(.reference-case,.tb-case) main.work-detail {
+html.portfolio-embedded[data-portfolio-view] :is(body, #case-main, .tb-case-main) {
   background: transparent !important;
 }
 
-.portfolio-embedded :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav {
+html.portfolio-embedded[data-portfolio-view="case"] body:is(.reference-case,.tb-case) :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav {
   background: var(--popup-film);
 }
 
