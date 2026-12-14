@@ -2910,3 +2910,34 @@ html body:is(.reference-case,.tb-case) main.work-detail:is(#case-main, .tb-case-
 html.portfolio-embedded[data-portfolio-view="contact"] {
   scrollbar-gutter: stable both-edges;
 }
+
+/* Fit the image and caption inside the Playground preview window. */
+.desktop [data-view="design"] #app-content {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.desktop [data-view="design"] .gallery-focus {
+  --preview-inset: clamp(8px, 2cqw, 18px);
+  block-size: calc(100% - 2 * var(--preview-inset));
+  min-block-size: 0;
+  margin-block: var(--preview-inset);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-content: stretch;
+  gap: clamp(6px, 1.25cqw, 12px);
+  padding: var(--preview-inset);
+}
+
+.desktop [data-view="design"] .gallery-focus img {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: none;
+  object-fit: contain;
+}
+
+.desktop [data-view="design"] .gallery-focus figcaption {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
