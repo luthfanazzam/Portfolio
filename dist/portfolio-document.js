@@ -62,6 +62,48 @@
   icons.Evaluation = icons.Readiness;
 
   const main = nav.parentElement;
+
+  const projects = [
+    ['astra-account-registration', 'Astra Account Registration'],
+    ['daihatsu-booking-service', 'Daihatsu Booking Service'],
+    ['teman-bicaramu', 'Teman Bicaramu'],
+    ['bksa-logo-design', 'BKSA Astra'],
+    ['invite-logo-design', 'INVITE by airsys'],
+  ];
+  const slug = location.pathname.split('/').filter(Boolean).at(-1);
+  const index = projects.findIndex(project => project[0] === slug);
+  if (index !== -1) {
+    const section = document.createElement('nav');
+    section.className = 'case-pagination';
+    section.setAttribute('aria-label', 'More case studies');
+    const base = document.documentElement.dataset.portfolioBase ?? '';
+    for (const [offset, relation, text, arrow] of [
+      [-1, 'prev', 'Previous case study', '←'],
+      [1, 'next', 'Next case study', '→'],
+    ]) {
+      const project = projects[index + offset];
+      if (!project) continue;
+      const link = document.createElement('a');
+      link.href = base + '/work/' + project[0] + '/';
+      link.rel = relation;
+      const icon = document.createElement('span');
+      icon.className = 'case-pagination-arrow';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = arrow;
+      const copy = document.createElement('span');
+      const label = document.createElement('span');
+      label.className = 'case-pagination-label';
+      label.textContent = text;
+      const title = document.createElement('strong');
+      title.textContent = project[1];
+      copy.append(label, title);
+      link.append(icon, copy);
+      section.append(link);
+    }
+    main.append(section);
+    nav.closest('.work-detail').classList.add('has-case-pagination');
+  }
+
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   for (const link of links) {
