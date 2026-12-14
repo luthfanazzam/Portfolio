@@ -85,6 +85,13 @@
     sections.forEach((section, index) => {
       if (section && section.getBoundingClientRect().top <= 132) current = index;
     });
+    const linkedIndex = links.findIndex(link => link.hash === location.hash);
+    const linkedSection = sections[linkedIndex];
+    if (linkedSection) {
+      const top = linkedSection.getBoundingClientRect().top;
+      if (top > 132 && top <= window.innerHeight * .6) current = linkedIndex;
+    }
+
     links.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -102,6 +109,7 @@
 
   window.addEventListener('scroll', queueUpdate, {passive: true});
   window.addEventListener('hashchange', queueUpdate);
+  window.addEventListener('load', queueUpdate, true);
   window.addEventListener('resize', queueUpdate);
   queueUpdate();
 })();
