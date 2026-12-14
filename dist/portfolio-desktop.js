@@ -37,13 +37,6 @@
     ['artefact-review', 'astra-account-registration'], ['willow-ash', 'daihatsu-booking-service'],
     ['frame-festival', 'bksa-logo-design'], ['fern-quarterly', 'invite-logo-design']
   ]);
-  const artwork = {
-    registration: ['/assets/registration/account-choice-current.png', '/assets/registration/account-choice-mobile.png'],
-    booking: ['/assets/booking/outlet-list.png', '/assets/booking/booking-mobile.png'],
-    teman: ['/assets/teman-bicaramu/home.png', '/assets/teman-bicaramu/review.png'],
-    bksa: ['/assets/bksa-logo-original.png'],
-    invite: ['/assets/invite-logo-original.png']
-  };
   const workOrder = ['registration', 'booking', 'teman', 'bksa', 'invite'];
   const loadJSON = async path => {
     if (window.portfolioOffline) return window.portfolioOffline.data[path];
@@ -142,26 +135,6 @@
     return section;
   }
 
-  function projectArtwork(project) {
-    const art = element('div', 'project-art project-art-' + project.id);
-    const images = artwork[project.id];
-    const logoTile = images.length === 1 ? element('span', 'project-logo-mark') : null;
-    const imageGroup = logoTile ? element('span', 'project-logo-crop') : art;
-    for (const path of images) {
-      const img = element('img');
-      img.src = asset(path);
-      img.alt = '';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      imageGroup.append(img);
-    }
-    if (logoTile) {
-      logoTile.append(imageGroup);
-      art.append(logoTile);
-    }
-    return art;
-  }
-
   function projectCard(project) {
     const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
     const label = element('div', 'project-label');
@@ -220,15 +193,11 @@
       rail.setAttribute('aria-label', name);
       for (const entry of entries) {
         const link = routeLink(entry.path, '', 'gallery-thumbnail');
-        if (entry.project) {
-          link.append(projectArtwork(entry.project));
-        } else {
-          const image = element('img');
-          image.src = asset(entry.thumbnail);
-          image.alt = '';
-          image.loading = 'lazy';
-          link.append(image);
-        }
+        const image = element('img');
+        image.src = asset(entry.thumbnail);
+        image.alt = '';
+        image.loading = 'lazy';
+        link.append(image);
         link.append(element('span', '', entry.title));
         rail.append(link);
       }
@@ -245,31 +214,6 @@
     });
     thumbnails[index].scrollIntoView({block: 'nearest', inline: 'nearest'});
     return layout.lastElementChild;
-  }
-
-  async function showDockWork(id, version) {
-    setPageTitle('Selected Work');
-    const loading = element('p', 'status', 'Loading projects…');
-    loading.setAttribute('role', 'status');
-    if (!content.querySelector('.gallery-browser')) content.append(loading);
-    const projects = await projectData;
-    if (version !== renderVersion) return;
-    if (!projects?.length) {
-      const fallback = element('a', '', 'Open Work page');
-      fallback.href = hosted('/work/');
-      loading.replaceChildren('Projects are temporarily unavailable. ', fallback);
-      return;
-    }
-
-    const index = Math.max(0, projects.findIndex(project => project.slug === id));
-    const entries = projects.map(project => ({
-      path: '/work/' + project.slug + '/',
-      project,
-      title: project.title
-    }));
-    const preview = collectionPreview('Selected Work projects', entries, index, 'app-content', 'Project details');
-    content.classList.add('has-frame');
-    showDocument(entries[index].path, entries[index].title, preview);
   }
 
   function showDockGallery(items, index) {
@@ -348,8 +292,8 @@
     }
   }
 
-  function showDocument(path, name, target = content) {
-    if (target === content) setPageTitle(name);
+  function showDocument(path, name) {
+    setPageTitle(name);
     const frame = element('iframe', 'case-frame');
     frame.title = name;
     const loading = element('p', 'status document-loading', 'Loading ' + name + '…');
@@ -366,8 +310,8 @@
       if (revision) query.set('v', revision);
       frame.src = hosted(path) + '?' + query;
     }
-    target.classList.add('has-frame');
-    target.replaceChildren(loading, frame);
+    content.classList.add('has-frame');
+    content.replaceChildren(loading, frame);
   }
 
   async function render() {
@@ -377,10 +321,9 @@
     galleryControls.hidden = true;
     content.classList.remove('has-frame');
     const [, section, id] = route.split('/');
-    const dockCollection = sidebar.hidden && (section === 'playground' || (section === 'work' && Boolean(id)));
-    const collectionName = section === 'work' ? 'Selected Work projects' : 'Playground designs';
+    const dockCollection = sidebar.hidden && section === 'playground';
     const activeCollection = content.querySelector('.gallery-browser')?.dataset.collection;
-    if (!dockCollection || activeCollection !== collectionName) {
+    if (!dockCollection || activeCollection !== 'Playground designs') {
       content.replaceChildren();
       content.scrollTop = 0;
     }
@@ -388,8 +331,6 @@
     if (route === '/') {
       setPageTitle('Portfolio');
       content.append(overview.cloneNode(true));
-    } else if (section === 'work' && dockCollection) {
-      await showDockWork(id, version);
     } else if (route === '/work/') {
       await showWork(version);
     } else if (section === 'about') {
