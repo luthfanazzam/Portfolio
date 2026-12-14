@@ -390,13 +390,25 @@ body:is(.reference-case,.tb-case) main.work-detail {
   .work-detail .work-detail-meta { grid-template-columns: minmax(0, 1fr); }
 }
 
-:is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav a {
-  gap: 9px;
+.work-detail .work-detail-nav.has-section-icons {
+  gap: 5px;
 }
-:is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav svg {
-  flex: 0 0 17px;
-  width: 17px;
-  height: 17px;
+.work-detail .work-detail-nav.has-section-icons a {
+  min-height: 39px;
+  padding: 7px 10px;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: .84rem;
+}
+.work-detail .work-detail-nav.has-section-icons svg {
+  box-sizing: border-box;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--case-hover);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.65;
@@ -404,15 +416,23 @@ body:is(.reference-case,.tb-case) main.work-detail {
   stroke-linejoin: round;
   color: var(--case-accent);
 }
-:is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav a[aria-current="location"] {
+.work-detail .work-detail-nav.has-section-icons a[aria-current="location"] {
+  border-color: var(--case-line);
   background: var(--case-hover);
   color: var(--case-accent);
+  box-shadow: inset 0 1px #a7c3e33d;
+}
+@media (641px <= width <= 1024px) {
+  .work-detail .work-detail-nav.has-section-icons a { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  .work-detail .work-detail-nav.has-section-icons a { min-height: 42px; }
 }
 
 @media (min-width: 620px) {
   body:is(.reference-case,.tb-case) :is(.work-detail.has-section-nav, .work-detail .has-section-nav) {
     display: grid;
-    grid-template-columns: clamp(132px, 20vw, 176px) minmax(0, 1fr);
+    grid-template-columns: var(--case-sidebar-width, 208px) minmax(0, 1fr);
     column-gap: clamp(12px, 2vw, 24px);
     align-items: start;
   }
@@ -431,10 +451,10 @@ body:is(.reference-case,.tb-case) main.work-detail {
     align-items: stretch;
     max-height: calc(100dvh - 24px);
     overflow-y: auto;
+    padding: 10px 12px;
     margin: 0;
   }
   :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav a {
-    min-height: 40px;
     white-space: normal;
   }
 }
@@ -459,6 +479,9 @@ body:is(.reference-case,.tb-case) main.work-detail .work-detail-nav:not(.has-sec
 .work-detail .work-detail-nav:not(.has-section-nav > .work-detail-nav) a {
   flex: 1 1 auto;
   justify-content: center;
-  min-height: 40px;
   text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .work-detail { --case-sidebar-width: 170px; }
 }
