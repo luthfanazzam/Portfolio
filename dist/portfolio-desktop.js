@@ -185,63 +185,11 @@
     return link;
   }
 
-  function collectionPreview(name, entries, index, previewClass, previewLabel) {
-    let layout = content.querySelector('.gallery-browser');
-    if (!layout) {
-      layout = element('div', 'gallery-browser');
-      layout.dataset.collection = name;
-      const rail = element('nav', 'gallery-rail');
-      rail.setAttribute('aria-label', name);
-      for (const entry of entries) {
-        const link = routeLink(entry.path, '', 'gallery-thumbnail');
-        const image = element('img');
-        image.src = asset(entry.thumbnail);
-        image.alt = '';
-        image.loading = 'lazy';
-        link.append(image);
-        link.append(element('span', '', entry.title));
-        rail.append(link);
-      }
-      const preview = element('section', previewClass);
-      preview.setAttribute('aria-label', previewLabel);
-      layout.append(rail, preview);
-      content.replaceChildren(layout);
-    }
-
-    const thumbnails = [...layout.querySelectorAll('.gallery-thumbnail')];
-    thumbnails.forEach((link, position) => {
-      if (position === index) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-    thumbnails[index].scrollIntoView({block: 'nearest', inline: 'nearest'});
-    return layout.lastElementChild;
-  }
-
-  function showDockGallery(items, index) {
-    const entries = items.map(item => ({
-      path: '/playground/' + item.id + '/',
-      thumbnail: item.src,
-      title: item.title
-    }));
-    const preview = collectionPreview('Playground designs', entries, index, 'gallery-preview', 'Image preview');
-    const item = items[index];
-    const figure = element('figure', 'gallery-preview-figure');
-    const caption = element('figcaption', 'gallery-preview-caption');
-    caption.append(element('h1', '', item.title), element('p', '', item.description));
-    const image = element('img');
-    image.alt = item.title + ' interface design';
-    image.addEventListener('error', () => image.replaceWith(element('p', 'status', 'The design image could not load.')));
-    image.src = asset(item.src);
-    figure.append(caption, image);
-    preview.replaceChildren(figure);
-    preview.scrollTop = 0;
-  }
-
   async function showGallery(id, version) {
     setPageTitle('Playground');
     const loading = element('p', 'status', 'Loading gallery…');
     loading.setAttribute('role', 'status');
-    if (!content.querySelector('.gallery-browser')) content.append(loading);
+    content.append(loading);
     const items = await galleryData;
     if (version !== renderVersion) return;
     if (!items?.length) {
@@ -251,10 +199,6 @@
     }
     currentGallery = items;
     const index = items.findIndex(item => item.id === id);
-    if (sidebar.hidden) {
-      showDockGallery(items, Math.max(0, index));
-      return;
-    }
     if (id && index === -1) {
       loading.replaceChildren('This design could not be found. ', routeLink('/playground/', 'Browse all designs'));
       return;
@@ -323,13 +267,9 @@
     galleryControls.hidden = true;
     content.classList.remove('has-frame');
     const [, section, id] = route.split('/');
-    const dockCollection = sidebar.hidden && section === 'playground';
-    const activeCollection = content.querySelector('.gallery-browser')?.dataset.collection;
-    if (!dockCollection || activeCollection !== 'Playground designs') {
-      content.replaceChildren();
-      content.scrollTop = 0;
-    }
-    app.dataset.view = id && !dockCollection ? (section === 'work' ? 'case' : 'design') : section || 'overview';
+    content.replaceChildren();
+    content.scrollTop = 0;
+    app.dataset.view = id ? (section === 'work' ? 'case' : 'design') : section || 'overview';
     if (route === '/') {
       setPageTitle('Portfolio');
       content.append(overview.cloneNode(true));
@@ -375,11 +315,11 @@
       url.hash = next === '/' ? '' : next;
       history.pushState({portfolioSidebar: portfolioMode}, '', url);
     }
-    backButton.hidden = !detail || (section !== 'work' && !(section === 'playground' && showSidebar));
+    backButton.hidden = !detail || (section !== 'work' && section !== 'playground');
     backButton.disabled = false;
     showWindow(true);
     if (changed || !content.childElementCount) render();
-    if (!document.activeElement?.closest('.gallery-rail')) content.focus({preventScroll: true});
+    content.focus({preventScroll: true});
   }
 
   function stepGallery(step) {
@@ -601,7 +541,7 @@
         ? event.target.nextElementSibling ?? globalResults.firstElementChild
         : event.target.previousElementSibling ?? globalQuery;
       next?.focus();
-    } else if (!search.open && workspaceOpen && (app.dataset.view === 'design' || (sidebar.hidden && app.dataset.view === 'playground')) && !event.altKey && !event.metaKey && !event.ctrlKey) {
+    } else if (!search.open && workspaceOpen && app.dataset.view === 'design' && !event.altKey && !event.metaKey && !event.ctrlKey) {
       if (event.key === 'Escape' && app.dataset.view === 'design') navigate('/playground/');
       if (['ArrowLeft','ArrowRight'].includes(event.key) && !event.target.closest('input,select')) {
         event.preventDefault();
