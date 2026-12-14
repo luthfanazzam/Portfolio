@@ -33,7 +33,7 @@
 })();
 
 (() => {
-  const nav = document.querySelector('.work-detail > .work-detail-nav');
+  const nav = document.querySelector('.work-detail .work-detail-nav');
   if (!nav) return;
 
   const icons = {
