@@ -698,9 +698,8 @@
       startupProgress.hidden = true;
       unlockButton.disabled = false;
       document.body.classList.remove('is-locked');
-      showWindow(workspaceOpen);
-      if (workspaceOpen) content.focus({preventScroll: true});
-      else select('.dock [aria-current]')?.focus({preventScroll: true});
+      showWindow(true);
+      content.focus({preventScroll: true});
     }
     requestAnimationFrame(advance);
   });
