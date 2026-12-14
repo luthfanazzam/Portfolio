@@ -2899,3 +2899,14 @@ html body:is(.reference-case,.tb-case) main.work-detail:is(#case-main, .tb-case-
     margin-inline: auto;
   }
 }
+
+/* Use the same insets in the Dock's collection and profile windows. */
+.desktop #app-content > :is(.collection-overview, .about-profile),
+.portfolio-embedded[data-portfolio-view="contact"] .contact-main {
+  padding-block: var(--portfolio-content-gutter);
+}
+
+.desktop :is([data-view="work"], [data-view="playground"], [data-view="about"]) #app-content,
+html.portfolio-embedded[data-portfolio-view="contact"] {
+  scrollbar-gutter: stable both-edges;
+}
