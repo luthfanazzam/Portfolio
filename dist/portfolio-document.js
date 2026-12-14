@@ -33,7 +33,7 @@
 })();
 
 (() => {
-  if (new URLSearchParams(location.search).get('case-nav') !== 'sidebar') return;
+  const useSidebar = new URLSearchParams(location.search).get('case-nav') === 'sidebar';
 
   const nav = document.querySelector('.work-detail .work-detail-nav');
   if (!nav) return;
@@ -74,8 +74,11 @@
     link.prepend(svg);
   }
 
-  main.style.setProperty('--case-nav-rows', main.children.length - 1 || 1);
-  main.classList.add('has-section-nav');
+  nav.classList.add('has-section-icons');
+  if (useSidebar) {
+    main.style.setProperty('--case-nav-rows', main.children.length - 1 || 1);
+    main.classList.add('has-section-nav');
+  }
 
   function updateCurrentSection() {
     let current = -1;
