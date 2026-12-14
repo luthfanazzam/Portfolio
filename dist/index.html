@@ -11,7 +11,34 @@
 <link rel="preload" href="/assets/desktop-highlands-4k.jpg" as="image" media="(width >= 1000px)">
 <link rel="stylesheet" href="/portfolio-desktop.css">
 <script defer src="/portfolio-desktop.js"></script>
-<link rel="stylesheet" href="/portfolio-glass.css"></head>
+<link rel="stylesheet" href="/portfolio-glass.css"><style>
+@media (prefers-reduced-motion: no-preference) {
+  .about-workflow .practice-lens { animation: practice-scan 3.6s ease-in-out; }
+  .about-workflow .practice-route { animation: practice-trace 3.6s linear; }
+  .about-workflow .practice-target { animation: practice-focus 3.6s ease-out; }
+  .about-workflow .practice-signal { animation: practice-send 3.6s ease-in-out; }
+  @keyframes practice-scan {
+    0%, 100% { transform: translate(0,0); }
+    35% { transform: translate(-76px,-18px); }
+    68% { transform: translate(-42px,-3px); }
+  }
+  @keyframes practice-trace {
+    from { stroke-dashoffset: 48; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes practice-send {
+    0%, 24%, 76%, 100% { opacity: 0; }
+    25% { transform: translateX(0); }
+    38%, 64% { opacity: 1; }
+    75% { transform: translateX(49px); }
+  }
+  @keyframes practice-focus {
+    0%, 55%, 100% { fill: var(--about-row); }
+    74%, 88% { fill: #40987e66; }
+  }
+}
+</style>
+</head>
 <body class="desktop">
 <div class="night-sky" aria-hidden="true"></div>
 <a class="skip" href="#portfolio-content">Skip to content</a>
@@ -202,13 +229,10 @@
     <section aria-labelledby="about-practice">
       <h2 id="about-practice">How I Work</h2>
       <ol class="about-workflow">
-        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#358db0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="32" y="20" width="128" height="50" rx="9"/><path d="M47 35h46m-46 10h79m-79 10h35"/><circle cx="147" cy="57" r="13"/><path d="m157 67 12 12"/></g></svg><h3>Observe the task</h3><p>During testing, applicants understood the reminder but still had to search for the missing field.</p></li>
-        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#9876be" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M47 47h45V29h49m-49 18v18h49" stroke-dasharray="4 4"/><rect x="23" y="35" width="35" height="25" rx="6"/><rect x="135" y="17" width="39" height="24" rx="6"/><rect x="135" y="53" width="39" height="24" rx="6"/></g></svg><h3>Map the friction</h3><p>I traced the steps from the reminder to the profile field to see where applicants lost their way.</p></li>
-        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#40987e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="33" width="54" height="29" rx="7"/><path d="M30 43h31m-31 8h19m30-4h29m-7-7 7 7-7 7"/><rect x="115" y="15" width="61" height="63" rx="8"/><path d="M125 29h30"/><rect x="124" y="38" width="43" height="14" rx="3"/><path d="M130 45h2m-7 18h25"/></g></svg><h3>Refine the flow</h3><p>I recommended linking each reminder directly to the profile section that needed attention.</p></li>
+        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#358db0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="32" y="20" width="128" height="50" rx="9"/><path d="M47 35h46m-46 10h79m-79 10h35"/><g class="practice-lens"><circle cx="147" cy="57" r="13"/><path d="m157 67 12 12"/></g></g></svg><h3>Observe the task</h3><p>During testing, applicants understood the reminder but still had to search for the missing field.</p></li>
+        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#9876be" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path class="practice-route" fill="none" d="M47 47h45V29h49m-49 18v18h49" stroke-dasharray="4 4"/><rect x="23" y="35" width="35" height="25" rx="6"/><rect x="135" y="17" width="39" height="24" rx="6"/><rect x="135" y="53" width="39" height="24" rx="6"/></g></svg><h3>Map the friction</h3><p>I traced the steps from the reminder to the profile field to see where applicants lost their way.</p></li>
+        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#40987e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="33" width="54" height="29" rx="7"/><path d="M30 43h31m-31 8h19m30-4h29m-7-7 7 7-7 7"/><rect x="115" y="15" width="61" height="63" rx="8"/><path d="M125 29h30"/><circle class="practice-signal" cx="78" cy="45" r="3" fill="#40987e" opacity="0"/><rect class="practice-target" x="124" y="38" width="43" height="14" rx="3"/><path d="M130 45h2m-7 18h25"/></g></svg><h3>Refine the flow</h3><p>I recommended linking each reminder directly to the profile section that needed attention.</p></li>
       </ol>
-      <div style="margin-top:12px">
-        <a class="overview-panel-action" href="/work/astra-account-registration/" data-route="/work/astra-account-registration/">Read the Astra Career case study <span aria-hidden="true">→</span></a>
-      </div>
     </section>
     <section aria-labelledby="about-experience">
       <h2 id="about-experience">Experience</h2>
