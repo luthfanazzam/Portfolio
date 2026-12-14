@@ -78,7 +78,7 @@
   function updateCurrentSection() {
     let current = -1;
     sections.forEach((section, index) => {
-      if (section && section.getBoundingClientRect().top <= 96) current = index;
+      if (section && section.getBoundingClientRect().top <= 132) current = index;
     });
     links.forEach((link, index) => {
       if (index === current) link.setAttribute('aria-current', 'location');

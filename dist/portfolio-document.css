@@ -438,3 +438,10 @@ body:is(.reference-case,.tb-case) main.work-detail {
     white-space: normal;
   }
 }
+
+@media (min-width: 620px) {
+  html:not(.portfolio-embedded) body:is(.reference-case,.tb-case) :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > .work-detail-nav {
+    top: 92px;
+    max-height: calc(100dvh - 104px);
+  }
+}
