@@ -165,9 +165,13 @@
   function projectCard(project) {
     const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
     const label = element('div', 'project-label');
-    label.append(element('p', '', project.category), element('h3', '', project.title),
-      element('small', '', project.subtitle));
-    link.append(projectArtwork(project), label);
+    label.append(element('p', '', project.category), element('h3', '', project.title));
+    const thumbnail = element('template');
+    thumbnail.innerHTML = project.thumbnail;
+    for (const image of thumbnail.content.querySelectorAll('img')) {
+      image.src = asset(image.getAttribute('src'));
+    }
+    link.append(thumbnail.content, label);
     return link;
   }
 
