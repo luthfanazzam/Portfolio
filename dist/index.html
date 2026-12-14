@@ -38,6 +38,26 @@
   }
 }
 </style>
+<style>
+.desktop .about-profile .about-toolkit { gap: 12px; }
+.desktop .about-profile .about-toolkit > li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 12px 14px;
+}
+.desktop .about-profile .about-toolkit .about-tool-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.desktop .about-profile .about-toolkit img { width: 24px; height: 24px; object-fit: contain; }
+.desktop .about-profile .about-toolkit h3 { margin: 0; }
+</style>
 </head>
 <body class="desktop">
 <div class="night-sky" aria-hidden="true"></div>
@@ -229,9 +249,9 @@
     <section aria-labelledby="about-practice">
       <h2 id="about-practice">How I Work</h2>
       <ol class="about-workflow">
-        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#358db0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="32" y="20" width="128" height="50" rx="9"/><path d="M47 35h46m-46 10h79m-79 10h35"/><g class="practice-lens"><circle cx="147" cy="57" r="13"/><path d="m157 67 12 12"/></g></g></svg><h3>Observe the task</h3><p>During testing, applicants understood the reminder but still had to search for the missing field.</p></li>
-        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#9876be" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path class="practice-route" fill="none" d="M47 47h45V29h49m-49 18v18h49" stroke-dasharray="4 4"/><rect x="23" y="35" width="35" height="25" rx="6"/><rect x="135" y="17" width="39" height="24" rx="6"/><rect x="135" y="53" width="39" height="24" rx="6"/></g></svg><h3>Map the friction</h3><p>I traced the steps from the reminder to the profile field to see where applicants lost their way.</p></li>
-        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#40987e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="33" width="54" height="29" rx="7"/><path d="M30 43h31m-31 8h19m30-4h29m-7-7 7 7-7 7"/><rect x="115" y="15" width="61" height="63" rx="8"/><path d="M125 29h30"/><circle class="practice-signal" cx="78" cy="45" r="3" fill="#40987e" opacity="0"/><rect class="practice-target" x="124" y="38" width="43" height="14" rx="3"/><path d="M130 45h2m-7 18h25"/></g></svg><h3>Refine the flow</h3><p>I recommended linking each reminder directly to the profile section that needed attention.</p></li>
+        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#358db0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="32" y="20" width="128" height="50" rx="9"/><path d="M47 35h46m-46 10h79m-79 10h35"/><g class="practice-lens"><circle cx="147" cy="57" r="13"/><path d="m157 67 12 12"/></g></g></svg><h3>Understand the problem</h3><p>I talk to users and stakeholders, map the current workflow, and pinpoint where people get stuck.</p></li>
+        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#9876be" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path class="practice-route" fill="none" d="M47 47h45V29h49m-49 18v18h49" stroke-dasharray="4 4"/><rect x="23" y="35" width="35" height="25" rx="6"/><rect x="135" y="17" width="39" height="24" rx="6"/><rect x="135" y="53" width="39" height="24" rx="6"/></g></svg><h3>Explore and prioritize</h3><p>I compare possible flows with business analysts and engineers, weighing user needs, business goals, and what we can build.</p></li>
+        <li><svg viewBox="0 0 200 94" width="100%" aria-hidden="true" focusable="false" style="display:block;background:var(--about-icon);border-radius:9px;margin-bottom:12px"><g fill="var(--about-row)" stroke="#40987e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="33" width="54" height="29" rx="7"/><path d="M30 43h31m-31 8h19m30-4h29m-7-7 7 7-7 7"/><rect x="115" y="15" width="61" height="63" rx="8"/><path d="M125 29h30"/><circle class="practice-signal" cx="78" cy="45" r="3" fill="#40987e" opacity="0"/><rect class="practice-target" x="124" y="38" width="43" height="14" rx="3"/><path d="M130 45h2m-7 18h25"/></g></svg><h3>Test and refine</h3><p>I prototype the key tasks, watch people use them, and iterate on the points of friction. I follow through with the team during handoff and UAT.</p></li>
       </ol>
     </section>
     <section aria-labelledby="about-experience">
@@ -278,12 +298,12 @@
     <section aria-labelledby="about-toolkit">
       <h2 id="about-toolkit">Toolkit</h2>
       <ul class="about-toolkit">
-        <li><span class="about-tool-icon"><img src="/assets/44eda7071282a4474365.png" alt="" width="32" height="32" loading="lazy"></span><div><h3>Figma</h3><p>Design interfaces, build prototypes, and maintain design systems.</p></div></li>
-        <li><span class="about-tool-icon"><img src="/assets/0ff9a9ccbdbae2c605ba.png" alt="" width="32" height="32" loading="lazy"></span><div><h3>Adobe Illustrator</h3><p>Create logos, vector illustrations, and brand assets.</p></div></li>
-        <li><span class="about-tool-icon"><img src="/assets/e17fe06ca1d043fee441.jpeg" alt="" width="32" height="32" loading="lazy"></span><div><h3>Maze</h3><p>Run unmoderated usability tests and review results.</p></div></li>
-        <li><span class="about-tool-icon"><img src="/assets/d43fb6a9769f42f40b0c.svg" alt="" width="32" height="32" loading="lazy"></span><div><h3>Trello</h3><p>Organize tasks and track progress on project boards.</p></div></li>
-        <li><span class="about-tool-icon"><img src="/assets/1c714769a41fec98eecb.png" alt="" width="32" height="32" loading="lazy"></span><div><h3>Jira</h3><p>Track issues, sprint tasks, and design handoffs.</p></div></li>
-        <li><span class="about-tool-icon"><img src="/assets/02df9c32956e792066c1.jpeg" alt="" width="32" height="32" loading="lazy"></span><div><h3>Confluence</h3><p>Document decisions, requirements, and team notes.</p></div></li>
+        <li><span class="about-tool-icon"><img src="/assets/44eda7071282a4474365.png" alt="" width="32" height="32" loading="lazy"></span><div><h3>Figma</h3><p>UI design, prototyping, and design systems</p></div></li>
+        <li><span class="about-tool-icon"><img src="/assets/0ff9a9ccbdbae2c605ba.png" alt="" width="32" height="32" loading="lazy"></span><div><h3>Adobe Illustrator</h3><p>Vector illustration and brand assets</p></div></li>
+        <li><span class="about-tool-icon"><img src="/assets/e17fe06ca1d043fee441.jpeg" alt="" width="32" height="32" loading="lazy"></span><div><h3>Maze</h3><p>Usability testing and results analysis</p></div></li>
+        <li><span class="about-tool-icon"><img src="/assets/d43fb6a9769f42f40b0c.svg" alt="" width="32" height="32" loading="lazy"></span><div><h3>Trello</h3><p>Task planning and progress tracking</p></div></li>
+        <li><span class="about-tool-icon"><img src="/assets/1c714769a41fec98eecb.png" alt="" width="32" height="32" loading="lazy"></span><div><h3>Jira</h3><p>Issue tracking and design handoff</p></div></li>
+        <li><span class="about-tool-icon"><img src="/assets/02df9c32956e792066c1.jpeg" alt="" width="32" height="32" loading="lazy"></span><div><h3>Confluence</h3><p>Requirements and design decisions</p></div></li>
       </ul>
     </section>
     <section aria-labelledby="about-education">
