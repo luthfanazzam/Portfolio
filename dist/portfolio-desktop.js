@@ -164,9 +164,23 @@
       return;
     }
     status.remove();
-    const grid = element('div', 'project-grid');
-    grid.append(...projects.map(projectCard));
-    section.append(grid);
+    const collections = new Map([
+      ['Product Design', []],
+      ['Visual Identity', []],
+    ]);
+    for (const project of projects) {
+      collections.get(project.category === 'Visual Identity' ? 'Visual Identity' : 'Product Design').push(project);
+    }
+    for (const [name, entries] of collections) {
+      if (!entries.length) continue;
+      const group = element('section', 'work-collection');
+      const heading = element('div', 'section-heading');
+      heading.append(element('h2', '', name));
+      const grid = element('div', 'project-grid');
+      grid.append(...entries.map(projectCard));
+      group.append(heading, grid);
+      section.append(group);
+    }
   }
 
   function galleryCard(item) {
