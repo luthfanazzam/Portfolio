@@ -1688,7 +1688,7 @@ body.desktop::before {
   color: #fff;
 }
 .desktop [data-view="playground"] .folder-content {
-  padding: clamp(14px,3.5cqw,34px);
+  padding-block: clamp(14px,3.5cqw,34px);
 }
 .desktop .launchpad-grid a { min-width: 0; overflow-wrap: anywhere; }
 @media (pointer: coarse) {
