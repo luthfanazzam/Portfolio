@@ -2850,3 +2850,52 @@ body.playground-page .pg-bottom { margin-top: 24px; border-color: var(--gallery-
 @media (max-width: 620px) {
   .work-page .bento-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Use one reading width across the workspace and case documents. */
+:root {
+  --portfolio-content-width: 804px;
+  --portfolio-content-gutter: clamp(16px, 3vw, 32px);
+  --portfolio-content-inline-size: min(var(--portfolio-content-width), calc(100% - 2 * var(--portfolio-content-gutter)));
+}
+
+.desktop :is(.overview, .collection-overview, .about-profile),
+body.playground-page #playground-main,
+.portfolio-embedded[data-portfolio-view="contact"] .contact-main {
+  box-sizing: border-box;
+  width: var(--portfolio-content-inline-size);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.desktop [data-view="design"] .gallery-focus {
+  box-sizing: border-box;
+  width: var(--portfolio-content-inline-size);
+}
+
+.desktop [data-view="playground"] #app-content {
+  overflow-y: auto;
+}
+
+.work-page header[data-framer-name="Projects"] .framer-dsh0d9 {
+  max-width: var(--portfolio-content-width) !important;
+}
+
+html body:is(.reference-case,.tb-case) main.work-detail:is(#case-main, .tb-case-main) {
+  width: var(--portfolio-content-inline-size);
+  padding-inline: 0;
+}
+
+@media (min-width: 620px) {
+  .portfolio-embedded body:is(.reference-case,.tb-case) main.work-detail:is(#case-main, .tb-case-main):is(.has-section-nav, :has(.has-section-nav)) {
+    padding-inline-end: var(--portfolio-content-gutter);
+  }
+  .portfolio-embedded .work-detail :is(.has-section-nav),
+  .portfolio-embedded .work-detail.has-section-nav {
+    column-gap: var(--portfolio-content-gutter);
+  }
+  .portfolio-embedded :is(.work-detail.has-section-nav, .work-detail .has-section-nav) > :not(.work-detail-nav) {
+    max-inline-size: var(--portfolio-content-width);
+    margin-inline: auto;
+  }
+}
