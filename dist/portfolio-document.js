@@ -33,6 +33,8 @@
 })();
 
 (() => {
+  if (new URLSearchParams(location.search).get('case-nav') !== 'sidebar') return;
+
   const nav = document.querySelector('.work-detail .work-detail-nav');
   if (!nav) return;
 
