@@ -3078,3 +3078,13 @@ html.portfolio-embedded[data-portfolio-view="case"] body:is(.reference-case,.tb-
   .work-detail .case-pagination { grid-template-columns: minmax(0, 1fr); }
   .work-detail .case-pagination a[rel="next"] { grid-column: 1; }
 }
+
+
+.desktop .overview .portfolio-directory { margin-block: clamp(16px, 3cqw, 26px); }
+.desktop .work-collection + .work-collection { margin-block-start: var(--portfolio-content-gutter); }
+.case-task-evidence { margin-block: var(--case-gap); }
+.case-task-evidence > summary { cursor: pointer; font-weight: 700; }
+.case-task-evidence[open] > summary { margin-block-end: 12px; }
+
+.work-page .work-collection + .work-collection { margin-block-start: var(--portfolio-content-gutter); }
+.work-page .work-collection .section-heading h3 { margin: 0 0 8px; color: var(--gallery-ink); font-size: 1rem; }
