@@ -7,7 +7,15 @@
   if(!host||host.querySelector(':scope > .portfolio-bento'))return;
   if(isWork)document.body.classList.add("work-page");
   const section=document.createElement('section');section.className='portfolio-bento';section.setAttribute('aria-label','Selected projects');
-  section.innerHTML=`<div class="bento-section-heading"><h2>${isWork?'Selected Work':'Featured Projects'}</h2>${isWork?'<p>Case studies on registration, service booking, online consultation, and brand identity.</p>':'<a class="bento-see-all" href="/work">See all ↗</a>'}</div><div class="bento-grid">${Object.values(projects).map(p=>`<article class="bento-project bento-project-${p.id}"><a href="/work/${p.slug}" data-bento-project aria-label="Read ${p.title} case study"><div class="bento-cover">${isWork?p.thumbnail:p.cover}</div><div class="bento-project-meta"><div>${isWork?`<p>${p.category}</p><h3>${p.title}</h3>`:`<h3>${p.title}</h3><p>${p.subtitle}</p>`}</div>${isWork?'':'<span class="bento-project-arrow" aria-hidden="true">↗</span>'}</div></a></article>`).join('')}</div>${isWork?'':'<a class="bento-all-work" href="/work">Explore all projects <span>↗</span></a>'}`;
+  const all = Object.values(projects);
+  const displayOrder = ['registration', 'booking', 'teman', 'bksa', 'invite'];
+  const ordered = displayOrder.map(id => all.find(project => project.id === id)).filter(Boolean);
+  const cards = entries => entries.map(p => `<article class="bento-project bento-project-${p.id}"><a href="/work/${p.slug}" data-bento-project aria-label="Read ${p.title} case study"><div class="bento-cover">${isWork?p.thumbnail:p.cover}</div><div class="bento-project-meta"><div>${isWork?`<p>${p.category}</p><h3>${p.title}</h3>`:`<h3>${p.title}</h3><p>${p.subtitle}</p>`}</div>${isWork?'':'<span class="bento-project-arrow" aria-hidden="true">↗</span>'}</div></a></article>`).join('');
+  const workGroups = ['Product Design', 'Visual Identity'].map(name => {
+    const entries = ordered.filter(p => (p.category === 'Visual Identity') === (name === 'Visual Identity'));
+    return `<section class="work-collection"><div class="section-heading"><h3>${name}</h3></div><div class="bento-grid">${cards(entries)}</div></section>`;
+  }).join('');
+  section.innerHTML=`<div class="bento-section-heading"><h2>${isWork?'Selected Work':'Featured Projects'}</h2>${isWork?'<p>Case studies on registration, service booking, online consultation, and brand identity.</p>':'<a class="bento-see-all" href="/work">See all ↗</a>'}</div>${isWork?workGroups:`<div class="bento-grid">${cards(all)}</div>`}${isWork?'':'<a class="bento-all-work" href="/work">Explore all projects <span>↗</span></a>'}`;
   host.append(section);
  }
  window.addEventListener('click',event=>{const link=event.target.closest?.('a[data-bento-project]');if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();event.stopImmediatePropagation();location.assign(link.href);},true);
