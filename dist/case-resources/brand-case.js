@@ -34,7 +34,7 @@ function bksaCaseStudy(){return `<article class="bksa-case">
 
   <section class="bksa-source-section"><div class="bksa-story-heading"><p>[06 / Original Logo Presentation]</p><a href="/assets/bksa-logo-original.png" target="_blank" rel="noopener">[ View original artwork ↗ ]</a></div><img class="bksa-source-board" src="/assets/bksa-logo-original.png" width="7040" height="3680" alt="Original supplied logo board showing colour options, white reversed symbols, and horizontal and stacked Bidang Kesejahteraan Sosial Astra lockups" loading="lazy"></section>
 
-  <section class="bksa-closing"><span>[Bidang Kesejahteraan Sosial Astra]</span>${bksaArtwork('color')}<h2>Different people.<br><em>One shared circle.</em></h2><p>Logo design &amp; presentation by Luthfan Azzam.</p><a href="/work/">[ Explore more work ↗ ]</a></section>
+  <section class="bksa-closing"><span>[Bidang Kesejahteraan Sosial Astra]</span>${bksaArtwork('color')}<h2>Different people.<br><em>One shared circle.</em></h2><p>Logo design &amp; presentation by Luthfan Azzam.</p></section>
   ${contactCTA()}
 </article>`;}
 
