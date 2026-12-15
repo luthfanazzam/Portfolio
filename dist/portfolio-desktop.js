@@ -140,6 +140,7 @@
     const link = routeLink('/work/' + project.slug + '/', '', 'project-card');
     const label = element('div', 'project-label');
     label.append(element('p', '', project.category), element('h3', '', project.title));
+    if (project.description) label.append(element('small', 'work-card-description', project.description));
     const thumbnail = element('template');
     thumbnail.innerHTML = project.thumbnail;
     for (const image of thumbnail.content.querySelectorAll('img')) {

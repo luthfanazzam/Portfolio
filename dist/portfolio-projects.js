@@ -10,7 +10,7 @@
   const all = Object.values(projects);
   const displayOrder = ['registration', 'booking', 'brilian', 'teman', 'bksa', 'invite'];
   const ordered = displayOrder.map(id => all.find(project => project.id === id)).filter(Boolean);
-  const cards = entries => entries.map(p => `<article class="bento-project bento-project-${p.id}"><a href="/work/${p.slug}" data-bento-project aria-label="Read ${p.title} case study"><div class="bento-cover">${isWork?p.thumbnail:p.cover}</div><div class="bento-project-meta"><div>${isWork?`<p>${p.category}</p><h3>${p.title}</h3>`:`<h3>${p.title}</h3><p>${p.subtitle}</p>`}</div>${isWork?'':'<span class="bento-project-arrow" aria-hidden="true">↗</span>'}</div></a></article>`).join('');
+  const cards = entries => entries.map(p => `<article class="bento-project bento-project-${p.id}"><a href="/work/${p.slug}" data-bento-project aria-label="Read ${p.title} case study"><div class="bento-cover">${isWork?p.thumbnail:p.cover}</div><div class="bento-project-meta"><div>${isWork?`<p>${p.category}</p><h3>${p.title}</h3>${p.description ? `<small class="work-card-description">${p.description}</small>` : ``}`:`<h3>${p.title}</h3><p>${p.subtitle}</p>`}</div>${isWork?'':'<span class="bento-project-arrow" aria-hidden="true">↗</span>'}</div></a></article>`).join('');
   const workGroups = ['Product Design', 'Visual Identity'].map(name => {
     const entries = ordered.filter(p => (p.category === 'Visual Identity') === (name === 'Visual Identity'));
     return `<section class="work-collection"><div class="section-heading"><h3>${name}</h3></div><div class="bento-grid">${cards(entries)}</div></section>`;
