@@ -3205,13 +3205,19 @@ html.portfolio-embedded :is(.contact-heading, .work-detail .work-detail-intro) {
   .desktop .featured { grid-template-columns: minmax(0,1fr); }
 }
 
+html.portfolio-embedded.portfolio-dark {
+  --intro-panel-background: #23364c;
+  --intro-panel-border: #415970;
+}
 /* Give Contact and case introductions the same window-level hierarchy. */
 html.portfolio-embedded[data-portfolio-view] :is(.contact-heading, .work-detail .work-detail-intro) {
   padding: clamp(16px, 3vw, 28px);
-  border: 1px solid var(--popup-edge);
+  border: 1px solid var(--intro-panel-border, #cbd8e5);
   border-radius: 18px;
-  background: var(--popup-film);
-  box-shadow: inset 0 1px var(--popup-light);
+  background: var(--intro-panel-background, #f4f7fb);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 html.portfolio-embedded[data-portfolio-view] :is(.contact-heading, .work-detail .work-detail-intro) h1 {
   margin: 0 0 10px;
