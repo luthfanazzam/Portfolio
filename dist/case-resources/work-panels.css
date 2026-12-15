@@ -388,3 +388,44 @@
   color: var(--case-muted);
   font: inherit;
 }
+
+/* Readability follows the content column, including when a section rail is present. */
+.case-study .study-overview {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.75rem), 1fr));
+  gap: clamp(10px, 1.5vw, 16px);
+}
+.case-study .study-overview > div { padding: clamp(14px, 2vw, 18px); }
+.case-study .study-overview > div > h3 {
+  margin: 0 0 7px;
+  font-size: .95rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.case-study .study-overview > div > p {
+  color: var(--case-ink);
+  font-size: .9375rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.case-study :is(.reg-section-head, .bksa-story-heading, .tb-section-head) h2 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.case-study :is(.reg-editorial, .reg-wide-section, .reg-testing, .bksa-editorial, .bksa-closing, .tb-editorial) > p:not([class]),
+.case-study :is(.reg-editorial, .bksa-editorial, .tb-editorial) > div > p:not([class]) {
+  max-inline-size: 66ch;
+  font-size: clamp(.9375rem, 1.2vw, 1.05rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.case-study :is(.case-mockup, .astra-showcase, .brilian-screen) img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.case-study :is(.case-visual, .brilian-diagram, .case-mockup, .astra-showcase) { min-inline-size: 0; }
+.case-study .case-visual ol { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+@media (max-width: 640px) {
+  .case-study .study-overview { grid-template-columns: minmax(0, 1fr); }
+  .case-study :is(.reg-section-head, .bksa-story-heading, .tb-section-head) { margin-block-end: 14px; }
+}
