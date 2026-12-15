@@ -3185,3 +3185,12 @@ html.portfolio-embedded :is(.contact-heading, .work-detail .work-detail-intro) {
 .work-detail .case-mockup-frame--phone { border:clamp(2px,.5vw,5px) solid #25374a; border-radius:clamp(10px,2vw,22px); }
 .work-detail .case-mockup-frame--board { background:#fff; border-color:#c6d3df; }
 .work-detail .case-mockup-frame img { display:block; width:100%; height:auto; max-height:none; }
+
+/* Match the frame to the kind of screen pictured. */
+.work-detail .case-mockup--single { padding: clamp(8px, 2vw, 20px); }
+.work-detail .case-mockup--mobile { align-items: start; }
+.work-detail .case-inline-screen { display: block; min-width: 0; overflow: hidden; border-radius: 12px; }
+.work-detail .case-inline-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.work-detail .case-inline-panel { width: min(100%, 730px); margin-inline: auto; border: 1px solid var(--case-line,#c3d1de); border-radius: 14px; overflow: hidden; background: var(--case-panel,#f5f8fb); box-shadow: 0 8px 24px #172f461c; }
+.work-detail .case-inline-panel img { display: block; width: 100%; height: auto; max-height: none; }
+.tb-case .tb-screen-study > .case-inline-screen { width: 100%; border: 1px solid var(--case-line,#e3e7de); border-radius: clamp(17px,2vw,24px); background: var(--case-panel,#fffbf0); }
