@@ -66,6 +66,7 @@
   const projects = [
     ['astra-account-registration', 'Astra Account Registration'],
     ['daihatsu-booking-service', 'Daihatsu Booking Service'],
+    ['brilian-branch-service', 'BRILian Branch Service'],
     ['teman-bicaramu', 'Teman Bicaramu'],
     ['bksa-logo-design', 'BKSA Astra'],
     ['invite-logo-design', 'INVITE by airsys'],
