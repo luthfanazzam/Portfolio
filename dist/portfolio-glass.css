@@ -3109,3 +3109,25 @@ html.portfolio-embedded :is(.contact-heading, .work-detail .work-detail-intro) {
     backdrop-filter: var(--popup-blur);
   }
 }
+
+/* Match Featured and Selected Work cards. */
+.desktop :is([data-view="work"] .project-card,.featured .project-card),
+.work-page .bento-project > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.desktop :is([data-view="work"] .project-label,.featured .project-label),
+.work-page .bento-project-meta { flex: 1; }
+.work-page .bento-project-teman { grid-column: auto; }
+.work-page .bento-project-teman .bento-cover { aspect-ratio: 16 / 9; }
+.desktop .project-label .work-card-description,
+.work-page .bento-project-meta .work-card-description {
+  display: block;
+  margin-top: 6px;
+  color: var(--gallery-muted, var(--muted, currentColor));
+  font-size: .86rem;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+}
