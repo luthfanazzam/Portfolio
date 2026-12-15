@@ -3204,3 +3204,36 @@ html.portfolio-embedded :is(.contact-heading, .work-detail .work-detail-intro) {
 @media (max-width: 480px) {
   .desktop .featured { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Give Contact and case introductions the same window-level hierarchy. */
+html.portfolio-embedded[data-portfolio-view] :is(.contact-heading, .work-detail .work-detail-intro) {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--popup-edge);
+  border-radius: 18px;
+  background: var(--popup-film);
+  box-shadow: inset 0 1px var(--popup-light);
+}
+html.portfolio-embedded[data-portfolio-view] :is(.contact-heading, .work-detail .work-detail-intro) h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.55rem, 4vw, 2.7rem);
+  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+html.portfolio-embedded[data-portfolio-view] :is(.contact-heading, .work-detail .work-detail-intro) :is(.contact-eyebrow,.reg-kicker,.bksa-kicker,.tb-eyebrow) {
+  display: block;
+  margin: 0 0 8px;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+html.portfolio-embedded[data-portfolio-view] :is(.contact-heading > p:last-child,.work-detail .work-detail-intro :is(.reg-lead,.bksa-subtitle,.tb-intro-row > div > p:last-child)) {
+  max-inline-size: 65ch;
+  margin: 0;
+  font-size: clamp(.9rem, 1.5vw, 1.025rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
