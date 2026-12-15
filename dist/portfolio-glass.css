@@ -3168,7 +3168,7 @@ html.portfolio-embedded :is(.contact-heading, .work-detail .work-detail-intro) {
 }
 
 /* Original design assets in responsive case study mockups. */
-#case-main .case-mockup, #site-content .case-mockup, .work-detail .case-mockup {
+.work-detail .case-mockup {
   display: grid;
   grid-template-columns: minmax(0,1fr);
   align-items: end;
