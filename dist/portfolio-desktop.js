@@ -37,7 +37,7 @@
     ['artefact-review', 'astra-account-registration'], ['willow-ash', 'daihatsu-booking-service'],
     ['frame-festival', 'bksa-logo-design'], ['fern-quarterly', 'invite-logo-design']
   ]);
-  const workOrder = ['registration', 'booking', 'teman', 'bksa', 'invite'];
+  const workOrder = ['registration', 'booking', 'brilian', 'teman', 'bksa', 'invite'];
   const loadJSON = async path => {
     if (window.portfolioOffline) return window.portfolioOffline.data[path];
     const response = await fetch(hosted(path));
@@ -151,7 +151,7 @@
 
   async function showWork(version) {
     setPageTitle('Selected Work');
-    const section = folderHeading('Selected Work', 'Case studies on registration, service booking, online consultation, and brand identity.');
+    const section = folderHeading('Selected Work', 'Case studies on registration, service booking, branch operations, online consultation, and brand identity.');
     const status = element('p', '', 'Loading projects…');
     status.setAttribute('role', 'status');
     section.append(status);
