@@ -441,3 +441,18 @@
 .identity-gallery-refresh figcaption { display:grid; align-content:start; gap:4px; padding:clamp(12px,2vw,17px); color:var(--case-muted); font-size:.88rem; line-height:1.5; }
 .identity-gallery-refresh figcaption strong { color:var(--case-ink); font-size:1rem; }
 @media(max-width:560px) { .case-study .identity-gallery-refresh { grid-template-columns:minmax(0,1fr); } }
+
+/* Fit identity cards to the reading column, including inside the Dock window. */
+.case-study .identity-gallery-refresh {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+}
+.identity-gallery-refresh .identity-card-icon .identity-card-mark {
+  box-sizing: border-box;
+  width: 38%;
+  max-width: 115px;
+  padding: 7%;
+}
+.identity-gallery-refresh figcaption { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .case-study .identity-gallery-refresh { grid-template-columns: minmax(0,1fr); }
+}
