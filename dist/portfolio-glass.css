@@ -3131,3 +3131,38 @@ html.portfolio-embedded :is(.contact-heading, .work-detail .work-detail-intro) {
   letter-spacing: normal;
   text-transform: none;
 }
+
+/* Shared reading hierarchy for case study cards. */
+.desktop :is(.featured,.work-collection) .project-label,
+.work-page .bento-project-meta {
+  padding: clamp(14px, 2.3vw, 20px);
+  text-align: start;
+}
+.desktop :is(.featured,.work-collection) .project-label > p,
+.work-page .bento-project-meta > div > p {
+  margin: 0 0 5px;
+  font-size: .7rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.desktop :is(.featured,.work-collection) .project-label h3,
+.work-page .bento-project-meta h3 {
+  margin: 0;
+  font-size: clamp(1rem, 1.55vw, 1.15rem);
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.desktop :is(.featured,.work-collection) .project-label .work-card-description,
+.work-page .bento-project-meta .work-card-description {
+  display: block;
+  margin: 7px 0 0;
+  font-size: .86rem;
+  line-height: 1.5;
+  font-weight: 450;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
