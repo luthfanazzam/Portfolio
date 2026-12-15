@@ -3166,3 +3166,22 @@ html.portfolio-embedded :is(.contact-heading, .work-detail .work-detail-intro) {
   max-width: 44ch;
   text-wrap: pretty;
 }
+
+/* Original design assets in responsive case study mockups. */
+#case-main .case-mockup, #site-content .case-mockup, .work-detail .case-mockup {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-items: end;
+  gap: clamp(10px, 2.5vw, 24px);
+  padding: clamp(14px, 4vw, 36px);
+  border: 1px solid var(--case-line,#b9ccdf);
+  border-radius: 18px;
+  background: var(--case-panel,#edf3fa);
+}
+.work-detail .case-mockup--paired { grid-template-columns: minmax(0,1fr) minmax(0,23%); }
+.work-detail .case-mockup--mobile { grid-template-columns: repeat(2,minmax(0,190px)); justify-content:center; align-items:start; }
+.work-detail .case-mockup-frame { min-width:0; overflow:hidden; border:1px solid #7b8b9c; border-radius:clamp(7px,1.2vw,14px); background:#eef3f8; box-shadow:0 7px 20px #142b4326; }
+.work-detail .case-mockup-frame--desktop::before { content:""; display:block; height:8px; background:#dce5ee; border-bottom:1px solid #acbac9; }
+.work-detail .case-mockup-frame--phone { border:clamp(2px,.5vw,5px) solid #25374a; border-radius:clamp(10px,2vw,22px); }
+.work-detail .case-mockup-frame--board { background:#fff; border-color:#c6d3df; }
+.work-detail .case-mockup-frame img { display:block; width:100%; height:auto; max-height:none; }
