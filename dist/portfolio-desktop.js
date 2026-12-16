@@ -333,7 +333,19 @@
     backButton.hidden = !detail || (section !== 'work' && section !== 'playground');
     backButton.disabled = false;
     showWindow(true);
-    if (changed || !content.childElementCount) render();
+    if (changed || !content.childElementCount) {
+      const pendingRender = render();
+      const version = renderVersion;
+      pendingRender.then(() => {
+        if (version !== renderVersion || content.classList.contains('has-frame') ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const view = content.firstElementChild;
+        view?.animate(
+          [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' }
+        );
+      });
+    }
     content.focus({preventScroll: true});
   }
 
