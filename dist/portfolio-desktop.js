@@ -94,10 +94,50 @@
     return link;
   }
 
-  function showWindow(open) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let windowMotion;
+
+  function showWindow(open, { trigger, unlock = false } = {}) {
     workspaceOpen = open;
+    windowMotion?.cancel();
+    app.inert = !open;
     app.hidden = locked || !open;
+    if (app.hidden || reducedMotion.matches || (!trigger && !unlock)) return;
+
+    let frames;
+    if (unlock) {
+      frames = [
+        { transform: 'translateY(-28px) scale(.985)', opacity: 0 },
+        { transform: 'none', opacity: 1 }
+      ];
+    } else {
+      const source = (trigger.querySelector('.dock-icon') ?? trigger).getBoundingClientRect();
+      const target = app.getBoundingClientRect();
+      if (!target.width || !target.height) return;
+      const width = Math.min(source.width + 12, target.width);
+      const height = Math.min(source.height * .62, target.height);
+      const x = source.left + source.width / 2 - target.left - target.width / 2;
+      const y = source.top + source.height / 2 - target.top - target.height / 2;
+      const vertical = (target.height - height) / 2;
+      const horizontal = (target.width - width) / 2;
+      frames = [
+        {
+          clipPath: `inset(${vertical}px ${horizontal}px round ${height / 2}px)`,
+          transform: `translate(${x}px, ${y}px)`,
+          opacity: .45
+        },
+        { clipPath: 'inset(0px round 18px)', transform: 'none', opacity: 1 }
+      ];
+    }
+    windowMotion = app.animate(frames, {
+      duration: unlock ? 440 : 390,
+      easing: 'cubic-bezier(.2,.8,.22,1)'
+    });
   }
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) windowMotion?.cancel();
+  });
 
   function setExpanded(expanded) {
     app.style.removeProperty("--window-width");
@@ -312,7 +352,7 @@
     }
   }
 
-  function navigate(target, inPortfolio = portfolioMode, record = true) {
+  function navigate(target, inPortfolio = portfolioMode, record = true, motion = {}) {
     if (locked) return;
     const next = cleanPath(target);
     const [, section, detail] = next.split('/');
@@ -332,16 +372,18 @@
     }
     backButton.hidden = !detail || (section !== 'work' && section !== 'playground');
     backButton.disabled = false;
-    showWindow(true);
+    const opening = motion.unlock || Boolean(motion.trigger);
+    showWindow(true, motion);
     if (changed || !content.childElementCount) {
       const pendingRender = render();
       const version = renderVersion;
       pendingRender.then(() => {
-        if (version !== renderVersion || content.classList.contains('has-frame') ||
-            matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (version !== renderVersion || opening || content.classList.contains('has-frame') ||
+            reducedMotion.matches) return;
         const view = content.firstElementChild;
+        const offset = motion.step ? `translateX(${motion.step * 18}px)` : 'translateY(8px)';
         view?.animate(
-          [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          [{ opacity: 0, transform: offset }, { opacity: 1, transform: 'none' }],
           { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' }
         );
       });
@@ -353,7 +395,7 @@
     if (!route.startsWith('/playground/')) return;
     const index = Math.max(0, currentGallery.findIndex(item => '/playground/' + item.id + '/' === route));
     const next = currentGallery[index + step];
-    if (next) navigate('/playground/' + next.id + '/');
+    if (next) navigate('/playground/' + next.id + '/', portfolioMode, true, { step });
   }
 
   function searchMatches(entries) {
@@ -408,7 +450,9 @@
     if (search.open) search.close();
     if (launchpad.open) launchpad.close();
     const opensStandalone = Boolean(link.closest('.dock,.system-nav,.launchpad-grid'));
-    navigate(link.dataset.route, !opensStandalone && portfolioMode);
+    const trigger = link.closest('.dock') && (!workspaceOpen || cleanPath(link.dataset.route) !== route ||
+      (portfolioMode && link.dataset.route !== '/')) ? link : undefined;
+    navigate(link.dataset.route, !opensStandalone && portfolioMode, true, { trigger });
   });
   for (const link of document.querySelectorAll('a[data-route]')) {
     link.href = locationFor(link.dataset.route);
@@ -444,7 +488,7 @@
         !link.hasAttribute('aria-current')) return;
     event.preventDefault();
     event.stopPropagation();
-    showWindow(true);
+    showWindow(true, { trigger: link });
     content.focus({preventScroll: true});
   }));
   titlebar.addEventListener('dblclick', event => {
@@ -578,6 +622,7 @@
   });
 
   let sessionMode = 'lock';
+  let hasUnlocked = false;
   function enterSessionScreen(mode = 'lock') {
     sessionMode = mode;
     const labels = { lock: ['Luthfan Azzam', 'Unlock workspace'], sleep: ['Workspace asleep', 'Wake workspace'], restart: ['Restarting workspace', 'Open workspace'], off: ['Workspace shut down', 'Power on'], logout: ['Luthfan Azzam', 'Enter workspace'] };
@@ -586,7 +631,7 @@
     unlockButton.textContent = button;
     locked = true;
     document.body.classList.add('is-locked');
-    app.hidden = true;
+    showWindow(false);
     entry.hidden = false;
     unlockButton.focus({preventScroll: true});
   }
@@ -611,8 +656,9 @@
       startupProgress.hidden = true;
       unlockButton.disabled = false;
       document.body.classList.remove('is-locked');
-      showWindow(true);
-      content.focus({preventScroll: true});
+      const initialRoute = sessionMode === 'lock' && !hasUnlocked ? routeFromLocation() : '/';
+      hasUnlocked = true;
+      navigate(initialRoute, initialRoute === '/' || portfolioMode, initialRoute !== route, { unlock: true });
     }
     requestAnimationFrame(advance);
   });
