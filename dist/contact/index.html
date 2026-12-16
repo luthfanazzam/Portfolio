@@ -1,42 +1,40 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact — Luthfan Azzam</title><meta name="description" content="Contact Luthfan Azzam for product design, UI/UX and visual identity projects."><link rel="stylesheet" href="/contact.css"><script defer src="/enhancements.js"></script><link rel="stylesheet" href="/site-shell.css"><script defer src="/site-shell.js"></script><script>if(window.parent!==window&&new URLSearchParams(location.search).get("in")==="desktop")document.documentElement.classList.add("portfolio-embedded")</script><link rel="stylesheet" href="/portfolio-document.css"><script defer src="/portfolio-document.js"></script><link rel="stylesheet" href="/portfolio-glass.css"><style>
 .contact-main .contact-info.contact-card {
   display:grid;
-  gap:16px;
-  padding:clamp(16px,3vw,25px);
+  gap:20px;
+  padding:clamp(18px,4vw,30px);
   border-radius:18px;
   background:#f4f7fb;
   color:#183049;
 }
 .portfolio-dark .contact-main .contact-info.contact-card { background:#23364c; color:#edf5ff; }
-.contact-card .contact-card-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; }
-.contact-main .contact-card .contact-card-heading h2 { margin:0; color:inherit; font-size:1.2rem; font-weight:700; line-height:1.25; }
-.contact-card .contact-card-status { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:650; }
+.contact-card .contact-profile { display:flex; align-items:center; gap:clamp(12px,3vw,20px); }
+.contact-card .contact-profile img { flex:none; width:clamp(52px,13vw,72px); height:auto; border-radius:16px; }
+.contact-main .contact-card .contact-profile h2 { margin:0; color:inherit; font-size:clamp(1.2rem,3vw,1.55rem); font-weight:750; line-height:1.25; }
+.contact-main .contact-card .contact-profile p { margin:4px 0 8px; font-size:.88rem; line-height:1.45; }
+.contact-card .contact-card-status { display:inline-flex; align-items:center; gap:7px; font-size:.78rem; font-weight:650; }
 .contact-card .contact-card-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#2d9b74; }
-.contact-main .contact-card .contact-card-email {
-  display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:11px; align-items:center;
-  margin:0; padding:10px 12px; border-radius:11px; background:#e3edf9; color:#183f66;
-  font-size:.9rem; line-height:1.45; overflow-wrap:anywhere;
+.contact-card .contact-card-details { display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; }
+.contact-card .contact-card-details section { display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; }
+.contact-main .contact-card .contact-card-details a { color:inherit; font-size:.85rem; }
+.contact-main .contact-card .contact-card-details .contact-card-email {
+  display:inline-flex; align-items:center; gap:12px; min-height:44px; padding:8px 14px;
+  border-radius:10px; background:#234668; color:#fff; font-size:.88rem;
 }
-.portfolio-dark .contact-main .contact-card .contact-card-email { background:#304963; color:#f2f7ff; }
-.contact-card .contact-card-email:hover .contact-card-address > span { text-decoration:underline; }
-.contact-card .contact-card-address { display:grid; gap:2px; }
-.contact-card .contact-card-mail-icon { display:grid; place-items:center; aspect-ratio:1; border-radius:8px; background:#f4f7fb; color:#244e75; }
-.portfolio-dark .contact-card .contact-card-mail-icon { background:#23364c; color:#c5dfff; }
-.contact-card .contact-card-details { display:flex; flex-wrap:wrap; gap:7px 16px; font-size:.82rem; line-height:1.45; }
-.contact-main .contact-card .contact-card-details a { color:inherit; font-size:inherit; font-weight:650; }
+.portfolio-dark .contact-main .contact-card .contact-card-details .contact-card-email { background:#d9eaff; color:#15334c; }
+.contact-card .contact-card-details a:hover { text-decoration:underline; }
+@media(max-width:480px) { .contact-card .contact-card-details { display:grid; justify-items:start; } }
 </style></head><body><!-- site-shell-header --><a class="ss-skip" href="#site-content">Skip to content</a><header id="site-header" class="ss-header"><div class="ss-header-inner"><a class="ss-brand" href="/" aria-label="Luthfan Azzam — Home">Luthfan Azzam<span>Product & UI/UX Designer</span></a><nav id="ss-navigation" aria-label="Main navigation"><a href="/">Home<span aria-hidden="true">↗</span></a><a href="/work">Work<span aria-hidden="true">↗</span></a><a href="/playground">Playground<span aria-hidden="true">↗</span></a><a href="/about">About<span aria-hidden="true">↗</span></a><a href="/contact" aria-current="page">Contact<span aria-hidden="true">↗</span></a></nav><a class="ss-header-cta" href="mailto:luthfanazzamm@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a><button class="ss-menu" type="button" aria-expanded="false" aria-controls="ss-navigation">Menu <span aria-hidden="true">＋</span></button></div></header><div id="site-content" tabindex="-1"></div><!-- /site-shell-header --><main class="contact-main"><a class="contact-back" href="/">← Back to home</a><header class="contact-heading"><p>LET’S CONNECT</p><h1>Good design starts <br>with a conversation.</h1><p>Have a project in mind, an opportunity, or a question? <br>Tell me a little about it.</p></header><div class="contact-grid"><aside class="contact-info contact-card" aria-labelledby="direct-contact-title">
-  <header class="contact-card-heading">
-    <h2 id="direct-contact-title">Direct contact</h2>
-    <span class="contact-card-status">Open to work</span>
+  <header class="contact-profile">
+    <img src="/assets/desktop-icons/portfolio-avatar.png" width="72" height="72" alt="">
+    <section>
+      <h2 id="direct-contact-title">Luthfan Azzam</h2>
+      <p>Product Designer · Bekasi, Indonesia</p>
+      <span class="contact-card-status">Open to work</span>
+    </section>
   </header>
-  <a class="contact-card-email" href="mailto:luthfanazzamm@gmail.com">
-    <span class="contact-card-mail-icon" aria-hidden="true">✉</span>
-    <span class="contact-card-address"><strong>Email</strong><span>luthfanazzamm@gmail.com</span></span>
-    <span aria-hidden="true">↗</span>
-  </a>
   <footer class="contact-card-details">
-    <a href="tel:+6281213786755">+62 812 1378 6755</a>
-    <span>Bekasi, Indonesia</span>
-    <span>Product design · UI/UX · Visual identity</span>
+    <a class="contact-card-email" href="mailto:luthfanazzamm@gmail.com"><strong>Email me</strong><span aria-hidden="true">↗</span></a>
+    <section><a href="mailto:luthfanazzamm@gmail.com">luthfanazzamm@gmail.com</a><a href="tel:+6281213786755">+62 812 1378 6755</a></section>
   </footer>
 </aside><form class="contact-form" method="post" action="https://formsubmit.co/luthfanazzamm@gmail.com"><input type="hidden" name="_subject" value="New portfolio message"><input type="hidden" name="_captcha" value="false"><div hidden aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><h2>Start a conversation</h2><p>Send me a message about your project, role, or question.</p><label for="contact-name">Your name<input id="contact-name" name="Name" placeholder="Full name" autocomplete="name" required></label><label for="contact-email">Your email<input id="contact-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label><label for="contact-message">What do you have in mind?<textarea id="contact-message" name="Message" rows="5" placeholder="Share your project, goals, or question…" required></textarea></label><button type="submit">Send email</button></form></div></main><!-- site-shell-footer --><footer id="site-footer" class="ss-footer"><div class="ss-footer-grid"><section class="ss-tile ss-connect"><p class="ss-eyebrow">HAVE SOMETHING IN MIND?</p><h2>Let’s make it work,<br><span>beautifully.</span></h2><p>Thoughtful design. Clear experiences.<br>Built around people.</p><a class="ss-pill" href="mailto:luthfanazzamm@gmail.com">Email me <span aria-hidden="true">↗</span></a><span class="ss-orbit" aria-hidden="true">↗</span></section><nav class="ss-tile ss-explore" aria-label="Footer navigation"><p class="ss-eyebrow">EXPLORE</p><a href="/">Home<span aria-hidden="true">↗</span></a><a href="/work">Work<span aria-hidden="true">↗</span></a><a href="/playground">Playground<span aria-hidden="true">↗</span></a><a href="/about">About<span aria-hidden="true">↗</span></a><a href="/contact" aria-current="page">Contact<span aria-hidden="true">↗</span></a></nav><section class="ss-tile ss-status"><p class="ss-eyebrow"><span class="ss-dot" aria-hidden="true"></span> OPEN TO WORK</p><h2>Good things start<br>with a conversation.</h2><p>Based in Bekasi, Indonesia.</p></section><section class="ss-tile ss-email"><p class="ss-eyebrow">SAY HELLO</p><a href="mailto:luthfanazzamm@gmail.com"><span class="ss-email-name">luthfanazzamm</span><span class="ss-email-domain">@gmail.com</span><span class="ss-email-arrow" aria-hidden="true"> ↗</span></a><p>UI/UX · Product design · Visual identity</p></section></div><div class="ss-footer-bottom"><a href="/">Luthfan Azzam</a><p>© 2026 Luthfan Azzam</p><a href="#site-content" data-ss-top>Back to top ↑</a></div></footer><!-- /site-shell-footer --></body></html>
